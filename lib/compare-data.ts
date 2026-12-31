@@ -43,7 +43,47 @@ export interface CompareStart {
   firstBatch: GenusGroup[];
 }
 
-/** Genera with 2+ species, largest first, trimmed to the fields /compare shows. */
+/**
+ * The /compare/{slug} part of a genus or family link. Always the scientific
+ * name: common names repeat ("Wintergreens" is three different genera).
+ */
+export function compareSlug(scientificName: string): string {
+  return scientificName
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** Trims one genus to the fields the compare views show. */
+export function toGenusGroup(species: SpeciesData[]): GenusGroup {
+  const first = species[0];
+  return {
+    genus: first.genus,
+    genusCommonName: first.genusCommonName || first.genus,
+    family: first.family,
+    familyCommonName: first.familyCommonName,
+    compareHints: species.find((s) => s.compareHints)?.compareHints ?? "",
+    species: species.map((s) => {
+      // The table shows one ID tip and the first sentence of the habitat.
+      const keyTip = s.idTips.find((t) => t.isPrimary) ?? s.idTips[0];
+      return {
+        slug: s.slug,
+        commonName: s.commonName,
+        scientificName: s.scientificName,
+        family: s.family,
+        familyCommonName: s.familyCommonName,
+        abundanceTier: s.abundanceTier,
+        observationCount: s.observationCount,
+        habitat: s.habitat?.split(". ")[0] ?? "",
+        funFact: s.funFact,
+        idTips: keyTip ? [keyTip] : [],
+        photos: s.photos.map(({ id, mediumUrl }) => ({ id, mediumUrl })),
+      };
+    }),
+  };
+}
+
+/** Genera with 2+ species, largest first. */
 export function buildGenusGroups(allSpecies: SpeciesData[]): GenusGroup[] {
   const byGenus = new Map<string, SpeciesData[]>();
   for (const s of allSpecies) {
@@ -54,30 +94,7 @@ export function buildGenusGroups(allSpecies: SpeciesData[]): GenusGroup[] {
   return Array.from(byGenus.entries())
     .filter(([, species]) => species.length >= 2)
     .sort((a, b) => b[1].length - a[1].length)
-    .map(([genus, species]) => ({
-      genus,
-      genusCommonName: species[0].genusCommonName || genus,
-      family: species[0].family,
-      familyCommonName: species[0].familyCommonName,
-      compareHints: species[0].compareHints,
-      species: species.map((s) => {
-        // The table shows one ID tip and the first sentence of the habitat.
-        const keyTip = s.idTips.find((t) => t.isPrimary) ?? s.idTips[0];
-        return {
-          slug: s.slug,
-          commonName: s.commonName,
-          scientificName: s.scientificName,
-          family: s.family,
-          familyCommonName: s.familyCommonName,
-          abundanceTier: s.abundanceTier,
-          observationCount: s.observationCount,
-          habitat: s.habitat?.split(". ")[0] ?? "",
-          funFact: s.funFact,
-          idTips: keyTip ? [keyTip] : [],
-          photos: s.photos.map(({ id, mediumUrl }) => ({ id, mediumUrl })),
-        };
-      }),
-    }));
+    .map(([, species]) => toGenusGroup(species));
 }
 
 export function toCompareStart(genera: GenusGroup[]): CompareStart {

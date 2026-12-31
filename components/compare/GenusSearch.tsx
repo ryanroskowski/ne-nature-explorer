@@ -2,13 +2,7 @@
 
 import { useState, useRef, useEffect, useMemo } from "react";
 import Link from "@/components/ui/AppLink";
-
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
+import { compareSlug } from "@/lib/compare-data";
 
 interface GenusSearchProps {
   groups: {
@@ -93,7 +87,7 @@ export default function GenusSearch({ groups }: GenusSearchProps) {
           {filtered.map((g) => (
             <Link
               key={g.genus}
-              href={`/compare/${slugify(g.genusCommonName || g.genus)}`}
+              href={`/compare/${compareSlug(g.genus)}`}
               onClick={() => {
                 setIsOpen(false);
                 setQuery("");

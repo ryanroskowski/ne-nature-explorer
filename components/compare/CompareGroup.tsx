@@ -3,24 +3,35 @@
 import { useState } from "react";
 import CompareSpeciesCard from "./CompareSpeciesCard";
 import CompareTable from "./CompareTable";
+import Link from "@/components/ui/AppLink";
 import type { GenusGroup } from "@/lib/compare-data";
 
 interface CompareGroupProps {
   group: GenusGroup;
+  /** Species in the genus, when the group holds only some of them. */
+  total?: number;
+  /** Where to see the rest. */
+  moreHref?: string;
+  /** Species shown before "Show more". */
+  initialVisible?: number;
 }
 
-const INITIAL_VISIBLE = 6;
 const LOAD_MORE_COUNT = 6;
 
-export default function CompareGroup({ group }: CompareGroupProps) {
+export default function CompareGroup({
+  group,
+  total = group.species.length,
+  moreHref,
+  initialVisible = 6,
+}: CompareGroupProps) {
   const [view, setView] = useState<"grid" | "table">("grid");
-  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
+  const [visibleCount, setVisibleCount] = useState(initialVisible);
   const hasMore = visibleCount < group.species.length;
   const remaining = group.species.length - visibleCount;
   const visibleSpecies = group.species.slice(0, visibleCount);
 
   return (
-    <section id={group.genus.toLowerCase()} className="mb-14 scroll-mt-20">
+    <section id={group.genus.toLowerCase() || undefined} className="mb-14 scroll-mt-20">
       <div className="flex items-start justify-between gap-4 mb-4 flex-wrap">
         <div>
           <div className="flex items-baseline gap-3">
@@ -31,7 +42,7 @@ export default function CompareGroup({ group }: CompareGroupProps) {
               {group.genus}
             </span>
             <span className="text-sm font-ui text-text-muted">
-              {group.species.length} species
+              {total} species
             </span>
           </div>
         </div>
@@ -113,6 +124,17 @@ export default function CompareGroup({ group }: CompareGroupProps) {
         <div className="bg-card border border-border rounded-2xl p-4 overflow-hidden">
           <CompareTable species={group.species} />
         </div>
+      )}
+
+      {moreHref && (
+        <p className="mt-4 text-center">
+          <Link
+            href={moreHref}
+            className="text-sm font-ui text-forest hover:text-forest-light"
+          >
+            Compare all {total} {group.genusCommonName} →
+          </Link>
+        </p>
       )}
     </section>
   );

@@ -9,6 +9,7 @@ import { blurDataURL } from "@/lib/image-utils";
 import GroupIcon from "@/components/ui/GroupIcon";
 import SpeciesDetailPanel from "./SpeciesDetailPanel";
 import SpeciesDetailSkeleton from "./SpeciesDetailSkeleton";
+import { compareSlug } from "@/lib/compare-data";
 import { hasTruncated } from "@/lib/explore-tree";
 import { loadStaticData } from "@/lib/static-data";
 import type { TaxonomyNode, GroupInfo, SpeciesData, ContextualArticle } from "@/lib/types";
@@ -316,7 +317,7 @@ function InnerNode({
               {(node.rank === "genus" || node.rank === "family") &&
                 node.speciesCount >= 2 && (
                   <Link
-                    href={`/compare/${slugify(node.commonName || node.name)}`}
+                    href={`/compare/${compareSlug(node.name)}`}
                     className="inline-flex items-center gap-1 text-xs font-ui text-forest hover:text-forest-light mt-1"
                   >
                     Compare {node.speciesCount} species →

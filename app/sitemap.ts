@@ -2,13 +2,10 @@ import type { MetadataRoute } from "next";
 import { getAllSpeciesSlugs } from "@/lib/data/species";
 import { getContextualArticles } from "@/lib/data/articles";
 
-// Keep in sync with generateStaticParams in app/compare/[group]/page.tsx.
-// That route has `dynamicParams = false`, so only these slugs resolve —
-// the sitemap must not advertise arbitrary genus slugs or Google sees
-// a wave of 404s. (Previous bug: sitemap listed every genus, but the
-// compare route only pre-builds these 15 group slugs.)
+// One page per organism group. /compare itself is the plants page. The genus
+// and family pages under /compare are left out: they are reached from Explore,
+// and listing 2,400 more URLs would mostly add crawler traffic.
 const COMPARE_GROUP_SLUGS = [
-  "plants",
   "mammals",
   "amphibians",
   "reptiles",
