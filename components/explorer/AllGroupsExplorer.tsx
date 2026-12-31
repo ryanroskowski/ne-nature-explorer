@@ -275,7 +275,7 @@ function InnerNode({
         </span>
       </button>
 
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {isExpanded && (node.description || node.funFact) && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
@@ -316,7 +316,7 @@ function InnerNode({
         )}
       </AnimatePresence>
 
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {isExpanded && hasChildren && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
@@ -875,7 +875,7 @@ export default function AllGroupsExplorer({ shellTrees, initialGroup, initialSpe
               </button>
 
               {/* Description when expanded */}
-              <AnimatePresence>
+              <AnimatePresence initial={false}>
                 {isExpanded && (tree.description || tree.funFact) && (
                   <motion.div
                     initial={{ height: 0, opacity: 0 }}
@@ -907,7 +907,7 @@ export default function AllGroupsExplorer({ shellTrees, initialGroup, initialSpe
               </AnimatePresence>
 
               {/* Children */}
-              <AnimatePresence>
+              <AnimatePresence initial={false}>
                 {isExpanded && hasChildren && (
                   <motion.div
                     initial={{ height: 0, opacity: 0 }}
