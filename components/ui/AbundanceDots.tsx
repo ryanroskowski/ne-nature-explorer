@@ -11,7 +11,7 @@ const tierMap: Record<AbundanceTier, number> = {
 };
 
 const tierLabels: Record<AbundanceTier, string> = {
-  "very-common": "Very Common",
+  "very-common": "Very common",
   common: "Common",
   moderate: "Moderate",
   uncommon: "Uncommon",
@@ -28,23 +28,24 @@ export default function AbundanceDots({
   const filled = tierMap[tier];
   const total = 5;
 
+  // Five blazes, like the painted marks on a trail: more filled, more often seen
   return (
-    <div className="flex items-center gap-1.5" role="img" aria-label={`Abundance: ${tierLabels[tier]} (${filled} of ${total})`}>
-      <div className="flex gap-0.5" title={tierLabels[tier]}>
+    <div
+      className="flex items-center gap-2"
+      role="img"
+      aria-label={`Abundance: ${tierLabels[tier]} (${filled} of ${total})`}
+    >
+      <div className="flex gap-[3px]" title={tierLabels[tier]}>
         {Array.from({ length: total }).map((_, i) => (
           <span
             key={i}
-            className={`inline-block w-2 h-2 rounded-full ${
-              i < filled ? "bg-gold" : "bg-border"
-            }`}
+            className={`h-3 w-1.5 rounded-[1px] ${i < filled ? "bg-forest" : "bg-border"}`}
             aria-hidden="true"
           />
         ))}
       </div>
       {showLabel && (
-        <span className="text-xs font-ui text-text-secondary ml-1">
-          {tierLabels[tier]}
-        </span>
+        <span className="font-ui text-sm text-text-primary">{tierLabels[tier]}</span>
       )}
     </div>
   );

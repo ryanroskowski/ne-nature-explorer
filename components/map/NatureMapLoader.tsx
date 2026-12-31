@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import Icon from "@/components/ui/Icon";
 import { SpeciesPanelProvider } from "@/components/species-panel/SpeciesPanelContext";
 import { loadStaticData } from "@/lib/static-data";
 import type { NatureArea, SpeciesIndexData } from "@/lib/types";
@@ -9,7 +10,7 @@ import type { NatureArea, SpeciesIndexData } from "@/lib/types";
 function MapStatus({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className="w-full flex items-center justify-center bg-cream-dark"
+      className="w-full flex items-center justify-center bg-paper-dark"
       style={{ height: "calc(100vh - 64px)" }}
     >
       <div className="text-center">{children}</div>
@@ -20,8 +21,12 @@ function MapStatus({ children }: { children: React.ReactNode }) {
 function MapLoading() {
   return (
     <MapStatus>
-      <div className="text-4xl mb-3 animate-pulse">🗺️</div>
-      <p className="text-text-muted font-ui text-sm">Loading map...</p>
+      <Icon
+        name="pin"
+        className="mx-auto mb-3 h-10 w-10 animate-pulse text-forest"
+        strokeWidth={1.5}
+      />
+      <p className="font-ui text-text-secondary">Loading the map…</p>
     </MapStatus>
   );
 }
@@ -65,7 +70,7 @@ export default function NatureMapLoader() {
   if (failed) {
     return (
       <MapStatus>
-        <p className="text-text-muted font-ui text-sm">
+        <p className="font-ui text-text-secondary">
           The map couldn&apos;t be loaded. Reload the page to try again.
         </p>
       </MapStatus>

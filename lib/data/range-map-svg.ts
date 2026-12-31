@@ -6,7 +6,8 @@
  * per-species overlay. components/species/RangeMapLazy.tsx stacks them.
  */
 
-import { geoAlbers, geoPath, type GeoPath, type GeoProjection } from "d3-geo";
+import { geoAlbers, geoArea, geoPath, type GeoPath, type GeoProjection } from "d3-geo";
+import type { Position } from "geojson";
 import {
   RANGE_MAP_HEIGHT as HEIGHT,
   RANGE_MAP_WIDTH as WIDTH,
@@ -76,18 +77,40 @@ export function renderBasemapSvg(): string | null {
 
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}">` +
-    layer(basemap.countries, `fill="#efece3" stroke="none"`) +
-    layer(basemap.neStates, `fill="#e3dfd0" stroke="none"`) +
+    layer(basemap.countries, `fill="#e4e9dd" stroke="none"`) +
+    layer(basemap.neStates, `fill="#cfd9c5" stroke="none"`) +
     layer(
       basemap.states,
-      `fill="none" stroke="#9a9382" stroke-width="0.5" stroke-linejoin="round"`
+      `fill="none" stroke="#93a08c" stroke-width="0.5" stroke-linejoin="round"`
     ) +
     layer(
       basemap.countries,
-      `fill="none" stroke="#6b6554" stroke-width="0.9" stroke-linejoin="round"`
+      `fill="none" stroke="#5c6b60" stroke-width="0.9" stroke-linejoin="round"`
     ) +
     `</svg>`
   );
+}
+
+/**
+ * d3 reads a ring wound the wrong way as "everywhere except here", which
+ * filled the whole map for some species (red maple among them). Wind outer
+ * rings to cover less than half the globe, and holes the opposite way.
+ */
+function rewind(feature: SpeciesRange["polygon"]): SpeciesRange["polygon"] {
+  const fix = (rings: Position[][]) =>
+    rings.map((ring, i) => {
+      const coversHalfGlobe = geoArea({ type: "Polygon", coordinates: [ring] }) > 2 * Math.PI;
+      const isHole = i > 0;
+      return coversHalfGlobe === isHole ? ring : [...ring].reverse();
+    });
+  const { geometry } = feature;
+  return {
+    ...feature,
+    geometry:
+      geometry.type === "Polygon"
+        ? { ...geometry, coordinates: fix(geometry.coordinates) }
+        : { ...geometry, coordinates: geometry.coordinates.map(fix) },
+  };
 }
 
 /** The per-species part of the map, or null when there is no range data. */
@@ -97,7 +120,7 @@ export function buildRangeOverlay(slug: string): RangeOverlay | null {
   return {
     scientificName: range.scientificName,
     label: sourceLabel(range.source),
-    path: getPath()(range.polygon) ?? "",
+    path: getPath()(rewind(range.polygon)) ?? "",
     observationCount: range.observationCount,
   };
 }

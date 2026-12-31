@@ -11,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function MapPage() {
-  return <NatureMapLoader />;
+  return (
+    <>
+      <h1 className="sr-only">Map of New England nature areas</h1>
+      <NatureMapLoader />
+    </>
+  );
 }

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "@/components/ui/AppLink";
+import Icon from "@/components/ui/Icon";
 import Image from "next/image";
-import { blurDataURL } from "@/lib/image-utils";
 import type { RelatedSpecies as RelatedSpeciesType } from "@/lib/types";
 
 export default function RelatedSpecies({
@@ -15,56 +15,42 @@ export default function RelatedSpecies({
   if (!species || species.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+    <ul className="grid gap-x-8 gap-y-6 @xl:grid-cols-2">
       {species.map((s) => (
-        <Link
-          key={s.slug}
-          href={`/species/${s.slug}`}
-          onClick={
-            onSelectSpecies
-              ? (e) => {
-                  e.preventDefault();
-                  onSelectSpecies(s.slug);
-                }
-              : undefined
-          }
-          className="group flex items-center gap-3 bg-card border border-border rounded-xl p-3 hover:border-forest/30 transition-colors"
-        >
-          {/* Thumbnail */}
-          <div className="relative w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-cream-dark">
-            {s.thumbnailUrl ? (
-              <Image
-                src={s.thumbnailUrl}
-                alt={s.commonName}
-                fill
-                className="object-cover"
-                sizes="56px"
-                placeholder="blur"
-                blurDataURL={blurDataURL}
-              />
-            ) : (
-              <div className="flex items-center justify-center h-full text-text-muted text-xs">
-                🌿
-              </div>
-            )}
-          </div>
-
-          {/* Info */}
-          <div className="min-w-0">
-            <p className="font-serif font-semibold text-sm text-text-primary group-hover:text-forest transition-colors truncate">
-              {s.commonName}
-            </p>
-            <p className="text-xs italic text-text-secondary truncate">
-              {s.scientificName}
-            </p>
-            {s.distinction && (
-              <p className="text-xs text-text-muted mt-0.5 line-clamp-2">
-                {s.distinction}
-              </p>
-            )}
-          </div>
-        </Link>
+        <li key={s.slug}>
+          <Link
+            href={`/species/${s.slug}`}
+            onClick={
+              onSelectSpecies
+                ? (e) => {
+                    e.preventDefault();
+                    onSelectSpecies(s.slug);
+                  }
+                : undefined
+            }
+            className="group flex gap-4"
+          >
+            <span className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-paper-dark text-text-muted">
+              {s.thumbnailUrl ? (
+                <Image src={s.thumbnailUrl} alt="" fill className="object-cover" sizes="80px" />
+              ) : (
+                <Icon name="photo" className="h-6 w-6" strokeWidth={1.5} />
+              )}
+            </span>
+            <span className="min-w-0">
+              <span className="link-title block font-display font-semibold capitalize leading-snug">
+                {s.commonName}
+              </span>
+              <span className="block text-sm italic text-text-secondary">{s.scientificName}</span>
+              {s.distinction && (
+                <span className="mt-0.5 line-clamp-2 text-sm leading-snug text-text-secondary">
+                  {s.distinction}
+                </span>
+              )}
+            </span>
+          </Link>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

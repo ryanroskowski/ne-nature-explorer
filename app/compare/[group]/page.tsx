@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CompareBrowser from "@/components/compare/CompareBrowser";
 import CompareGroup from "@/components/compare/CompareGroup";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import PageHeader from "@/components/layout/PageHeader";
 import { SpeciesPanelProvider } from "@/components/species-panel/SpeciesPanelContext";
 import SpeciesPanelShell from "@/components/species-panel/SpeciesPanelShell";
-import Link from "@/components/ui/AppLink";
+import MoreLink from "@/components/ui/MoreLink";
 import { buildGenusGroups, toCompareStart } from "@/lib/compare-data";
 import { getComparePage, getComparePageSlugs } from "@/lib/data/compare-pages";
 import { getAvailableGroups } from "@/lib/data/groups";
@@ -71,13 +71,11 @@ export default async function CompareGroupPage({
 
   return (
     <SpeciesPanelProvider storageKey={`species-panel-compare-${slug}`}>
-      <div className="mx-auto px-4 sm:px-6 py-8 max-w-7xl lg:max-w-[95vw]">
-        {organismGroup ? (
-          <OrganismGroupView slug={slug} label={organismGroup.label} />
-        ) : (
-          <TaxonView slug={slug} />
-        )}
-      </div>
+      {organismGroup ? (
+        <OrganismGroupView slug={slug} label={organismGroup.label} />
+      ) : (
+        <TaxonView slug={slug} />
+      )}
     </SpeciesPanelProvider>
   );
 }
@@ -91,25 +89,23 @@ function OrganismGroupView({ slug, label }: { slug: string; label: string }) {
 
   return (
     <>
-      <Breadcrumbs
-        items={[
+      <PageHeader
+        crumbs={[
+          { label: "Home", rank: "page", slug: "" },
           { label: "Compare", rank: "page", slug: "compare" },
           { label, rank: "page", slug: `compare/${slug}` },
         ]}
-      />
-      <header className="mb-8">
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-text-primary">
-          Compare {label}
-        </h1>
-        <p className="text-text-secondary mt-2 text-lg max-w-2xl">
-          See related species side by side, and what sets each one apart.
-        </p>
-      </header>
-      <CompareBrowser
-        groups={getAvailableGroups()}
-        prerendered={{ group: slug, start }}
-        tabsArePages
-      />
+        title={`Compare ${label}`}
+      >
+        See related species side by side, and what sets each one apart.
+      </PageHeader>
+      <div className="page-shell py-8">
+        <CompareBrowser
+          groups={getAvailableGroups()}
+          prerendered={{ group: slug, start }}
+          tabsArePages
+        />
+      </div>
     </>
   );
 }
@@ -122,53 +118,44 @@ function TaxonView({ slug }: { slug: string }) {
 
   return (
     <>
-      <Breadcrumbs
-        items={[
+      <PageHeader
+        crumbs={[
+          { label: "Home", rank: "page", slug: "" },
           { label: "Compare", rank: "page", slug: "compare" },
           { label: page.commonName, rank: page.rank, slug: `compare/${slug}` },
         ]}
-      />
-      <header className="mb-8">
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-text-primary capitalize">
-          Compare {page.commonName}
-        </h1>
-        <p className="text-text-secondary mt-1 text-sm">
-          {[
-            hasCommonName && <i key="name">{page.name}</i>,
-            page.rank === "genus" && page.familyLabel,
-            `${page.speciesCount} species`,
-          ]
-            .filter(Boolean)
-            .map((part, i) => (
-              <span key={i}>
-                {i > 0 && <span className="mx-2 text-text-muted">·</span>}
-                {part}
-              </span>
-            ))}
-        </p>
-      </header>
+        title={
+          <>
+            Compare <span className="capitalize">{page.commonName}</span>
+          </>
+        }
+      >
+        {hasCommonName && (
+          <>
+            <i>{page.name}</i>
+            {page.rank === "genus" ? ", " : ": "}
+          </>
+        )}
+        {page.rank === "genus" && page.familyLabel && `${page.familyLabel}: `}
+        {page.speciesCount} species
+      </PageHeader>
 
-      <SpeciesPanelShell>
-        <div>
-          {page.sections.map((section, i) => (
-            <CompareGroup
-              key={i}
-              group={section.group}
-              total={section.total}
-              moreHref={section.moreHref}
-              initialVisible={page.rank === "genus" ? 12 : undefined}
-            />
-          ))}
-          <div className="mt-8 pt-6 border-t border-border">
-            <Link
-              href="/compare"
-              className="text-forest hover:text-forest-light font-ui text-sm"
-            >
-              ← View all comparisons
-            </Link>
+      <div className="page-shell py-8">
+        <SpeciesPanelShell>
+          <div>
+            {page.sections.map((section, i) => (
+              <CompareGroup
+                key={i}
+                group={section.group}
+                total={section.total}
+                moreHref={section.moreHref}
+                initialVisible={page.rank === "genus" ? 12 : undefined}
+              />
+            ))}
+            <MoreLink href="/compare">All look-alikes</MoreLink>
           </div>
-        </div>
-      </SpeciesPanelShell>
+        </SpeciesPanelShell>
+      </div>
     </>
   );
 }

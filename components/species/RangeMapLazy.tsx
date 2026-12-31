@@ -44,10 +44,10 @@ export default function RangeMapLazy({ slug }: { slug: string }) {
   }
 
   return (
-    <figure className="bg-card border border-border rounded-xl overflow-hidden">
+    <figure>
       {/* Fixed aspect ratio so the page doesn't jump when the map arrives. */}
       <div
-        className={`relative bg-cream ${overlay ? "" : "animate-pulse"}`}
+        className={`relative overflow-hidden rounded-xl bg-[#f9faf6] ${overlay ? "" : "animate-pulse"}`}
         style={{ aspectRatio: `${RANGE_MAP_WIDTH} / ${RANGE_MAP_HEIGHT}` }}
       >
         {overlay && (
@@ -66,9 +66,9 @@ export default function RangeMapLazy({ slug }: { slug: string }) {
             >
               <path
                 d={overlay.path}
-                fill="var(--color-forest, #2d6a4f)"
+                fill="var(--color-forest)"
                 fillOpacity={0.55}
-                stroke="var(--color-forest, #2d6a4f)"
+                stroke="var(--color-forest)"
                 strokeWidth={1}
                 strokeLinejoin="round"
               />
@@ -77,10 +77,10 @@ export default function RangeMapLazy({ slug }: { slug: string }) {
         )}
       </div>
       {overlay && (
-        <figcaption className="px-4 py-2 text-xs font-ui text-text-secondary bg-cream-dark/30 border-t border-border flex items-center justify-between gap-3">
+        <figcaption className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 font-ui text-xs text-text-secondary">
           <span>{overlay.label}</span>
           {overlay.observationCount !== undefined && (
-            <span className="text-text-muted">
+            <span>
               {overlay.observationCount.toLocaleString()} observations
             </span>
           )}

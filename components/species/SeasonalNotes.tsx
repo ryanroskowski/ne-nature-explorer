@@ -1,5 +1,3 @@
-"use client";
-
 interface SeasonalData {
   spring: string;
   summer: string;
@@ -7,38 +5,24 @@ interface SeasonalData {
   winter: string;
 }
 
-const seasons = [
-  { key: "spring" as const, label: "Spring", icon: "🌱", color: "text-forest" },
-  { key: "summer" as const, label: "Summer", icon: "☀️", color: "text-gold" },
-  { key: "fall" as const, label: "Fall", icon: "🍂", color: "text-rose" },
-  { key: "winter" as const, label: "Winter", icon: "❄️", color: "text-teal" },
-];
+const SEASONS = [
+  { key: "spring", label: "Spring" },
+  { key: "summer", label: "Summer" },
+  { key: "fall", label: "Fall" },
+  { key: "winter", label: "Winter" },
+] as const;
 
 export default function SeasonalNotes({ data }: { data: SeasonalData }) {
   if (!data) return null;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      {seasons.map((season) => {
-        const text = data[season.key];
-        if (!text) return null;
-        return (
-          <div
-            key={season.key}
-            className="bg-card border border-border rounded-xl p-4"
-          >
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-lg">{season.icon}</span>
-              <span className={`font-serif font-semibold ${season.color}`}>
-                {season.label}
-              </span>
-            </div>
-            <p className="text-sm text-text-secondary leading-relaxed">
-              {text}
-            </p>
-          </div>
-        );
-      })}
-    </div>
+    <dl className="divide-y divide-border border-y border-border">
+      {SEASONS.filter(({ key }) => data[key]).map(({ key, label }) => (
+        <div key={key} className="py-3.5 @lg:grid @lg:grid-cols-[6.5rem_1fr] @lg:gap-4">
+          <dt className="font-display text-lg font-semibold leading-snug">{label}</dt>
+          <dd className="mt-0.5 text-text-secondary @lg:mt-0">{data[key]}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     description:
       "Snap a photo, identify a plant. Instant AI-powered plant identification for New England naturalists.",
     url: "/identify",
+    images: ["/og.jpg"],
   },
 };
 

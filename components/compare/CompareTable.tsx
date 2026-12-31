@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Icon from "@/components/ui/Icon";
 import SpeciesLink from "@/components/species-panel/SpeciesLink";
-import { blurDataURL } from "@/lib/image-utils";
 import type { CompareSpecies } from "@/lib/compare-data";
 
 const features = [
-  { key: "needles", label: "Key ID Feature", extract: (s: CompareSpecies) => {
+  { key: "needles", label: "Key feature", extract: (s: CompareSpecies) => {
     const primary = s.idTips.find(t => t.isPrimary);
     return primary ? primary.description : s.idTips[0]?.description || "—";
   }},
@@ -14,17 +14,17 @@ const features = [
     // First sentence only
     return s.habitat?.split(". ")[0] + "." || "—";
   }},
-  { key: "abundance", label: "How Common", extract: (s: CompareSpecies) => {
+  { key: "abundance", label: "How common", extract: (s: CompareSpecies) => {
     const labels: Record<string, string> = {
-      "very-common": "Very Common",
+      "very-common": "Very common",
       "common": "Common",
       "moderate": "Moderate",
       "uncommon": "Uncommon",
       "rare": "Rare",
     };
-    return `${labels[s.abundanceTier]} (${s.observationCount.toLocaleString()} obs.)`;
+    return `${labels[s.abundanceTier]} (${s.observationCount.toLocaleString()} observations)`;
   }},
-  { key: "funfact", label: "Fun Fact", extract: (s: CompareSpecies) => {
+  { key: "funfact", label: "Fun fact", extract: (s: CompareSpecies) => {
     return s.funFact || "—";
   }},
 ];
@@ -33,36 +33,33 @@ export default function CompareTable({ species }: { species: CompareSpecies[] })
   if (species.length < 2) return null;
 
   return (
-    <div className="overflow-x-auto -mx-4 sm:mx-0">
-      <table className="w-full border-collapse min-w-[600px]">
-        {/* Header row with species names and photos */}
+    <div className="-mx-4 overflow-x-auto sm:mx-0 sm:rounded-2xl sm:border sm:border-border">
+      <table className="w-full min-w-[600px] border-collapse bg-card">
         <thead>
           <tr>
-            <th className="text-left p-3 bg-cream-dark/50 rounded-tl-xl font-ui text-xs text-text-muted uppercase tracking-wider w-32 align-bottom">
-              Feature
+            <th className="sticky left-0 z-10 w-32 min-w-28 bg-card p-3 text-left align-bottom">
+              <span className="sr-only">Feature</span>
             </th>
             {species.map((s) => (
-              <th key={s.slug} className="p-3 bg-cream-dark/50 last:rounded-tr-xl">
+              <th key={s.slug} className="min-w-52 p-3 text-left align-bottom">
                 <SpeciesLink slug={s.slug} className="group block">
-                  <div className="relative w-16 h-16 mx-auto rounded-xl overflow-hidden bg-cream-dark mb-2">
+                  <span className="relative mb-2.5 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-paper-dark text-text-muted">
                     {s.photos[0]?.mediumUrl ? (
                       <Image
                         src={s.photos[0].mediumUrl}
-                        alt={s.commonName}
+                        alt=""
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform"
-                        sizes="64px"
-                        placeholder="blur"
-                        blurDataURL={blurDataURL}
+                        className="object-cover"
+                        sizes="240px"
                       />
                     ) : (
-                      <div className="flex items-center justify-center h-full text-text-muted">🌿</div>
+                      <Icon name="photo" className="h-7 w-7" strokeWidth={1.5} />
                     )}
-                  </div>
-                  <span className="font-serif font-semibold text-sm text-text-primary group-hover:text-forest transition-colors capitalize block">
+                  </span>
+                  <span className="link-title block font-display text-base font-semibold capitalize leading-snug">
                     {s.commonName}
                   </span>
-                  <span className="text-xs italic text-text-secondary block">
+                  <span className="block font-body text-sm font-normal italic text-text-secondary">
                     {s.scientificName}
                   </span>
                 </SpeciesLink>
@@ -71,13 +68,19 @@ export default function CompareTable({ species }: { species: CompareSpecies[] })
           </tr>
         </thead>
         <tbody>
-          {features.map((feature, fi) => (
-            <tr key={feature.key} className={fi % 2 === 0 ? "bg-card" : "bg-cream/50"}>
-              <td className="p-3 font-ui font-medium text-sm text-text-primary align-top border-r border-border">
+          {features.map((feature) => (
+            <tr key={feature.key} className="border-t border-border">
+              <th
+                scope="row"
+                className="sticky left-0 z-10 bg-card p-3 text-left align-top font-ui text-sm font-semibold"
+              >
                 {feature.label}
-              </td>
+              </th>
               {species.map((s) => (
-                <td key={s.slug} className="p-3 text-sm text-text-secondary leading-relaxed align-top border-r border-border last:border-r-0">
+                <td
+                  key={s.slug}
+                  className="p-3 align-top text-base leading-snug text-text-secondary"
+                >
                   {feature.extract(s)}
                 </td>
               ))}

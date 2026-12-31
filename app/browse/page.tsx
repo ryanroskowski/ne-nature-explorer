@@ -1,8 +1,11 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "@/components/ui/AppLink";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import PageHeader from "@/components/layout/PageHeader";
 import GroupTabs from "@/components/ui/GroupTabs";
 import { getGroupBrowseConfig } from "@/lib/trait-configs";
 import { getGroupInfo, getAvailableGroups } from "@/lib/data/groups";
+import { GROUP_PHOTOS, groupPhotoUrl } from "@/lib/group-photos";
+import { MAPLE_PHOTOS } from "@/lib/maple-photos";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,6 +16,14 @@ export const metadata: Metadata = {
   },
 };
 
+function cardPhoto(href: string, group: string): string {
+  const [redMapleLeaf, , , norwayMapleLeaf] = MAPLE_PHOTOS;
+  if (href === "/browse/monthly") return redMapleLeaf.url;
+  // Plants have two trait pages; the group's own photo is a flower
+  if (href === "/browse/traits" && group === "plants") return norwayMapleLeaf.url;
+  return groupPhotoUrl(GROUP_PHOTOS[group] ?? GROUP_PHOTOS.plants, "medium");
+}
+
 export default async function BrowsePage({
   searchParams,
 }: {
@@ -20,59 +31,41 @@ export default async function BrowsePage({
 }) {
   const { group = "plants" } = await searchParams;
   const config = getGroupBrowseConfig(group);
-  const groupInfo = getGroupInfo(group);
-  const groupLabel = groupInfo?.label || "Plants";
-  const groups = getAvailableGroups();
+  const groupLabel = getGroupInfo(group)?.label || "Plants";
 
   // Propagate group to browse card links
   const groupSuffix = group !== "plants" ? `?group=${group}` : "";
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-      <Breadcrumbs
-        items={[
+    <>
+      <PageHeader
+        crumbs={[
           { label: "Home", rank: "page", slug: "" },
           { label: "Browse", rank: "page", slug: "browse" },
         ]}
-      />
+        title={`Browse ${groupLabel}`}
+      >
+        Explore New England&apos;s {groupLabel.toLowerCase()} by visual traits, characteristics, or
+        what&apos;s happening right now in the field.
+      </PageHeader>
+      <div className="page-shell py-8">
+        <GroupTabs groups={getAvailableGroups()} currentGroup={group} />
 
-      <header className="mb-8">
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-text-primary">
-          Browse {groupLabel}
-        </h1>
-        <p className="text-text-secondary mt-2 text-lg max-w-2xl">
-          Explore New England&apos;s {groupLabel.toLowerCase()} by visual traits, characteristics, or what&apos;s happening right now in the field.
-        </p>
-      </header>
-
-      <GroupTabs groups={groups} currentGroup={group} />
-
-      <div className="grid gap-4 sm:gap-6">
-        {config.browseCards.map((card) => (
-          <Link
-            key={card.href}
-            href={`${card.href}${groupSuffix}`}
-            className="group block bg-card border border-border rounded-2xl p-6 sm:p-8 hover:border-forest/30 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
-          >
-            <div className="flex items-start gap-4 sm:gap-6">
-              <div className={`shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl ${card.color}`}>
-                {card.icon}
-              </div>
-              <div className="min-w-0">
-                <h2 className="font-serif text-xl sm:text-2xl font-bold text-text-primary group-hover:text-forest transition-colors">
-                  {card.title}
-                </h2>
-                <p className="text-text-secondary mt-1">
-                  {card.description}
-                </p>
-                <p className="text-sm text-text-muted mt-3 italic">
-                  e.g. {card.examples}
-                </p>
-              </div>
-            </div>
-          </Link>
-        ))}
+        <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {config.browseCards.map((card) => (
+            <Link key={card.href} href={`${card.href}${groupSuffix}`} className="group block">
+              <img
+                src={cardPhoto(card.href, group)}
+                alt=""
+                className="aspect-[3/2] w-full rounded-xl bg-paper-dark object-cover"
+              />
+              <h2 className="link-title mt-3 text-2xl font-semibold">{card.title}</h2>
+              <p className="mt-1.5 text-text-secondary">{card.description}</p>
+              <p className="mt-2 text-sm italic text-text-muted">For example: {card.examples}</p>
+            </Link>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

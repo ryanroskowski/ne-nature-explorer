@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
-import { Lora } from "next/font/google";
+import { National_Park, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import TwemojiParser from "@/components/layout/TwemojiParser";
 
-const lora = Lora({
-  variable: "--font-lora",
+const nationalPark = National_Park({
+  variable: "--font-national-park",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Reading text, and the italics that scientific names need
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -58,14 +65,14 @@ export const metadata: Metadata = {
     title: "NE Nature — New England Nature Explorer",
     description:
       "NE Nature (nenature.org) is an interactive field guide to the plants, fungi, birds, mammals, insects, and wildlife of New England — 10,000+ species.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "NE Nature — New England Nature Explorer" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "NE Nature — New England Nature Explorer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "NE Nature — New England Nature Explorer",
     description:
       "An interactive field guide to the plants, fungi, birds, and wildlife of New England.",
-    images: [{ url: "/opengraph-image", alt: "NE Nature — New England Nature Explorer" }],
+    images: [{ url: "/og.jpg", alt: "NE Nature — New England Nature Explorer" }],
   },
   robots: {
     index: true,
@@ -85,7 +92,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={lora.variable}>
+    <html lang="en" className={`${nationalPark.variable} ${sourceSerif.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -114,10 +121,6 @@ export default function RootLayout({
             }),
           }}
         />
-        <script
-          src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js"
-          crossOrigin="anonymous"
-        />
       </head>
       <body className="antialiased min-h-screen flex flex-col">
         {/* Skip to main content — accessibility */}
@@ -132,7 +135,6 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <TwemojiParser />
         <Analytics />
       </body>
     </html>

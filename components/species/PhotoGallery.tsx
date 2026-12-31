@@ -1,26 +1,60 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { blurDataURL } from "@/lib/image-utils";
+import Icon from "@/components/ui/Icon";
 import type { SpeciesPhoto } from "@/lib/types";
 
-export default function PhotoGallery({ photos }: { photos: SpeciesPhoto[] }) {
+/** Tile sizes on a 4 by 2 grid, by how many photos there are to show. */
+const MOSAIC_SPANS: Record<number, string[]> = {
+  1: ["lg:col-span-4 lg:row-span-2"],
+  2: ["lg:col-span-2 lg:row-span-2", "lg:col-span-2 lg:row-span-2"],
+  3: ["lg:col-span-2 lg:row-span-2", "lg:col-span-2", "lg:col-span-2"],
+  4: ["lg:col-span-2 lg:row-span-2", "lg:col-span-2", "", ""],
+  5: ["lg:col-span-2 lg:row-span-2", "", "", "", ""],
+};
+const MOSAIC_MAX = 5;
+
+interface PhotoGalleryProps {
+  photos: SpeciesPhoto[];
+  commonName: string;
+  /**
+   * "strip" scrolls sideways. "mosaic" does too on small screens, and lays the
+   * first five photos out as a grid on large ones.
+   */
+  layout?: "strip" | "mosaic";
+}
+
+export default function PhotoGallery({
+  photos: allPhotos,
+  commonName,
+  layout = "strip",
+}: PhotoGalleryProps) {
+  // Some photos have since been deleted from iNaturalist: drop those
+  const [brokenIds, setBrokenIds] = useState<number[]>([]);
+  const photos = allPhotos.filter((p) => !brokenIds.includes(p.id));
+  const stripRef = useRef<HTMLDivElement>(null);
+
+  // A photo in the prerendered page can fail before onError is attached
+  useEffect(() => {
+    const failed = [...(stripRef.current?.querySelectorAll("img") ?? [])]
+      .filter((img) => img.complete && img.naturalWidth === 0)
+      .map((img) => Number(img.dataset.photoId));
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (failed.length > 0) setBrokenIds((ids) => [...ids, ...failed]);
+  }, []);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
 
   const goNext = useCallback(() => {
-    setLightboxIndex((prev) =>
-      prev !== null && prev < photos.length - 1 ? prev + 1 : prev
-    );
+    setLightboxIndex((prev) => (prev !== null && prev < photos.length - 1 ? prev + 1 : prev));
   }, [photos.length]);
 
   const goPrev = useCallback(() => {
-    setLightboxIndex((prev) =>
-      prev !== null && prev > 0 ? prev - 1 : prev
-    );
+    setLightboxIndex((prev) => (prev !== null && prev > 0 ? prev - 1 : prev));
   }, []);
 
   // Keyboard navigation for lightbox
@@ -42,7 +76,7 @@ export default function PhotoGallery({ photos }: { photos: SpeciesPhoto[] }) {
           break;
       }
     },
-    [lightboxIndex, goNext, goPrev]
+    [lightboxIndex, goNext, goPrev],
   );
 
   // Touch swipe handlers for lightbox
@@ -65,7 +99,7 @@ export default function PhotoGallery({ photos }: { photos: SpeciesPhoto[] }) {
         else goPrev();
       }
     },
-    [goNext, goPrev]
+    [goNext, goPrev],
   );
 
   useEffect(() => {
@@ -82,39 +116,64 @@ export default function PhotoGallery({ photos }: { photos: SpeciesPhoto[] }) {
 
   if (photos.length === 0) return null;
 
+  const isMosaic = layout === "mosaic";
+  const spans = MOSAIC_SPANS[Math.min(photos.length, MOSAIC_MAX)];
+
   return (
     <>
-      {/* Horizontal scrolling gallery */}
-      <div className="relative -mx-4 sm:-mx-6" role="region" aria-label="Photo gallery">
-        <div className="flex gap-3 overflow-x-auto px-4 sm:px-6 pb-3 photo-scroll">
-          {photos.map((photo, i) => (
-            <button
-              key={photo.id}
-              onClick={() => setLightboxIndex(i)}
-              className="relative shrink-0 rounded-xl overflow-hidden group cursor-pointer"
-              style={{ width: photos.length === 1 ? "100%" : undefined }}
-              aria-label={`View photo ${i + 1} of ${photos.length} in full size`}
-            >
-              <div className={`relative ${photos.length === 1 ? "h-72 w-full" : "h-56 w-72"}`}>
-                <Image
+      <div
+        className={`relative ${layout === "mosaic" ? "-mx-4 sm:-mx-6 lg:mx-0" : "-mx-5"}`}
+        role="region"
+        aria-label={`Photos of ${commonName}`}
+      >
+        <div
+          ref={stripRef}
+          className={`photo-scroll flex gap-1.5 overflow-x-auto ${
+            layout === "mosaic"
+              ? "px-4 pb-1 sm:px-6 lg:grid lg:h-[30rem] lg:grid-cols-4 lg:grid-rows-2 lg:overflow-hidden lg:rounded-2xl lg:p-0"
+              : "px-5 pb-3"
+          }`}
+        >
+          {photos.map((photo, i) => {
+            const isLead = i === 0;
+            const span = !isMosaic
+              ? ""
+              : i < MOSAIC_MAX
+                ? `lg:w-auto lg:h-auto ${spans[i]}`
+                : "lg:hidden";
+            return (
+              <button
+                key={photo.id}
+                onClick={() => setLightboxIndex(i)}
+                className={`group relative h-60 shrink-0 overflow-hidden rounded-xl bg-paper-dark/20 ${
+                  photos.length === 1 ? "w-full" : "w-72"
+                } ${isMosaic ? "lg:rounded-none" : ""} ${span}`}
+                aria-label={`View photo ${i + 1} of ${photos.length} in full size`}
+              >
+                <img
+                  data-photo-id={photo.id}
                   src={photo.mediumUrl}
-                  alt={`Photo ${i + 1}`}
-                  fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  sizes="300px"
-                  placeholder="blur"
-                  blurDataURL={blurDataURL}
-                  priority={i === 0}
+                  srcSet={
+                    isMosaic && isLead
+                      ? `${photo.mediumUrl} 500w, ${photo.largeUrl} 1024w`
+                      : undefined
+                  }
+                  sizes={isMosaic && isLead ? "(min-width: 1024px) 45vw, 288px" : undefined}
+                  alt={`${commonName}, photo ${i + 1}`}
+                  onError={() => setBrokenIds((ids) => [...ids, photo.id])}
+                  loading={isLead ? "eager" : "lazy"}
+                  fetchPriority={isLead ? "high" : undefined}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-              </div>
-              {/* Attribution overlay */}
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-2 pt-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                <p className="text-xs text-white/90 truncate">
-                  {photo.attribution}
-                </p>
-              </div>
-            </button>
-          ))}
+                {isMosaic && i === MOSAIC_MAX - 1 && photos.length > MOSAIC_MAX && (
+                  <span className="absolute bottom-3 right-3 hidden items-center gap-2 rounded-lg bg-black/75 px-3 py-1.5 font-ui text-sm font-medium text-white lg:flex">
+                    <Icon name="photo" className="h-4 w-4" />
+                    All {photos.length} photos
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -136,12 +195,10 @@ export default function PhotoGallery({ photos }: { photos: SpeciesPhoto[] }) {
             {/* Close button */}
             <button
               onClick={() => setLightboxIndex(null)}
-              className="absolute top-4 right-4 z-20 text-white/80 hover:text-white p-2"
+              className="absolute top-4 right-4 z-20 flex h-11 w-11 items-center justify-center text-white/80 hover:text-white"
               aria-label="Close lightbox"
             >
-              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <Icon name="close" className="h-7 w-7" />
             </button>
 
             {/* Image + overlaid navigation */}
@@ -155,7 +212,7 @@ export default function PhotoGallery({ photos }: { photos: SpeciesPhoto[] }) {
             >
               <Image
                 src={photos[lightboxIndex].largeUrl}
-                alt={`Photo ${lightboxIndex + 1}`}
+                alt={`${commonName}, photo ${lightboxIndex + 1}`}
                 width={1200}
                 height={900}
                 className="object-contain max-h-[85vh] rounded-lg"
@@ -172,9 +229,7 @@ export default function PhotoGallery({ photos }: { photos: SpeciesPhoto[] }) {
                   className="absolute left-0 top-0 bottom-0 w-16 sm:w-20 flex items-center justify-start pl-2 text-white/70 hover:text-white active:text-white transition-colors"
                   aria-label="Previous photo"
                 >
-                  <svg className="w-8 h-8 sm:w-10 sm:h-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-                  </svg>
+                  <Icon name="left" className="h-9 w-9 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]" />
                 </button>
               )}
 
@@ -188,30 +243,26 @@ export default function PhotoGallery({ photos }: { photos: SpeciesPhoto[] }) {
                   className="absolute right-0 top-0 bottom-0 w-16 sm:w-20 flex items-center justify-end pr-2 text-white/70 hover:text-white active:text-white transition-colors"
                   aria-label="Next photo"
                 >
-                  <svg className="w-8 h-8 sm:w-10 sm:h-10 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                  </svg>
+                  <Icon name="right" className="h-9 w-9 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]" />
                 </button>
               )}
 
               {/* Attribution */}
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-8 rounded-b-lg pointer-events-none">
-                <p className="text-sm text-white/90">
-                  {photos[lightboxIndex].attribution}
-                </p>
+                <p className="text-sm text-white/90">{photos[lightboxIndex].attribution}</p>
                 <a
                   href={photos[lightboxIndex].observationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-white/60 hover:text-white/90 transition-colors pointer-events-auto"
+                  className="pointer-events-auto text-sm text-white/80 underline underline-offset-4 hover:text-white"
                 >
-                  View on iNaturalist →
+                  View on iNaturalist
                 </a>
               </div>
             </motion.div>
 
             {/* Counter */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/60 text-sm font-ui">
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/80 text-sm font-ui tabular-nums">
               {lightboxIndex + 1} / {photos.length}
             </div>
           </motion.div>

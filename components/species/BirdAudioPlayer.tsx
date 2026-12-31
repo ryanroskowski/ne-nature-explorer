@@ -9,11 +9,11 @@ interface BirdAudioPlayerProps {
   xenoCantoUrl?: string;
 }
 
-const TYPE_LABELS: Record<string, { label: string; icon: string }> = {
-  song: { label: "Song", icon: "🎵" },
-  call: { label: "Call", icon: "🔊" },
-  alarm: { label: "Alarm", icon: "⚠️" },
-  drumming: { label: "Drumming", icon: "🥁" },
+const TYPE_LABELS: Record<string, string> = {
+  song: "Song",
+  call: "Call",
+  alarm: "Alarm",
+  drumming: "Drumming",
 };
 
 function formatTime(seconds: number): string {
@@ -39,10 +39,6 @@ export default function BirdAudioPlayer({ audio, commonName, xenoCantoUrl }: Bir
   const progressRef = useRef<HTMLDivElement>(null);
 
   const current = audio[activeIndex];
-  if (!current) return null;
-
-  const typeInfo = TYPE_LABELS[current.type] || { label: current.type, icon: "🔊" };
-
   const getActiveAudio = () => audioRefs.current[activeIndex];
 
   const togglePlay = useCallback(() => {
@@ -150,6 +146,9 @@ export default function BirdAudioPlayer({ audio, commonName, xenoCantoUrl }: Bir
     };
   }, [activeIndex]);
 
+  if (!current) return null;
+
+  const typeLabel = TYPE_LABELS[current.type] || current.type;
   const parsedDuration = parseDuration(current.length);
   const effectiveDuration = duration > 0 ? duration : parsedDuration;
   const progress = effectiveDuration > 0 ? (currentTime / effectiveDuration) * 100 : 0;
@@ -160,19 +159,17 @@ export default function BirdAudioPlayer({ audio, commonName, xenoCantoUrl }: Bir
       {audio.length > 1 && (
         <div className="flex overflow-x-auto overflow-y-hidden border-b border-border" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
           {audio.map((track, i) => {
-            const info = TYPE_LABELS[track.type] || { label: track.type, icon: "🔊" };
-            const displayLabel = track.label || info.label;
+            const displayLabel = track.label || TYPE_LABELS[track.type] || track.type;
             return (
               <button
                 key={track.xenoCantoId}
                 onClick={() => switchTrack(i)}
-                className={`shrink-0 flex items-center justify-center gap-1.5 px-3 py-2.5 text-sm font-ui transition-colors ${
+                className={`shrink-0 flex items-center justify-center gap-1.5 px-4 h-11 text-sm font-ui font-medium transition-colors ${
                   i === activeIndex
-                    ? "bg-forest/10 text-forest border-b-2 border-forest -mb-px"
-                    : "text-text-secondary hover:text-text-primary hover:bg-background-alt"
+                    ? "text-text-primary shadow-[inset_0_-3px_0_var(--color-blaze)]"
+                    : "text-text-secondary hover:text-text-primary hover:bg-paper-dark"
                 }`}
               >
-                <span>{info.icon}</span>
                 <span>{displayLabel}</span>
                 <span className="text-xs text-text-muted">({track.length})</span>
               </button>
@@ -188,7 +185,7 @@ export default function BirdAudioPlayer({ audio, commonName, xenoCantoUrl }: Bir
           <button
             onClick={togglePlay}
             disabled={!!error}
-            className="w-11 h-11 shrink-0 rounded-full bg-forest text-white flex items-center justify-center hover:bg-forest/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+            className="w-12 h-12 shrink-0 rounded-full bg-forest text-white flex items-center justify-center hover:bg-forest-light transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             aria-label={isPlaying ? "Pause" : "Play"}
           >
             {isLoading ? (
@@ -244,7 +241,7 @@ export default function BirdAudioPlayer({ audio, commonName, xenoCantoUrl }: Bir
         <div className="mt-3 pt-3 border-t border-border">
           <p className="text-xs text-text-muted font-ui leading-relaxed">
             <span className="inline-flex items-center gap-1">
-              {typeInfo.icon} {commonName} {(current.label || typeInfo.label).toLowerCase()}
+              {commonName} {(current.label || typeLabel).toLowerCase()}
             </span>
             {" · "}
             Recording by{" "}
@@ -273,7 +270,7 @@ export default function BirdAudioPlayer({ audio, commonName, xenoCantoUrl }: Bir
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 mt-2 text-xs text-forest hover:underline font-ui"
             >
-              🎵 More sounds on Xeno-canto →
+              More sounds on Xeno-canto
             </a>
           )}
         </div>

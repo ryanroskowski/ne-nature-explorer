@@ -24,7 +24,7 @@ export default function FlowerColorPicker({
 }: FlowerColorPickerProps) {
   return (
     <div className="mb-6">
-      <h3 className="text-sm font-ui font-semibold text-text-primary mb-3">Flower Color</h3>
+      <h2 className="mb-3 text-2xl font-bold">Flower color</h2>
       <div className="flex flex-wrap gap-3" role="group" aria-label="Flower color filter">
         {COLORS.map((color) => {
           const isSelected = selectedColors.includes(color.name);
@@ -33,23 +33,22 @@ export default function FlowerColorPicker({
             <button
               key={color.name}
               onClick={() => onToggle(color.name)}
-              className={`flex flex-col items-center gap-1.5 p-2 rounded-xl transition-all duration-200 ${
+              className={`flex flex-col items-center gap-1.5 p-2 rounded-xl transition-colors ${
                 isSelected
-                  ? "bg-forest/10 ring-2 ring-forest"
-                  : "hover:bg-cream-dark"
+                  ? "bg-card ring-2 ring-forest"
+                  : "hover:bg-paper-dark"
               }`}
               aria-pressed={isSelected}
               aria-label={`${color.name} — ${count} species`}
             >
               <span
-                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 shadow-sm transition-transform duration-200"
+                className="h-12 w-12 rounded-full border sm:h-14 sm:w-14"
                 style={{
                   backgroundColor: color.hex,
-                  borderColor: isSelected ? "#2D5F2D" : color.border,
-                  transform: isSelected ? "scale(1.1)" : "scale(1)",
+                  borderColor: color.border,
                 }}
               />
-              <span className="text-xs font-ui text-text-secondary capitalize">{color.name}</span>
+              <span className="font-ui text-sm font-medium capitalize">{color.name}</span>
               <span className="text-xs font-ui text-text-muted">{count}</span>
             </button>
           );

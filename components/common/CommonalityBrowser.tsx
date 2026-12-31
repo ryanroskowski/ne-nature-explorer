@@ -1,11 +1,8 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
-import Image from "next/image";
 import SpeciesCard from "@/components/ui/SpeciesCard";
-import SpeciesLink from "@/components/species-panel/SpeciesLink";
 import FamilyFilter from "./FamilyFilter";
-import { blurDataURL } from "@/lib/image-utils";
 import type { CommonalityEntry, AbundanceTier } from "@/lib/types";
 
 const INITIAL_VISIBLE = 24;
@@ -15,43 +12,37 @@ const tierInfo: {
   tier: AbundanceTier;
   label: string;
   description: string;
-  icon: string;
   gridCols: string;
 }[] = [
   {
     tier: "very-common",
-    label: "Very Common",
+    label: "Very common",
     description: "You'll encounter these regularly on any nature walk",
-    icon: "🌟",
-    gridCols: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5",
+    gridCols: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9",
   },
   {
     tier: "common",
     label: "Common",
     description: "Frequently seen throughout the region",
-    icon: "✨",
-    gridCols: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4",
+    gridCols: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-8",
   },
   {
     tier: "moderate",
     label: "Moderate",
     description: "Present but not seen on every outing",
-    icon: "🔹",
-    gridCols: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4",
+    gridCols: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-8",
   },
   {
     tier: "uncommon",
     label: "Uncommon",
     description: "Takes some looking to find these",
-    icon: "🔸",
-    gridCols: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3",
+    gridCols: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-7",
   },
   {
     tier: "rare",
     label: "Rare",
-    description: "Unusual finds — keep an eye out!",
-    icon: "💎",
-    gridCols: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3",
+    description: "Unusual finds, worth keeping an eye out for",
+    gridCols: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-4 gap-y-7",
   },
 ];
 
@@ -140,7 +131,7 @@ export default function CommonalityBrowser({
         {familyFilter !== "all" && (
           <button
             onClick={() => handleFilterChange("all")}
-            className="text-sm font-ui text-forest hover:text-forest-light transition-colors underline"
+            className="h-11 font-ui text-sm font-medium text-forest underline underline-offset-4"
           >
             Clear filter
           </button>
@@ -149,64 +140,31 @@ export default function CommonalityBrowser({
 
       {/* Start Here section */}
       {startHereSpecies.length > 0 && (
-        <section className="mb-12">
-          <div className="bg-forest/5 border border-forest/15 rounded-2xl p-5 sm:p-6">
-            <div className="flex items-center gap-2 mb-1">
-              <h2 className="font-serif text-xl font-bold text-forest">
-                Start Here
-              </h2>
-            </div>
-            <p className="text-sm text-text-secondary mb-4">
-              New to New England plants? These are the most commonly
-              encountered species — learn these first and you&apos;ll recognize
-              what you see on most walks.
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              {startHereSpecies.map((s, i) => (
-                <SpeciesLink
-                  key={s.slug}
-                  slug={s.slug}
-                  className="group block bg-card rounded-xl border border-border overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <div className="relative h-24 sm:h-28 overflow-hidden bg-cream-dark">
-                    {s.thumbnailUrl ? (
-                      <Image
-                        src={s.thumbnailUrl}
-                        alt={s.commonName}
-                        fill
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        sizes="(max-width: 640px) 50vw, 16vw"
-                        placeholder="blur"
-                        blurDataURL={blurDataURL}
-                      />
-                    ) : (
-                      <div className="flex items-center justify-center h-full text-text-muted">
-                        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                      </div>
-                    )}
-                    <div className="absolute top-1.5 left-1.5 bg-forest/90 text-white text-xs font-ui font-bold w-5 h-5 rounded-full flex items-center justify-center">
-                      {i + 1}
-                    </div>
-                  </div>
-                  <div className="p-2.5">
-                    <span className="font-serif text-sm font-semibold text-text-primary group-hover:text-forest transition-colors capitalize leading-tight block">
-                      {s.commonName}
-                    </span>
-                    <span className="text-xs italic text-text-secondary block mt-0.5">
-                      {s.scientificName}
-                    </span>
-                  </div>
-                </SpeciesLink>
-              ))}
-            </div>
+        <section className="mb-16">
+          <h2 className="text-2xl font-bold sm:text-3xl">Start here</h2>
+          <p className="mt-1.5 max-w-[60ch] text-text-secondary">
+            The species people record most often. Learn these first and you&apos;ll recognize
+            something on most walks.
+          </p>
+          <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 lg:grid-cols-6">
+            {startHereSpecies.map((s) => (
+              <SpeciesCard
+                key={s.slug}
+                slug={s.slug}
+                commonName={s.commonName}
+                scientificName={s.scientificName}
+                family={s.family}
+                thumbnailUrl={s.thumbnailUrl}
+                abundanceTier={s.abundanceTier}
+                compact
+              />
+            ))}
           </div>
         </section>
       )}
 
       {/* Tier sections */}
-      {tierInfo.map(({ tier, label, description, icon, gridCols }) => {
+      {tierInfo.map(({ tier, label, description, gridCols }) => {
         const tierSpecies = grouped.get(tier);
         if (!tierSpecies || tierSpecies.length === 0) return null;
         const cardSize = getCardSize(tier);
@@ -216,17 +174,14 @@ export default function CommonalityBrowser({
         const remaining = tierSpecies.length - visible;
 
         return (
-          <section key={tier} className="mb-12">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-xl">{icon}</span>
-              <h2 className="font-serif text-xl font-bold text-text-primary">
-                {label}
-              </h2>
-              <span className="text-sm font-ui text-text-muted ml-1">
-                ({tierSpecies.length} species)
+          <section key={tier} className="mb-16">
+            <h2 className="text-2xl font-bold sm:text-3xl">
+              {label}
+              <span className="ml-3 font-ui text-base font-normal text-text-secondary">
+                {tierSpecies.length.toLocaleString()} species
               </span>
-            </div>
-            <p className="text-sm text-text-secondary mb-4">{description}</p>
+            </h2>
+            <p className="mb-5 mt-1 text-text-secondary">{description}</p>
             <div className={`grid ${gridCols}`}>
               {visibleSpecies.map((s) => (
                 <SpeciesCard
@@ -245,7 +200,7 @@ export default function CommonalityBrowser({
             </div>
 
             {hasMore && (
-              <div className="flex justify-center mt-5">
+              <div className="mt-7">
                 <button
                   onClick={() =>
                     setVisibleCounts((prev) => ({
@@ -253,10 +208,10 @@ export default function CommonalityBrowser({
                       [tier]: prev[tier] + LOAD_MORE_COUNT,
                     }))
                   }
-                  className="px-5 py-2.5 rounded-xl border border-border bg-card text-sm font-ui font-medium text-text-primary hover:bg-cream-dark hover:border-forest/30 transition-colors"
+                  className="btn btn-quiet"
                 >
                   Show {Math.min(LOAD_MORE_COUNT, remaining)} more
-                  <span className="text-text-muted ml-1">
+                  <span className="font-normal text-text-secondary">
                     ({remaining} remaining)
                   </span>
                 </button>

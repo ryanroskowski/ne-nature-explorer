@@ -12,6 +12,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { NatureArea, SpeciesIndexData } from "@/lib/types";
 import { useAreaSpecies } from "@/lib/useAreaSpecies";
 import AreaDetailPanel from "./AreaDetailPanel";
+import { OWNER_TYPES } from "./owner-types";
 import MapFilters from "./MapFilters";
 import MapSpeciesOverlay from "@/components/species-panel/MapSpeciesOverlay";
 
@@ -85,23 +86,6 @@ function syncToUrl(
 
   window.history.replaceState({}, "", url.toString());
 }
-
-// Owner type → color mapping
-const OWNER_COLORS: Record<string, string> = {
-  state: "#2d6a4f",
-  federal: "#5e548e",
-  nonprofit: "#2176ae",
-  municipal: "#c77c37",
-  other: "#6b7280",
-};
-
-const OWNER_COLORS_LIGHT: Record<string, string> = {
-  state: "rgba(45,106,79,0.15)",
-  federal: "rgba(94,84,142,0.15)",
-  nonprofit: "rgba(33,118,174,0.15)",
-  municipal: "rgba(199,124,55,0.15)",
-  other: "rgba(107,114,128,0.15)",
-};
 
 export default function NatureMap({ areas, speciesIndex }: NatureMapProps) {
   const mapRef = useRef<MapRef>(null);
@@ -382,11 +366,11 @@ export default function NatureMap({ areas, speciesIndex }: NatureMapProps) {
               "fill-color": [
                 "match",
                 ["get", "ownerType"],
-                "state", OWNER_COLORS_LIGHT.state,
-                "federal", OWNER_COLORS_LIGHT.federal,
-                "nonprofit", OWNER_COLORS_LIGHT.nonprofit,
-                "municipal", OWNER_COLORS_LIGHT.municipal,
-                OWNER_COLORS_LIGHT.other,
+                "state", OWNER_TYPES.state.color,
+                "federal", OWNER_TYPES.federal.color,
+                "nonprofit", OWNER_TYPES.nonprofit.color,
+                "municipal", OWNER_TYPES.municipal.color,
+                OWNER_TYPES.other.color,
               ],
               "fill-opacity": [
                 "case",
@@ -404,11 +388,11 @@ export default function NatureMap({ areas, speciesIndex }: NatureMapProps) {
               "line-color": [
                 "match",
                 ["get", "ownerType"],
-                "state", OWNER_COLORS.state,
-                "federal", OWNER_COLORS.federal,
-                "nonprofit", OWNER_COLORS.nonprofit,
-                "municipal", OWNER_COLORS.municipal,
-                OWNER_COLORS.other,
+                "state", OWNER_TYPES.state.color,
+                "federal", OWNER_TYPES.federal.color,
+                "nonprofit", OWNER_TYPES.nonprofit.color,
+                "municipal", OWNER_TYPES.municipal.color,
+                OWNER_TYPES.other.color,
               ],
               "line-width": [
                 "case",
@@ -436,7 +420,7 @@ export default function NatureMap({ areas, speciesIndex }: NatureMapProps) {
             type="circle"
             filter={["has", "point_count"]}
             paint={{
-              "circle-color": "#2d6a4f",
+              "circle-color": "#1f5d42",
               "circle-radius": [
                 "step",
                 ["get", "point_count"],
@@ -471,11 +455,11 @@ export default function NatureMap({ areas, speciesIndex }: NatureMapProps) {
               "circle-color": [
                 "match",
                 ["get", "ownerType"],
-                "state", OWNER_COLORS.state,
-                "federal", OWNER_COLORS.federal,
-                "nonprofit", OWNER_COLORS.nonprofit,
-                "municipal", OWNER_COLORS.municipal,
-                OWNER_COLORS.other,
+                "state", OWNER_TYPES.state.color,
+                "federal", OWNER_TYPES.federal.color,
+                "nonprofit", OWNER_TYPES.nonprofit.color,
+                "municipal", OWNER_TYPES.municipal.color,
+                OWNER_TYPES.other.color,
               ],
               "circle-radius": [
                 "interpolate",
@@ -504,7 +488,7 @@ export default function NatureMap({ areas, speciesIndex }: NatureMapProps) {
               "text-max-width": 12,
             }}
             paint={{
-              "text-color": "#1a1a1a",
+              "text-color": "#16211b",
               "text-halo-color": "#ffffff",
               "text-halo-width": 1.5,
             }}
@@ -514,20 +498,15 @@ export default function NatureMap({ areas, speciesIndex }: NatureMapProps) {
       </Map>
 
       {/* Legend */}
-      <div className="absolute bottom-6 left-4 bg-white/95 backdrop-blur-sm rounded-xl p-3 shadow-md text-xs z-10">
-        <div className="font-semibold mb-1.5 text-text-primary">Owner Type</div>
-        {Object.entries({
-          state: "State",
-          federal: "Federal",
-          nonprofit: "Nonprofit",
-          municipal: "Municipal",
-        }).map(([key, label]) => (
-          <div key={key} className="flex items-center gap-1.5 mb-0.5">
+      <div className="absolute bottom-6 left-3 z-10 rounded-xl bg-card px-3.5 py-3 font-ui text-sm shadow-md">
+        <div className="mb-1 font-semibold">Owned by</div>
+        {["state", "federal", "nonprofit", "municipal"].map((key) => (
+          <div key={key} className="flex items-center gap-2 leading-6">
             <span
-              className="w-3 h-3 rounded-full inline-block"
-              style={{ backgroundColor: OWNER_COLORS[key] }}
+              className="inline-block h-3 w-3 rounded-full"
+              style={{ backgroundColor: OWNER_TYPES[key].color }}
             />
-            <span className="text-text-secondary">{label}</span>
+            {OWNER_TYPES[key].label}
           </div>
         ))}
       </div>

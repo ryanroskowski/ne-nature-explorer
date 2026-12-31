@@ -10,7 +10,6 @@ import type { TraitSchemaType } from "./types";
 interface TraitFilterOption {
   value: string;
   label: string;
-  icon?: string;
 }
 
 interface TraitFilterConfig {
@@ -35,10 +34,8 @@ export interface GroupBrowseConfig {
   /** Browse hub card config */
   browseCards: {
     href: string;
-    icon: string;
     title: string;
     description: string;
-    color: string;
     examples: string;
   }[];
 }
@@ -56,14 +53,14 @@ const plantConfig: GroupBrowseConfig = {
     label: "Growth Form",
     type: "grid",
     options: [
-      { value: "tree", label: "Trees", icon: "🌲" },
-      { value: "shrub", label: "Shrubs", icon: "🌿" },
-      { value: "herb", label: "Herbs", icon: "🌸" },
-      { value: "vine", label: "Vines", icon: "🌱" },
-      { value: "grass-sedge", label: "Grasses & Sedges", icon: "🌾" },
-      { value: "fern", label: "Ferns", icon: "🍃" },
-      { value: "moss", label: "Mosses & Clubmosses", icon: "🪨" },
-      { value: "aquatic", label: "Aquatic", icon: "💧" },
+      { value: "tree", label: "Trees" },
+      { value: "shrub", label: "Shrubs" },
+      { value: "herb", label: "Herbs" },
+      { value: "vine", label: "Vines" },
+      { value: "grass-sedge", label: "Grasses & Sedges" },
+      { value: "fern", label: "Ferns" },
+      { value: "moss", label: "Mosses & Clubmosses" },
+      { value: "aquatic", label: "Aquatic" },
     ],
   },
   secondaryFilters: [
@@ -102,26 +99,20 @@ const plantConfig: GroupBrowseConfig = {
   browseCards: [
     {
       href: "/browse/traits",
-      icon: "🌲",
       title: "Browse by Plant Type",
       description: "Trees, shrubs, herbs, ferns — filter by growth form, leaf type, fruit type, and habitat.",
-      color: "bg-forest/10 text-forest",
       examples: "Trees with cones, Shrubs with berries, Native ferns",
     },
     {
       href: "/browse/flowers",
-      icon: "🌸",
       title: "Browse by Flower",
       description: "Find plants by flower color, shape, and bloom season. Start with what you see.",
-      color: "bg-pink-100 text-pink-700",
       examples: "Pink bell-shaped, Yellow composites, Blue spring wildflowers",
     },
     {
       href: "/browse/monthly",
-      icon: "📅",
       title: "Monthly Field Guide",
       description: "What's blooming, fruiting, and changing each month — based on real observation data.",
-      color: "bg-amber-100 text-amber-700",
       examples: "March wildflowers, June bloom peak, October fall color",
     },
   ],
@@ -200,29 +191,25 @@ const birdConfig = makeAnimalConfig({
     label: "Size",
     type: "grid",
     options: [
-      { value: "tiny", label: "Tiny", icon: "🐦" },
-      { value: "small", label: "Small", icon: "🐦" },
-      { value: "medium", label: "Medium", icon: "🦅" },
-      { value: "large", label: "Large", icon: "🦆" },
-      { value: "very-large", label: "Very Large", icon: "🦢" },
+      { value: "tiny", label: "Tiny" },
+      { value: "small", label: "Small" },
+      { value: "medium", label: "Medium" },
+      { value: "large", label: "Large" },
+      { value: "very-large", label: "Very Large" },
     ],
   },
   secondaryFilters: [animalActivityFilter, animalDietFilter],
   browseCards: [
     {
       href: "/browse/traits",
-      icon: "🐦",
       title: "Browse by Size & Diet",
       description: "Filter birds by size, activity pattern, diet, and habitat.",
-      color: "bg-forest/10 text-forest",
       examples: "Small insectivores, Large raptors, Nocturnal birds",
     },
     {
       href: "/browse/monthly",
-      icon: "📅",
       title: "Monthly Field Guide",
       description: "What's migrating, nesting, or singing each month — real observation data.",
-      color: "bg-amber-100 text-amber-700",
       examples: "March arrivals, June nesting, October migration",
     },
   ],
@@ -236,29 +223,25 @@ const mammalConfig = makeAnimalConfig({
     label: "Size",
     type: "grid",
     options: [
-      { value: "tiny", label: "Tiny", icon: "🐁" },
-      { value: "small", label: "Small", icon: "🐿️" },
-      { value: "medium", label: "Medium", icon: "🦝" },
-      { value: "large", label: "Large", icon: "🦊" },
-      { value: "very-large", label: "Very Large", icon: "🦌" },
+      { value: "tiny", label: "Tiny" },
+      { value: "small", label: "Small" },
+      { value: "medium", label: "Medium" },
+      { value: "large", label: "Large" },
+      { value: "very-large", label: "Very Large" },
     ],
   },
   secondaryFilters: [animalActivityFilter, animalDietFilter],
   browseCards: [
     {
       href: "/browse/traits",
-      icon: "🦌",
       title: "Browse by Size & Diet",
       description: "Filter mammals by size, activity pattern, diet, and habitat.",
-      color: "bg-forest/10 text-forest",
       examples: "Nocturnal carnivores, Small rodents, Large herbivores",
     },
     {
       href: "/browse/monthly",
-      icon: "📅",
       title: "Monthly Field Guide",
       description: "What's active, hibernating, or breeding each month — real observation data.",
-      color: "bg-amber-100 text-amber-700",
       examples: "Spring emergence, Summer breeding, Fall foraging",
     },
   ],
@@ -272,29 +255,25 @@ const reptileConfig = makeAnimalConfig({
     label: "Size",
     type: "grid",
     options: [
-      { value: "tiny", label: "Tiny", icon: "🦎" },
-      { value: "small", label: "Small", icon: "🐍" },
-      { value: "medium", label: "Medium", icon: "🐢" },
-      { value: "large", label: "Large", icon: "🐊" },
-      { value: "very-large", label: "Very Large", icon: "🐢" },
+      { value: "tiny", label: "Tiny" },
+      { value: "small", label: "Small" },
+      { value: "medium", label: "Medium" },
+      { value: "large", label: "Large" },
+      { value: "very-large", label: "Very Large" },
     ],
   },
   secondaryFilters: [animalActivityFilter, animalDietFilter],
   browseCards: [
     {
       href: "/browse/traits",
-      icon: "🐍",
       title: "Browse by Size & Diet",
       description: "Filter reptiles by size, activity pattern, diet, and habitat.",
-      color: "bg-forest/10 text-forest",
       examples: "Small lizards, Aquatic turtles, Nocturnal snakes",
     },
     {
       href: "/browse/monthly",
-      icon: "📅",
       title: "Monthly Field Guide",
       description: "When different reptiles are active each month — real observation data.",
-      color: "bg-amber-100 text-amber-700",
       examples: "Spring emergence, Summer basking, Fall retreat",
     },
   ],
@@ -308,28 +287,24 @@ const amphibianConfig = makeAnimalConfig({
     label: "Size",
     type: "grid",
     options: [
-      { value: "tiny", label: "Tiny", icon: "🐸" },
-      { value: "small", label: "Small", icon: "🐸" },
-      { value: "medium", label: "Medium", icon: "🐸" },
-      { value: "large", label: "Large", icon: "🐸" },
+      { value: "tiny", label: "Tiny" },
+      { value: "small", label: "Small" },
+      { value: "medium", label: "Medium" },
+      { value: "large", label: "Large" },
     ],
   },
   secondaryFilters: [animalActivityFilter, animalDietFilter],
   browseCards: [
     {
       href: "/browse/traits",
-      icon: "🐸",
       title: "Browse by Size & Diet",
       description: "Filter amphibians by size, activity pattern, and habitat.",
-      color: "bg-forest/10 text-forest",
       examples: "Small tree frogs, Nocturnal salamanders",
     },
     {
       href: "/browse/monthly",
-      icon: "📅",
       title: "Monthly Field Guide",
       description: "When different amphibians are active each month — real observation data.",
-      color: "bg-amber-100 text-amber-700",
       examples: "Spring chorus, Summer breeding, Fall migration",
     },
   ],
@@ -343,29 +318,25 @@ const fishConfig = makeAnimalConfig({
     label: "Size",
     type: "grid",
     options: [
-      { value: "tiny", label: "Tiny", icon: "🐟" },
-      { value: "small", label: "Small", icon: "🐟" },
-      { value: "medium", label: "Medium", icon: "🐠" },
-      { value: "large", label: "Large", icon: "🐡" },
-      { value: "very-large", label: "Very Large", icon: "🦈" },
+      { value: "tiny", label: "Tiny" },
+      { value: "small", label: "Small" },
+      { value: "medium", label: "Medium" },
+      { value: "large", label: "Large" },
+      { value: "very-large", label: "Very Large" },
     ],
   },
   secondaryFilters: [animalActivityFilter, animalDietFilter],
   browseCards: [
     {
       href: "/browse/traits",
-      icon: "🐟",
       title: "Browse by Size & Diet",
       description: "Filter fish by size, activity pattern, diet, and habitat.",
-      color: "bg-forest/10 text-forest",
       examples: "Small freshwater, Large predators, Filter feeders",
     },
     {
       href: "/browse/monthly",
-      icon: "📅",
       title: "Monthly Field Guide",
       description: "Seasonal fish activity — real observation data.",
-      color: "bg-amber-100 text-amber-700",
       examples: "Spring spawning, Summer abundance",
     },
   ],
@@ -378,18 +349,14 @@ const genericAnimalConfig = makeAnimalConfig({
   browseCards: [
     {
       href: "/browse/traits",
-      icon: "🔍",
       title: "Browse by Traits",
       description: "Filter by size, activity pattern, diet, and habitat.",
-      color: "bg-forest/10 text-forest",
       examples: "Small nocturnal, Large predators, Coastal species",
     },
     {
       href: "/browse/monthly",
-      icon: "📅",
       title: "Monthly Field Guide",
       description: "What's active each month — real observation data.",
-      color: "bg-amber-100 text-amber-700",
       examples: "Spring emergence, Summer activity peak",
     },
   ],
@@ -408,14 +375,14 @@ const fungusConfig: GroupBrowseConfig = {
     label: "Fruiting Body",
     type: "grid",
     options: [
-      { value: "cap-and-stem", label: "Cap & Stem", icon: "🍄" },
-      { value: "bracket", label: "Bracket/Shelf", icon: "🪵" },
-      { value: "puffball", label: "Puffball", icon: "⚪" },
-      { value: "cup", label: "Cup/Disc", icon: "🥣" },
-      { value: "coral", label: "Coral/Club", icon: "🪸" },
-      { value: "crust", label: "Crust/Skin", icon: "📜" },
-      { value: "jelly", label: "Jelly", icon: "🫧" },
-      { value: "other", label: "Other", icon: "🔬" },
+      { value: "cap-and-stem", label: "Cap & Stem" },
+      { value: "bracket", label: "Bracket/Shelf" },
+      { value: "puffball", label: "Puffball" },
+      { value: "cup", label: "Cup/Disc" },
+      { value: "coral", label: "Coral/Club" },
+      { value: "crust", label: "Crust/Skin" },
+      { value: "jelly", label: "Jelly" },
+      { value: "other", label: "Other" },
     ],
   },
   secondaryFilters: [
@@ -462,18 +429,14 @@ const fungusConfig: GroupBrowseConfig = {
   browseCards: [
     {
       href: "/browse/traits",
-      icon: "🍄",
       title: "Browse by Fruiting Body",
       description: "Cap & stem, bracket, puffball, coral — filter by shape, substrate, and color.",
-      color: "bg-forest/10 text-forest",
       examples: "Gilled mushrooms on wood, White puffballs, Red bracket fungi",
     },
     {
       href: "/browse/monthly",
-      icon: "📅",
       title: "Monthly Field Guide",
       description: "When different fungi fruit each month — real observation data.",
-      color: "bg-amber-100 text-amber-700",
       examples: "April morels, July boletes, September chanterelles",
     },
   ],
@@ -492,10 +455,10 @@ const lichenConfig: GroupBrowseConfig = {
     label: "Growth Form",
     type: "grid",
     options: [
-      { value: "foliose", label: "Foliose (Leafy)", icon: "🍃" },
-      { value: "crustose", label: "Crustose (Crusty)", icon: "🪨" },
-      { value: "fruticose", label: "Fruticose (Shrubby)", icon: "🌿" },
-      { value: "squamulose", label: "Squamulose (Scaly)", icon: "🐉" },
+      { value: "foliose", label: "Foliose (Leafy)" },
+      { value: "crustose", label: "Crustose (Crusty)" },
+      { value: "fruticose", label: "Fruticose (Shrubby)" },
+      { value: "squamulose", label: "Squamulose (Scaly)" },
     ],
   },
   secondaryFilters: [
@@ -529,18 +492,14 @@ const lichenConfig: GroupBrowseConfig = {
   browseCards: [
     {
       href: "/browse/traits",
-      icon: "🪨",
       title: "Browse by Growth Form",
       description: "Foliose, crustose, fruticose — filter by shape, color, and substrate.",
-      color: "bg-forest/10 text-forest",
       examples: "Green foliose on bark, Orange crustose on rock",
     },
     {
       href: "/browse/monthly",
-      icon: "📅",
       title: "Monthly Field Guide",
       description: "When to find lichens each month — real observation data.",
-      color: "bg-amber-100 text-amber-700",
       examples: "March bark surveys, June fruiting bodies",
     },
   ],
@@ -559,12 +518,12 @@ const insectConfig: GroupBrowseConfig = {
     label: "Insect Type",
     type: "grid",
     options: [
-      { value: "butterfly", label: "Butterflies", icon: "🦋" },
-      { value: "dragonfly", label: "Dragonflies", icon: "🪰" },
-      { value: "bee", label: "Bees", icon: "🐝" },
-      { value: "moth", label: "Moths", icon: "🦋" },
-      { value: "beetle", label: "Beetles", icon: "🪲" },
-      { value: "grasshopper", label: "Grasshoppers", icon: "🦗" },
+      { value: "butterfly", label: "Butterflies" },
+      { value: "dragonfly", label: "Dragonflies" },
+      { value: "bee", label: "Bees" },
+      { value: "moth", label: "Moths" },
+      { value: "beetle", label: "Beetles" },
+      { value: "grasshopper", label: "Grasshoppers" },
     ],
   },
   secondaryFilters: [
@@ -596,18 +555,14 @@ const insectConfig: GroupBrowseConfig = {
   browseCards: [
     {
       href: "/browse/traits",
-      icon: "🦋",
       title: "Browse by Type",
       description: "Butterflies, dragonflies, bees, beetles — filter by type, size, and habitat.",
-      color: "bg-forest/10 text-forest",
       examples: "Large butterflies, Spotted beetles, Meadow bees",
     },
     {
       href: "/browse/monthly",
-      icon: "📅",
       title: "Monthly Field Guide",
       description: "When different insects are active each month — real observation data.",
-      color: "bg-amber-100 text-amber-700",
       examples: "May emergence, July flight peak, September monarchs",
     },
   ],

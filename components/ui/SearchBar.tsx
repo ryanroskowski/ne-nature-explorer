@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Fuse from "fuse.js";
 import GroupIcon from "@/components/ui/GroupIcon";
+import Icon from "@/components/ui/Icon";
 import type { SearchEntry } from "@/lib/types";
 
 // Search index cached globally (all groups merged)
@@ -37,30 +38,6 @@ async function loadSearchIndex(): Promise<Fuse<SearchEntry>> {
 export async function getSearchFuse(): Promise<Fuse<SearchEntry>> {
   return loadSearchIndex();
 }
-
-const GROUP_ICONS: Record<string, string> = {
-  plants: "🌿",
-  birds: "🐦",
-  fungi: "🍄",
-  mammals: "🦌",
-  amphibians: "🐸",
-  reptiles: "🐍",
-  insects: "🦋",
-  lichens: "🌱",
-  arachnids: "🕷️",
-  mollusks: "🐚",
-  fish: "🐟",
-  crustaceans: "🦀",
-  myriapods: "🐛",
-  cnidarians: "🌊",
-  echinoderms: "⭐",
-};
-
-const typeIcons: Record<string, string> = {
-  species: "🌿",
-  genus: "🌳",
-  family: "📂",
-};
 
 // Maximum results to show in the dropdown. Extra results are reachable via
 // the "See all results" footer link, which takes the user to /search.
@@ -203,24 +180,14 @@ export default function SearchBar() {
   return (
     <div className="relative">
       <div className="relative">
-        <svg
-          className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-          />
-        </svg>
+        <Icon
+          name="search"
+          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/60"
+        />
         <input
           ref={inputRef}
           type="text"
-          placeholder="Search species..."
+          placeholder="Search species"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -231,10 +198,10 @@ export default function SearchBar() {
           aria-activedescendant={selectedIndex >= 0 ? `search-result-${selectedIndex}` : undefined}
           aria-autocomplete="list"
           aria-label="Search species by name"
-          className="w-full pl-8 pr-10 py-1.5 text-sm font-ui bg-card border border-border rounded-lg focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest/20 placeholder-text-muted"
+          className="h-10 w-full rounded-lg bg-white/10 pl-9 pr-9 font-ui text-sm text-white placeholder-white/60 transition-colors hover:bg-white/15 focus:bg-white/15"
         />
         <kbd
-          className="hidden md:inline-flex absolute right-2 top-1/2 -translate-y-1/2 items-center px-1.5 py-0.5 rounded border border-border bg-cream-dark text-[10px] font-ui text-text-muted pointer-events-none"
+          className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 items-center rounded border border-white/25 px-1.5 font-ui text-xs text-white/60 lg:inline-flex"
           aria-hidden="true"
           title="Press / to focus search"
         >
@@ -248,7 +215,7 @@ export default function SearchBar() {
           id={listboxId}
           role="listbox"
           aria-label="Search results"
-          className="absolute top-full right-0 mt-1 bg-card border border-border rounded-xl shadow-lg overflow-hidden z-50 min-w-[340px] max-w-[440px]"
+          className="absolute right-0 top-full z-50 mt-2 w-full overflow-hidden rounded-xl bg-card text-text-primary shadow-xl lg:w-[26rem]"
         >
           {results.map((entry, i) => (
             <button
@@ -259,29 +226,21 @@ export default function SearchBar() {
               onClick={() => navigate(entry)}
               onMouseEnter={() => setSelectedIndex(i)}
               className={`w-full text-left px-3 py-2 flex items-center gap-2.5 text-sm transition-colors border-b border-border/40 last:border-b-0 ${
-                i === selectedIndex ? "bg-forest/5" : "hover:bg-cream-dark"
+                i === selectedIndex ? "bg-forest/5" : "hover:bg-paper-dark"
               }`}
             >
-              <span className="shrink-0 w-8 h-8 rounded-md overflow-hidden bg-cream-dark flex items-center justify-center">
+              <span className="shrink-0 w-10 h-10 rounded-md overflow-hidden bg-paper-dark flex items-center justify-center">
                 {entry.type === "species" && entry.thumbnailUrl ? (
                   <Image
                     src={entry.thumbnailUrl}
                     alt=""
-                    width={32}
-                    height={32}
+                    width={40}
+                    height={40}
                     className="w-full h-full object-cover"
                     unoptimized
                   />
-                ) : entry.type === "species" ? (
-                  <GroupIcon
-                    groupKey={entry.group || "plants"}
-                    emoji={GROUP_ICONS[entry.group || "plants"]}
-                    size={18}
-                  />
                 ) : (
-                  <span className="text-base" aria-hidden="true">
-                    {typeIcons[entry.type]}
-                  </span>
+                  <GroupIcon groupKey={entry.group || "plants"} size={40} />
                 )}
               </span>
               <div className="min-w-0 flex-1">
@@ -308,19 +267,17 @@ export default function SearchBar() {
               className={`w-full text-left px-3 py-2.5 flex items-center gap-2 text-sm font-ui transition-colors border-t border-border ${
                 selectedIndex === seeAllIndex
                   ? "bg-forest/10 text-forest"
-                  : "bg-cream-dark/60 text-forest hover:bg-forest/5"
+                  : "bg-paper-dark/60 text-forest hover:bg-forest/5"
               }`}
             >
-              <span aria-hidden="true">🔎</span>
+              <Icon name="search" className="h-4 w-4" />
               <span className="font-medium">
                 See all {totalMatches} results for
               </span>
               <span className="font-medium italic truncate">
                 &ldquo;{query}&rdquo;
               </span>
-              <span className="ml-auto" aria-hidden="true">
-                →
-              </span>
+              <Icon name="arrow" className="ml-auto h-4 w-4" />
             </button>
           )}
         </div>

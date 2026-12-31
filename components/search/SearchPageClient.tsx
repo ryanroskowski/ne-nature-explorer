@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "@/components/ui/AppLink";
 import Fuse from "fuse.js";
+import Icon from "@/components/ui/Icon";
 import SpeciesCard from "@/components/ui/SpeciesCard";
 import GroupIcon from "@/components/ui/GroupIcon";
 import type { SearchEntry, GroupInfo, AbundanceTier } from "@/lib/types";
@@ -36,12 +37,12 @@ interface AreaSearchEntry {
 // Constants
 // ============================================================
 
-const ABUNDANCE_TIERS: { tier: AbundanceTier; label: string; icon: string }[] = [
-  { tier: "very-common", label: "Very common", icon: "🌟" },
-  { tier: "common", label: "Common", icon: "✨" },
-  { tier: "moderate", label: "Moderate", icon: "🔹" },
-  { tier: "uncommon", label: "Uncommon", icon: "🔸" },
-  { tier: "rare", label: "Rare", icon: "💎" },
+const ABUNDANCE_TIERS: { tier: AbundanceTier; label: string }[] = [
+  { tier: "very-common", label: "Very common" },
+  { tier: "common", label: "Common" },
+  { tier: "moderate", label: "Moderate" },
+  { tier: "uncommon", label: "Uncommon" },
+  { tier: "rare", label: "Rare" },
 ];
 
 type SortMode = "relevance" | "alphabetical";
@@ -299,7 +300,11 @@ export default function SearchPageClient({
       .map((r) => r.item)
       .filter((e) => e.type === "species");
 
+    const seen = new Set<string>();
     const filtered = raw.filter((e) => {
+      // A few species are listed under two groups (lichens are also fungi)
+      if (seen.has(e.slug)) return false;
+      seen.add(e.slug);
       if (selectedGroups.size > 0 && !selectedGroups.has(e.group || "")) {
         return false;
       }
@@ -400,40 +405,22 @@ export default function SearchPageClient({
   // ----- Render -----
   return (
     <div>
-      {/* Header + search input */}
-      <header className="mb-6">
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-text-primary">
-          Search
-        </h1>
-        <p className="text-text-secondary mt-1.5 text-base">
-          Search across species, articles, and nature areas in New England.
-        </p>
-
-        <div className="relative mt-5">
-          <svg
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-            />
-          </svg>
+      <div className="mb-8">
+        <div className="relative max-w-3xl">
+          <Icon
+            name="search"
+            className="pointer-events-none absolute left-4 top-1/2 h-6 w-6 -translate-y-1/2 text-text-muted"
+          />
           <input
             ref={inputRef}
             type="text"
-            placeholder="Try 'oak', 'warbler', or 'mushroom'…"
+            placeholder="Oak, warbler, Acadia…"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setShowMoreSpecies(false);
             }}
-            className="w-full pl-12 pr-4 py-3 text-base font-ui bg-card border-2 border-border rounded-xl focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/20 placeholder-text-muted"
+            className="h-14 w-full rounded-xl border-2 border-border-dark bg-card pl-13 pr-14 font-ui text-lg placeholder-text-muted focus:border-forest focus:outline-none"
             aria-label="Search species, articles, and nature areas"
           />
           {query && (
@@ -442,22 +429,10 @@ export default function SearchPageClient({
                 setQuery("");
                 inputRef.current?.focus();
               }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-cream-dark text-text-muted hover:text-text-primary"
+              className="absolute right-1.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-text-secondary hover:bg-paper-dark hover:text-text-primary"
               aria-label="Clear search"
             >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
+              <Icon name="close" />
             </button>
           )}
         </div>
@@ -466,44 +441,25 @@ export default function SearchPageClient({
         <div className="flex flex-wrap items-center gap-2 mt-4">
           <button
             onClick={() => setShowFilters((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-ui border transition-colors ${
-              showFilters
-                ? "bg-forest text-white border-forest"
-                : "bg-card border-border hover:border-forest/40"
-            }`}
+            className={`btn text-sm ${showFilters ? "" : "btn-quiet"}`}
             aria-expanded={showFilters}
             aria-controls="search-filters"
           >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L14 13.414V19a1 1 0 01-.293.707l-2 2A1 1 0 0110 21v-7.586L3.293 6.707A1 1 0 013 6V4z"
-              />
-            </svg>
+            <Icon name="filter" />
             Filters
             {filterCount > 0 && (
-              <span className="ml-0.5 bg-white/20 px-1.5 py-0.5 rounded-full text-xs">
+              <span className="rounded-md bg-blaze px-1.5 text-xs text-forest-dark">
                 {filterCount}
               </span>
             )}
           </button>
-
-          <div className="h-5 w-px bg-border mx-1" aria-hidden="true" />
 
           <label className="text-sm font-ui text-text-secondary flex items-center gap-1.5">
             <span className="sr-only">Sort by</span>
             <select
               value={sortMode}
               onChange={(e) => setSortMode(e.target.value as SortMode)}
-              className="bg-card border border-border rounded-full px-3 py-1.5 text-sm font-ui focus:outline-none focus:border-forest"
+              className="h-11 rounded-xl border-0 bg-paper-dark px-3.5 font-ui text-sm font-medium text-text-primary"
             >
               <option value="relevance">Sort: Relevance</option>
               <option value="alphabetical">Sort: A-Z</option>
@@ -513,7 +469,7 @@ export default function SearchPageClient({
           {filterCount > 0 && (
             <button
               onClick={clearFilters}
-              className="text-sm font-ui text-forest hover:text-forest-light underline"
+              className="h-11 px-2 text-sm font-ui font-medium text-forest underline underline-offset-4"
             >
               Clear all filters
             </button>
@@ -524,7 +480,7 @@ export default function SearchPageClient({
         {showFilters && (
           <div
             id="search-filters"
-            className="mt-4 p-4 rounded-xl border border-border bg-cream-dark/40"
+            className="mt-4 rounded-2xl border border-border bg-card p-5"
           >
             <FilterGroup label="Taxon group">
               <div className="flex flex-wrap gap-2">
@@ -534,13 +490,13 @@ export default function SearchPageClient({
                     <button
                       key={g.key}
                       onClick={() => toggleGroup(g.key)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-ui border transition-colors ${
+                      className={`inline-flex h-10 items-center gap-2 rounded-lg pl-1.5 pr-3 text-sm font-ui transition-colors ${
                         active
-                          ? "bg-forest text-white border-forest"
-                          : "bg-card border-border hover:border-forest/40"
+                          ? "bg-forest text-white"
+                          : "bg-paper-dark text-text-primary hover:bg-border"
                       }`}
                     >
-                      <GroupIcon groupKey={g.key} emoji={g.icon} size={14} />
+                      <GroupIcon groupKey={g.key} size={28} />
                       {g.label}
                     </button>
                   );
@@ -550,19 +506,18 @@ export default function SearchPageClient({
 
             <FilterGroup label="Abundance">
               <div className="flex flex-wrap gap-2">
-                {ABUNDANCE_TIERS.map(({ tier, label, icon }) => {
+                {ABUNDANCE_TIERS.map(({ tier, label }) => {
                   const active = selectedTiers.has(tier);
                   return (
                     <button
                       key={tier}
                       onClick={() => toggleTier(tier)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-ui border transition-colors ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-ui transition-colors ${
                         active
-                          ? "bg-forest text-white border-forest"
-                          : "bg-card border-border hover:border-forest/40"
+                          ? "bg-forest text-white"
+                          : "bg-paper-dark text-text-primary hover:bg-border"
                       }`}
                     >
-                      <span aria-hidden="true">{icon}</span>
                       {label}
                     </button>
                   );
@@ -585,10 +540,10 @@ export default function SearchPageClient({
                         key as "all" | "native" | "introduced" | "invasive"
                       )
                     }
-                    className={`px-3 py-1.5 rounded-full text-sm font-ui border transition-colors ${
+                    className={`px-3.5 py-2 rounded-lg text-sm font-ui transition-colors ${
                       nativeFilter === key
-                        ? "bg-forest text-white border-forest"
-                        : "bg-card border-border hover:border-forest/40"
+                        ? "bg-forest text-white"
+                        : "bg-paper-dark text-text-primary hover:bg-border"
                     }`}
                   >
                     {label}
@@ -598,7 +553,7 @@ export default function SearchPageClient({
             </FilterGroup>
           </div>
         )}
-      </header>
+      </div>
 
       {/* Body */}
       {!hasQuery ? (
@@ -607,20 +562,19 @@ export default function SearchPageClient({
           onPickRecent={(q) => setQuery(q)}
         />
       ) : isLoadingIndexes ? (
-        <div className="text-text-muted text-center py-16">Loading search…</div>
+        <div className="py-8 text-text-secondary">Loading search…</div>
       ) : noResults ? (
         <NoResults query={debouncedQuery} onClearFilters={clearFilters} hasFilters={filterCount > 0} />
       ) : (
-        <div className="space-y-10">
+        <div className="space-y-14">
           {/* Taxa (genera + families) */}
           {taxaResults.length > 0 && (
             <section>
               <SectionHeader
                 title="Genera & families"
                 count={taxaResults.length}
-                icon="🌳"
               />
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
                 {taxaResults.map((t) => (
                   <TaxonCard key={t.slug} entry={t} />
                 ))}
@@ -634,9 +588,8 @@ export default function SearchPageClient({
               <SectionHeader
                 title="Species"
                 count={speciesResults.length}
-                icon="🪶"
               />
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-8">
                 {visibleSpecies.map((s) => (
                   <SpeciesCard
                     key={s.slug}
@@ -651,10 +604,10 @@ export default function SearchPageClient({
                 ))}
               </div>
               {!showMoreSpecies && speciesResults.length > SPECIES_INITIAL && (
-                <div className="flex justify-center mt-5">
+                <div className="mt-7">
                   <button
                     onClick={() => setShowMoreSpecies(true)}
-                    className="px-5 py-2.5 rounded-xl border border-border bg-card text-sm font-ui font-medium text-text-primary hover:bg-cream-dark hover:border-forest/30 transition-colors"
+                    className="btn btn-quiet"
                   >
                     Show {speciesResults.length - SPECIES_INITIAL} more species
                   </button>
@@ -669,9 +622,8 @@ export default function SearchPageClient({
               <SectionHeader
                 title="Articles"
                 count={articleResults.length}
-                icon="📖"
               />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid gap-x-8 sm:grid-cols-2">
                 {articleResults.map((a) => (
                   <ArticleCard key={a.slug} entry={a} />
                 ))}
@@ -685,9 +637,8 @@ export default function SearchPageClient({
               <SectionHeader
                 title="Nature areas"
                 count={areaResults.length}
-                icon="🗺️"
               />
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
                 {areaResults.map((a) => (
                   <AreaCard key={a.id} entry={a} />
                 ))}
@@ -715,7 +666,7 @@ function FilterGroup({
 }) {
   return (
     <div className={last ? "" : "mb-4"}>
-      <div className="text-xs font-ui font-semibold text-text-muted uppercase tracking-wider mb-2">
+      <div className="mb-2 font-ui text-sm font-semibold">
         {label}
       </div>
       {children}
@@ -723,98 +674,47 @@ function FilterGroup({
   );
 }
 
-function SectionHeader({
-  title,
-  count,
-  icon,
-}: {
-  title: string;
-  count: number;
-  icon: string;
-}) {
+function SectionHeader({ title, count }: { title: string; count: number }) {
   return (
-    <div className="flex items-center gap-2 mb-3">
-      <span className="text-xl" aria-hidden="true">
-        {icon}
-      </span>
-      <h2 className="font-serif text-xl font-bold text-text-primary">
-        {title}
-      </h2>
-      <span className="text-sm font-ui text-text-muted">({count})</span>
-    </div>
+    <h2 className="mb-4 text-2xl font-bold">
+      {title}
+      <span className="ml-2.5 font-ui text-base font-normal text-text-secondary">{count}</span>
+    </h2>
   );
 }
 
+const rowClass = "group block border-t border-border py-3.5";
+const rowTitleClass = "link-title block font-display text-lg font-semibold leading-snug";
+
 function TaxonCard({ entry }: { entry: SearchEntry }) {
-  const icon = entry.type === "genus" ? "🌳" : "📂";
   return (
-    <Link
-      href={`/${entry.slug}`}
-      className="block bg-card rounded-xl border border-border p-4 hover:-translate-y-0.5 hover:shadow-md hover:border-forest/30 transition-all"
-    >
-      <div className="flex items-center gap-2">
-        <span className="text-lg" aria-hidden="true">
-          {icon}
-        </span>
-        <div className="min-w-0">
-          <div className="font-serif font-semibold text-text-primary capitalize">
-            {entry.commonName}
-          </div>
-          <div className="text-xs italic text-text-secondary">
-            {entry.scientificName}
-          </div>
-        </div>
-        <span className="ml-auto text-xs font-ui text-text-muted">
-          {entry.type}
-        </span>
-      </div>
+    <Link href={`/${entry.slug}`} className={rowClass}>
+      <span className={`${rowTitleClass} capitalize`}>{entry.commonName}</span>
+      <span className="text-sm text-text-secondary">
+        <i>{entry.scientificName}</i>, {entry.type}
+      </span>
     </Link>
   );
 }
 
 function ArticleCard({ entry }: { entry: ArticleSearchEntry }) {
   return (
-    <Link
-      href={`/learn/${entry.slug}`}
-      className="block bg-card rounded-xl border border-border p-4 hover:-translate-y-0.5 hover:shadow-md hover:border-forest/30 transition-all"
-    >
-      <div className="flex items-start gap-3">
-        <span className="text-2xl shrink-0" aria-hidden="true">
-          {entry.icon}
-        </span>
-        <div className="min-w-0">
-          <div className="font-serif font-semibold text-text-primary">
-            {entry.title}
-          </div>
-          <div className="text-sm text-text-secondary mt-0.5">
-            {entry.subtitle}
-          </div>
-          {entry.preview && (
-            <div className="text-xs text-text-muted mt-2 line-clamp-2">
-              {entry.preview}
-            </div>
-          )}
-        </div>
-      </div>
+    <Link href={`/learn/${entry.slug}`} className={rowClass}>
+      <span className={rowTitleClass}>{entry.title}</span>
+      <span className="mt-0.5 block text-base leading-snug text-text-secondary">
+        {entry.subtitle}
+      </span>
     </Link>
   );
 }
 
 function AreaCard({ entry }: { entry: AreaSearchEntry }) {
   return (
-    <Link
-      href={`/map?area=${encodeURIComponent(entry.id)}`}
-      className="block bg-card rounded-xl border border-border p-4 hover:-translate-y-0.5 hover:shadow-md hover:border-forest/30 transition-all"
-    >
-      <div className="font-serif font-semibold text-text-primary">
-        {entry.name}
-      </div>
-      <div className="text-xs text-text-secondary mt-0.5">
-        {entry.state} · {entry.owner}
-      </div>
-      <div className="text-xs text-text-muted font-ui mt-1">
-        {entry.acreage.toLocaleString()} acres · {entry.purpose}
-      </div>
+    <Link href={`/map?area=${encodeURIComponent(entry.id)}`} className={rowClass}>
+      <span className={rowTitleClass}>{entry.name}</span>
+      <span className="mt-0.5 block font-ui text-sm text-text-secondary">
+        {entry.state} · {entry.acreage.toLocaleString()} acres · {entry.owner}
+      </span>
     </Link>
   );
 }
@@ -828,10 +728,10 @@ function EmptyPrompt({
 }) {
   const suggestions = ["oak", "warbler", "fern", "mushroom", "hawk", "turtle"];
   return (
-    <div className="py-8">
+    <div>
       {recent.length > 0 && (
         <section className="mb-10">
-          <h2 className="font-serif text-lg font-bold text-text-primary mb-3">
+          <h2 className="mb-3 text-xl font-bold">
             Recent searches
           </h2>
           <div className="flex flex-wrap gap-2">
@@ -839,9 +739,8 @@ function EmptyPrompt({
               <button
                 key={q}
                 onClick={() => onPickRecent(q)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card border border-border text-sm font-ui hover:border-forest/30 hover:bg-cream-dark transition-colors"
+                className="btn btn-quiet font-medium"
               >
-                <span aria-hidden="true">🕒</span>
                 {q}
               </button>
             ))}
@@ -850,17 +749,16 @@ function EmptyPrompt({
       )}
 
       <section>
-        <h2 className="font-serif text-lg font-bold text-text-primary mb-3">
-          Try searching for…
+        <h2 className="mb-3 text-xl font-bold">
+          Try one of these
         </h2>
         <div className="flex flex-wrap gap-2">
           {suggestions.map((s) => (
             <button
               key={s}
               onClick={() => onPickRecent(s)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card border border-border text-sm font-ui hover:border-forest/30 hover:bg-cream-dark transition-colors"
+              className="btn btn-quiet font-medium"
             >
-              <span aria-hidden="true">✨</span>
               {s}
             </button>
           ))}
@@ -880,21 +778,18 @@ function NoResults({
   hasFilters: boolean;
 }) {
   return (
-    <div className="text-center py-16">
-      <div className="text-5xl mb-3" aria-hidden="true">
-        🔍
-      </div>
-      <h2 className="font-serif text-xl font-bold text-text-primary">
+    <div className="py-8">
+      <h2 className="text-2xl font-bold">
         No results for &ldquo;{query}&rdquo;
       </h2>
-      <p className="text-text-secondary mt-2 max-w-md mx-auto">
+      <p className="mt-2 max-w-[55ch] text-text-secondary">
         Try a different spelling or a simpler term. You can also search for
         common names, scientific names, genera, or families.
       </p>
       {hasFilters && (
         <button
           onClick={onClearFilters}
-          className="mt-4 px-5 py-2 rounded-xl bg-forest text-white text-sm font-ui font-medium hover:bg-forest-light transition-colors"
+          className="btn mt-5"
         >
           Clear all filters
         </button>

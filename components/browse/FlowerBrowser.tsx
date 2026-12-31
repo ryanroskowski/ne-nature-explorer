@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import SpeciesCard from "@/components/ui/SpeciesCard";
+import Icon from "@/components/ui/Icon";
 import FlowerColorPicker from "./FlowerColorPicker";
 import type { BrowseEntry, FlowerShape, BloomPeriod, GrowthForm } from "@/lib/types";
 
@@ -143,7 +144,7 @@ export default function FlowerBrowser({ entries }: { entries: BrowseEntry[] }) {
       <div className="space-y-4 mb-6">
         {/* Flower Shape */}
         <div>
-          <h3 className="text-sm font-ui font-semibold text-text-primary mb-2">Flower Shape</h3>
+          <h3 className="mb-2 font-ui text-base font-semibold">Flower shape</h3>
           <div className="flex flex-wrap gap-2">
             {FLOWER_SHAPES.map((s) => {
               const isActive = filters.shapes.includes(s.value);
@@ -151,10 +152,10 @@ export default function FlowerBrowser({ entries }: { entries: BrowseEntry[] }) {
                 <button
                   key={s.value}
                   onClick={() => toggleShape(s.value)}
-                  className={`px-3 py-1.5 rounded-full text-sm font-ui transition-colors ${
+                  className={`px-3.5 py-2 rounded-lg text-sm font-ui transition-colors ${
                     isActive
                       ? "bg-forest text-white"
-                      : "bg-cream-dark text-text-secondary hover:bg-cream-dark/80"
+                      : "bg-paper-dark text-text-primary hover:bg-border"
                   }`}
                   aria-pressed={isActive}
                 >
@@ -167,7 +168,7 @@ export default function FlowerBrowser({ entries }: { entries: BrowseEntry[] }) {
 
         {/* Bloom Period */}
         <div>
-          <h3 className="text-sm font-ui font-semibold text-text-primary mb-2">Bloom Period</h3>
+          <h3 className="mb-2 font-ui text-base font-semibold">Bloom period</h3>
           <div className="flex flex-wrap gap-2">
             {BLOOM_PERIODS.map((bp) => {
               const isActive = filters.bloomPeriods.includes(bp.value);
@@ -175,10 +176,10 @@ export default function FlowerBrowser({ entries }: { entries: BrowseEntry[] }) {
                 <button
                   key={bp.value}
                   onClick={() => toggleBloom(bp.value)}
-                  className={`px-3 py-1.5 rounded-full text-sm font-ui transition-colors ${
+                  className={`px-3.5 py-2 rounded-lg text-sm font-ui transition-colors ${
                     isActive
                       ? "bg-forest text-white"
-                      : "bg-cream-dark text-text-secondary hover:bg-cream-dark/80"
+                      : "bg-paper-dark text-text-primary hover:bg-border"
                   }`}
                   aria-pressed={isActive}
                 >
@@ -191,7 +192,7 @@ export default function FlowerBrowser({ entries }: { entries: BrowseEntry[] }) {
 
         {/* Growth Form */}
         <div>
-          <h3 className="text-sm font-ui font-semibold text-text-primary mb-2">Growth Form</h3>
+          <h3 className="mb-2 font-ui text-base font-semibold">Growth form</h3>
           <div className="flex flex-wrap gap-2">
             {GROWTH_FORMS.map((gf) => {
               const isActive = filters.growthForms.includes(gf.value);
@@ -199,10 +200,10 @@ export default function FlowerBrowser({ entries }: { entries: BrowseEntry[] }) {
                 <button
                   key={gf.value}
                   onClick={() => toggleGrowthForm(gf.value)}
-                  className={`px-3 py-1.5 rounded-full text-sm font-ui transition-colors ${
+                  className={`px-3.5 py-2 rounded-lg text-sm font-ui transition-colors ${
                     isActive
                       ? "bg-forest text-white"
-                      : "bg-cream-dark text-text-secondary hover:bg-cream-dark/80"
+                      : "bg-paper-dark text-text-primary hover:bg-border"
                   }`}
                   aria-pressed={isActive}
                 >
@@ -218,41 +219,41 @@ export default function FlowerBrowser({ entries }: { entries: BrowseEntry[] }) {
       {hasAnyFilter && (
         <div className="flex flex-wrap items-center gap-2 mb-4">
           {filters.colors.map((c) => (
-            <span key={c} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-forest/10 text-forest text-sm font-ui capitalize">
+            <span key={c} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-forest/12 text-forest text-sm font-ui capitalize">
               <span className="w-3 h-3 rounded-full border border-current/20" style={{ backgroundColor: COLOR_MAP[c] || c }} />
               {c}
-              <button onClick={() => toggleColor(c)} className="hover:text-forest-dark" aria-label={`Remove ${c} filter`}>
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+              <button onClick={() => toggleColor(c)} className="-my-1 -mr-1.5 flex h-8 w-8 items-center justify-center hover:text-forest-dark" aria-label={`Remove ${c} filter`}>
+                <Icon name="close" className="h-3.5 w-3.5" />
               </button>
             </span>
           ))}
           {filters.shapes.map((s) => (
-            <span key={s} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-forest/10 text-forest text-sm font-ui">
+            <span key={s} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-forest/12 text-forest text-sm font-ui">
               {FLOWER_SHAPES.find((fs) => fs.value === s)?.label}
-              <button onClick={() => toggleShape(s)} className="hover:text-forest-dark" aria-label={`Remove ${s} filter`}>
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+              <button onClick={() => toggleShape(s)} className="-my-1 -mr-1.5 flex h-8 w-8 items-center justify-center hover:text-forest-dark" aria-label={`Remove ${s} filter`}>
+                <Icon name="close" className="h-3.5 w-3.5" />
               </button>
             </span>
           ))}
           {filters.bloomPeriods.map((bp) => (
-            <span key={bp} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-forest/10 text-forest text-sm font-ui">
+            <span key={bp} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-forest/12 text-forest text-sm font-ui">
               {BLOOM_PERIODS.find((b) => b.value === bp)?.label}
-              <button onClick={() => toggleBloom(bp)} className="hover:text-forest-dark" aria-label={`Remove ${bp} filter`}>
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+              <button onClick={() => toggleBloom(bp)} className="-my-1 -mr-1.5 flex h-8 w-8 items-center justify-center hover:text-forest-dark" aria-label={`Remove ${bp} filter`}>
+                <Icon name="close" className="h-3.5 w-3.5" />
               </button>
             </span>
           ))}
           {filters.growthForms.map((gf) => (
-            <span key={gf} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-forest/10 text-forest text-sm font-ui">
+            <span key={gf} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-forest/12 text-forest text-sm font-ui">
               {GROWTH_FORMS.find((g) => g.value === gf)?.label}
-              <button onClick={() => toggleGrowthForm(gf)} className="hover:text-forest-dark" aria-label={`Remove ${gf} filter`}>
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+              <button onClick={() => toggleGrowthForm(gf)} className="-my-1 -mr-1.5 flex h-8 w-8 items-center justify-center hover:text-forest-dark" aria-label={`Remove ${gf} filter`}>
+                <Icon name="close" className="h-3.5 w-3.5" />
               </button>
             </span>
           ))}
           <button
             onClick={clearAll}
-            className="text-sm font-ui text-text-muted hover:text-text-secondary transition-colors"
+            className="h-9 px-1 font-ui text-sm font-medium text-forest underline underline-offset-4"
           >
             Clear all
           </button>
@@ -260,26 +261,26 @@ export default function FlowerBrowser({ entries }: { entries: BrowseEntry[] }) {
       )}
 
       {/* Results count */}
-      <p className="text-sm font-ui text-text-muted mb-4">
+      <p className="mb-4 font-ui text-base text-text-secondary">
         {filtered.length === entries.length
-          ? `${entries.length} flowering species`
-          : `${filtered.length} of ${entries.length} flowering species`}
+          ? `${entries.length.toLocaleString()} flowering species`
+          : `${filtered.length.toLocaleString()} of ${entries.length.toLocaleString()} flowering species`}
       </p>
 
       {/* Results grid */}
       {filtered.length === 0 ? (
-        <div className="text-center py-16 text-text-muted">
+        <div className="py-10">
           <p className="text-lg">No species match these filters.</p>
           <button
             onClick={clearAll}
-            className="mt-3 text-sm font-ui text-forest hover:text-forest-light transition-colors"
+            className="btn btn-quiet mt-4"
           >
             Clear all filters
           </button>
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-8">
             {visibleSpecies.map((e) => (
               <SpeciesCard
                 key={e.slug}
@@ -295,12 +296,12 @@ export default function FlowerBrowser({ entries }: { entries: BrowseEntry[] }) {
             ))}
           </div>
           {hasMore && (
-            <div className="text-center mt-6">
+            <div className="mt-8">
               <button
                 onClick={() => setVisibleCount((c) => c + LOAD_MORE_COUNT)}
-                className="px-6 py-2.5 bg-card border border-border rounded-xl text-sm font-ui font-medium text-text-primary hover:bg-cream-dark transition-colors"
+                className="btn btn-quiet"
               >
-                Show more ({filtered.length - visibleCount} remaining)
+                Show more ({(filtered.length - visibleCount).toLocaleString()} remaining)
               </button>
             </div>
           )}
