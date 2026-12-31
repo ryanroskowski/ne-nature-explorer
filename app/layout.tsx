@@ -3,6 +3,7 @@ import { National_Park, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import Header from "@/components/layout/Header";
+import HideBrokenPhotos from "@/components/ui/HideBrokenPhotos";
 import Footer from "@/components/layout/Footer";
 
 const nationalPark = National_Park({
@@ -135,6 +136,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <HideBrokenPhotos />
         <Analytics />
       </body>
     </html>
