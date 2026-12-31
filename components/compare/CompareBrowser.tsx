@@ -10,27 +10,28 @@ import { loadStaticData } from "@/lib/static-data";
 import type { CompareStart } from "@/lib/compare-data";
 import type { GroupInfo } from "@/lib/types";
 
-const DEFAULT_GROUP = "plants";
-
 interface CompareBrowserProps {
   groups: GroupInfo[];
-  /** The plants tab, rendered into the page so it shows without a fetch. */
-  plants: CompareStart;
+  /** The tab rendered into the page, so it shows without a fetch. */
+  prerendered: { group: string; start: CompareStart };
+  /** True on /compare/{group}, where each tab is its own page. */
+  tabsArePages?: boolean;
 }
 
 export function CompareBrowserForUrl(props: CompareBrowserProps) {
-  const group = useSearchParams().get("group") || DEFAULT_GROUP;
+  const group = useSearchParams().get("group") || props.prerendered.group;
   // Keyed so switching tabs starts from a clean list.
   return <CompareBrowser key={group} group={group} {...props} />;
 }
 
 export default function CompareBrowser({
   groups,
-  plants,
-  group = DEFAULT_GROUP,
+  prerendered,
+  tabsArePages = false,
+  group = prerendered.group,
 }: CompareBrowserProps & { group?: string }) {
   const [start, setStart] = useState<CompareStart | null>(
-    group === DEFAULT_GROUP ? plants : null
+    group === prerendered.group ? prerendered.start : null
   );
   const [failed, setFailed] = useState(false);
   const isKnownGroup = groups.some((g) => g.key === group);
@@ -77,7 +78,11 @@ export default function CompareBrowser({
 
   return (
     <>
-      <GroupTabs groups={groups} currentGroup={group} />
+      <GroupTabs
+        groups={groups}
+        currentGroup={group}
+        basePath={tabsArePages ? "/compare" : undefined}
+      />
 
       {/* Search for genera */}
       <div className="mb-8">

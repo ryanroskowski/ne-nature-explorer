@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "@/components/ui/AppLink";
 import Image from "next/image";
+import { compareSlug } from "@/lib/compare-data";
 import { blurDataURL } from "@/lib/image-utils";
 import type { TaxonomyNode } from "@/lib/types";
 
@@ -195,7 +196,7 @@ function TaxonomyNodeComponent({
               {/* Link to compare for genus/family level */}
               {(node.rank === "genus" || node.rank === "family") && node.speciesCount >= 2 && (
                 <Link
-                  href={`/compare/${slugify(node.commonName || node.name)}`}
+                  href={`/compare/${compareSlug(node.name)}`}
                   className="inline-flex items-center gap-1 text-xs font-ui text-forest hover:text-forest-light mt-1"
                 >
                   Compare {node.speciesCount} species →

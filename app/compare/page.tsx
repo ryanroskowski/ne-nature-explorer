@@ -19,11 +19,14 @@ export const metadata: Metadata = {
 
 export default function ComparePage() {
   const groups = getAvailableGroups();
-  const plants = toCompareStart(
-    buildGenusGroups(
-      getAllSpecies().filter((s) => (s.group || "plants") === "plants")
-    )
-  );
+  const prerendered = {
+    group: "plants",
+    start: toCompareStart(
+      buildGenusGroups(
+        getAllSpecies().filter((s) => (s.group || "plants") === "plants")
+      )
+    ),
+  };
 
   return (
     <SpeciesPanelProvider storageKey="species-panel-compare">
@@ -47,8 +50,10 @@ export default function ComparePage() {
 
         {/* The page is static, so ?group= is read in the browser. The fallback
             is what search engines and the first paint get. */}
-        <Suspense fallback={<CompareBrowser groups={groups} plants={plants} />}>
-          <CompareBrowserForUrl groups={groups} plants={plants} />
+        <Suspense
+          fallback={<CompareBrowser groups={groups} prerendered={prerendered} />}
+        >
+          <CompareBrowserForUrl groups={groups} prerendered={prerendered} />
         </Suspense>
       </div>
     </SpeciesPanelProvider>

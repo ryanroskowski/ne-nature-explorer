@@ -8,9 +8,11 @@ import type { GroupInfo } from "@/lib/types";
 interface GroupTabsProps {
   groups: GroupInfo[];
   currentGroup: string;
+  /** Base path for one page per group; without it, tabs set ?group= in place. */
+  basePath?: string;
 }
 
-export default function GroupTabs({ groups, currentGroup }: GroupTabsProps) {
+export default function GroupTabs({ groups, currentGroup, basePath }: GroupTabsProps) {
   const router = useRouter();
   const pathname = usePathname();
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -21,6 +23,13 @@ export default function GroupTabs({ groups, currentGroup }: GroupTabsProps) {
   if (activeGroups.length <= 1) return null;
 
   function handleSelect(groupKey: string) {
+    if (basePath) {
+      router.push(
+        groupKey === "plants" ? basePath : `${basePath}/${groupKey}`,
+        { scroll: false }
+      );
+      return;
+    }
     const params = new URLSearchParams(window.location.search);
     if (groupKey === "plants") {
       params.delete("group");
