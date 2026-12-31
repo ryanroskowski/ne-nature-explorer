@@ -39,7 +39,7 @@ export default function FlowerColorPicker({
                   : "hover:bg-paper-dark"
               }`}
               aria-pressed={isSelected}
-              aria-label={`${color.name} — ${count} species`}
+              aria-label={`${color.name} — ${count.toLocaleString()} species`}
             >
               <span
                 className="h-12 w-12 rounded-full border sm:h-14 sm:w-14"
@@ -49,7 +49,7 @@ export default function FlowerColorPicker({
                 }}
               />
               <span className="font-ui text-sm font-medium capitalize">{color.name}</span>
-              <span className="text-xs font-ui text-text-muted">{count}</span>
+              <span className="text-xs font-ui text-text-muted">{count.toLocaleString()}</span>
             </button>
           );
         })}

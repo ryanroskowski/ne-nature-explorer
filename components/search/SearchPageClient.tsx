@@ -161,7 +161,10 @@ export default function SearchPageClient({
   const [sortMode, setSortMode] = useState<SortMode>(
     (searchParams.get("sort") as SortMode) || "relevance"
   );
-  const [showFilters, setShowFilters] = useState(true);
+  // Closed unless the link already carries filters, so results come first
+  const [showFilters, setShowFilters] = useState(() =>
+    ["groups", "tiers", "status"].some((key) => searchParams.get(key))
+  );
 
   // Loaded indexes + Fuse instances
   const [speciesIndex, setSpeciesIndex] = useState<SearchEntry[] | null>(null);

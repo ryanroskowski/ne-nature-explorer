@@ -60,7 +60,7 @@ export default function FamilyFilter({
 
   const selectedLabel =
     selected === "all"
-      ? `All families (${totalCount})`
+      ? `All families (${totalCount.toLocaleString()})`
       : families.find((f) => f.family === selected)?.commonName || selected;
 
   return (
@@ -134,7 +134,7 @@ export default function FamilyFilter({
               }`}
             >
               All families
-              <span className="text-text-muted ml-1">({totalCount})</span>
+              <span className="text-text-muted ml-1">({totalCount.toLocaleString()})</span>
             </button>
 
             {filtered.map((f) => (

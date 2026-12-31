@@ -71,6 +71,7 @@ export default function MapFilters({
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const suggestionsRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const pickedName = useRef("");
 
   // Build a quick lookup for suggestions (case-insensitive substring match)
   useEffect(() => {
@@ -101,7 +102,12 @@ export default function MapFilters({
     });
 
     setSuggestions(matches);
-    setShowSuggestions(matches.length > 0);
+    // Only while someone is typing: not after a pick, or for a ?q= in the link
+    setShowSuggestions(
+      matches.length > 0 &&
+        document.activeElement === inputRef.current &&
+        filters.search !== pickedName.current
+    );
     setSelectedIndex(-1);
   }, [filters.search, areas]);
 
@@ -123,6 +129,7 @@ export default function MapFilters({
 
   function handleSelect(area: NatureArea) {
     setShowSuggestions(false);
+    pickedName.current = area.name;
     onFiltersChange({ ...filters, search: area.name });
     onSelectArea(area);
   }
@@ -150,7 +157,7 @@ export default function MapFilters({
   return (
     <div className="absolute top-3 left-3 right-14 z-10">
       {/* Search bar + toggle */}
-      <div className="flex gap-2">
+      <div className="flex max-w-xl gap-2">
         <div className="flex-1 relative">
           <input
             ref={inputRef}
