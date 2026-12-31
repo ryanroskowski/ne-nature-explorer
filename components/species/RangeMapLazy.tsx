@@ -44,7 +44,7 @@ export default function RangeMapLazy({ slug }: { slug: string }) {
   }
 
   return (
-    <figure>
+    <figure className="max-w-md">
       {/* Fixed aspect ratio so the page doesn't jump when the map arrives. */}
       <div
         className={`relative overflow-hidden rounded-xl bg-[#f9faf6] ${overlay ? "" : "animate-pulse"}`}
