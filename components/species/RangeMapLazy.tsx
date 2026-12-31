@@ -1,70 +1,91 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { loadStaticData } from "@/lib/static-data";
+import {
+  RANGE_BASEMAP_FILE,
+  RANGE_MAP_HEIGHT,
+  RANGE_MAP_WIDTH,
+  type RangeOverlay,
+} from "@/lib/range-overlay";
 
 /**
- * Client-side lazy-loaded range map for the species page.
+ * Little's-style range map: the shared base map with this species' range drawn
+ * on top. Only the small per-species overlay is fetched per page; browsers
+ * cache the base map after the first one.
  *
- * The server-rendered RangeMap baked ~325 KB of basemap SVG into every
- * prerendered species page, pushing Vercel's output over its disk limit.
- * This component fetches the SVG from `/api/range/[slug]` after hydration
- * so the basemap lives in one long-cached response, not 10k HTML files.
- *
- * Renders nothing (no heading, no skeleton) if the species has no range
- * data — matching the old conditional render on the page.
+ * Only render this for species that have range data (see hasRange), and key it
+ * by slug so one species' map never shows for another.
  */
 export default function RangeMapLazy({ slug }: { slug: string }) {
-  const [html, setHtml] = useState<string | null>(null);
-  const [state, setState] = useState<"loading" | "ready" | "empty" | "error">(
-    "loading"
-  );
+  const [overlay, setOverlay] = useState<RangeOverlay | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      try {
-        // Versioned path: when range data changes we bump the version
-        // so browsers that cached an old (possibly `immutable`) response
-        // are orphaned off the new URL. See app/api/range/v3/[slug]/route.ts.
-        const res = await fetch(`/api/range/v3/${encodeURIComponent(slug)}`);
-        if (!res.ok) throw new Error(`status ${res.status}`);
-        const json: { rangeMapHtml: string | null } = await res.json();
-        if (cancelled) return;
-        if (!json.rangeMapHtml) {
-          setState("empty");
-          return;
-        }
-        setHtml(json.rangeMapHtml);
-        setState("ready");
-      } catch {
-        if (!cancelled) setState("error");
-      }
-    })();
+    loadStaticData<RangeOverlay>(`ranges/${slug}.json`)
+      .then((data) => {
+        if (!cancelled) setOverlay(data);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
     return () => {
       cancelled = true;
     };
   }, [slug]);
 
-  // No heading or skeleton if the species has no range data.
-  if (state === "empty" || state === "error") return null;
+  if (failed) {
+    return (
+      <p className="text-sm text-text-muted">
+        The range map couldn&apos;t be loaded. Reload the page to try again.
+      </p>
+    );
+  }
 
   return (
-    <section className="mt-10">
-      <h2 className="font-serif text-xl font-semibold mb-4 flex items-center gap-2 text-forest">
-        <span>🧭</span>
-        Range
-      </h2>
-      {state === "loading" ? (
-        // Reserve the same aspect ratio as the SVG (800×500 = 1.6:1)
-        // so the page doesn't jump when the map arrives.
-        <div
-          className="bg-card border border-border rounded-xl overflow-hidden animate-pulse"
-          style={{ aspectRatio: "800 / 500" }}
-          aria-hidden="true"
-        />
-      ) : (
-        <div dangerouslySetInnerHTML={{ __html: html ?? "" }} />
+    <figure className="bg-card border border-border rounded-xl overflow-hidden">
+      {/* Fixed aspect ratio so the page doesn't jump when the map arrives. */}
+      <div
+        className={`relative bg-cream ${overlay ? "" : "animate-pulse"}`}
+        style={{ aspectRatio: `${RANGE_MAP_WIDTH} / ${RANGE_MAP_HEIGHT}` }}
+      >
+        {overlay && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/data/${RANGE_BASEMAP_FILE}`}
+              alt=""
+              className="absolute inset-0 w-full h-full"
+            />
+            <svg
+              viewBox={`0 0 ${RANGE_MAP_WIDTH} ${RANGE_MAP_HEIGHT}`}
+              className="absolute inset-0 w-full h-full"
+              role="img"
+              aria-label={`Range map for ${overlay.scientificName}`}
+            >
+              <path
+                d={overlay.path}
+                fill="var(--color-forest, #2d6a4f)"
+                fillOpacity={0.55}
+                stroke="var(--color-forest, #2d6a4f)"
+                strokeWidth={1}
+                strokeLinejoin="round"
+              />
+            </svg>
+          </>
+        )}
+      </div>
+      {overlay && (
+        <figcaption className="px-4 py-2 text-xs font-ui text-text-secondary bg-cream-dark/30 border-t border-border flex items-center justify-between gap-3">
+          <span>{overlay.label}</span>
+          {overlay.observationCount !== undefined && (
+            <span className="text-text-muted">
+              {overlay.observationCount.toLocaleString()} observations
+            </span>
+          )}
+        </figcaption>
       )}
-    </section>
+    </figure>
   );
 }

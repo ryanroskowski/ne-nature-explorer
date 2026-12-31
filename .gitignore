@@ -47,6 +47,9 @@ yarn-error.log*
 /data/search-index.json
 /data/seasonal-guide.json
 
+# built by scripts/build-static-data.ts
+/public/data
+
 # backups
 /backups
 

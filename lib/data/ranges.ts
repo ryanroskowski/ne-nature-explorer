@@ -46,6 +46,11 @@ export function getRangeForSpecies(slug: string): SpeciesRange | null {
   }
 }
 
+/** Whether a range map exists, without reading it. */
+export function hasRange(slug: string): boolean {
+  return fs.existsSync(path.join(RANGES_DIR, `${slug}.json`));
+}
+
 export function getBasemap(): Basemap | null {
   if (_basemapCache) return _basemapCache;
   if (!fs.existsSync(BASEMAP_FILE)) return null;

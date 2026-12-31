@@ -3,7 +3,7 @@ import { getGroupBrowseConfig } from "@/lib/trait-configs";
 import { getGroupInfo, getAvailableGroups } from "@/lib/data/groups";
 import TraitBrowser from "@/components/browse/TraitBrowser";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { SpeciesPanelProvider } from "@/components/species-panel/SpeciesPanelContext";
 import SpeciesPanelShell from "@/components/species-panel/SpeciesPanelShell";
 import type { Metadata } from "next";

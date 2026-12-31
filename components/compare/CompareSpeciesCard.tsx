@@ -7,7 +7,8 @@ import AbundanceDots from "@/components/ui/AbundanceDots";
 import FamilyBadge from "@/components/ui/FamilyBadge";
 import SpeciesLink from "@/components/species-panel/SpeciesLink";
 import { blurDataURL } from "@/lib/image-utils";
-import type { AbundanceTier, SpeciesPhoto } from "@/lib/types";
+import type { ComparePhoto } from "@/lib/compare-data";
+import type { AbundanceTier } from "@/lib/types";
 
 interface CompareSpeciesCardProps {
   slug: string;
@@ -15,7 +16,7 @@ interface CompareSpeciesCardProps {
   scientificName: string;
   family: string;
   familyCommonName?: string;
-  photos: SpeciesPhoto[];
+  photos: ComparePhoto[];
   abundanceTier: AbundanceTier;
 }
 

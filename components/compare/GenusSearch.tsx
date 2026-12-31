@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useMemo } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 function slugify(text: string): string {
   return text

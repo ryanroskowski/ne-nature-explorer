@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import type { BreadcrumbItem } from "@/lib/types";
 
 export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {

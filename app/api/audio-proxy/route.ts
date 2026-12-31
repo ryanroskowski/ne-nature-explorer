@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
   try {
     const parsed = new URL(url);
     const allowed = ["xeno-canto.org", "inaturalist.org", "static.inaturalist.org"];
-    if (!allowed.some(h => parsed.hostname.endsWith(h))) {
+    if (!allowed.some(h => parsed.hostname === h || parsed.hostname.endsWith(`.${h}`))) {
       return NextResponse.json({ error: "URL not from an allowed audio source" }, { status: 403 });
     }
   } catch {

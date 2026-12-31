@@ -48,7 +48,7 @@ export default function MapSpeciesOverlay({
           <SpeciesDetailPanel
             species={panel.speciesData}
             articles={panel.articlesData}
-            rangeMapHtml={panel.rangeMapHtml}
+            hasRange={panel.hasRange}
             onClose={panel.closePanel}
             onSelectSpecies={panel.selectSpecies}
           />

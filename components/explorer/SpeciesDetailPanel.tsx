@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import PhotoGallery from "@/components/species/PhotoGallery";
 import IdTips from "@/components/species/IdTips";
 import SeasonalNotes from "@/components/species/SeasonalNotes";
@@ -12,6 +12,7 @@ import NativeStatusBadge from "@/components/ui/NativeStatusBadge";
 import EcologicalRoleBadges from "@/components/ui/EcologicalRoleBadges";
 import { BloomSeasonBadge, PollinatorAttractionBadge } from "@/components/ui/PlantBadges";
 import BirdAudioPlayer from "@/components/species/BirdAudioPlayer";
+import RangeMapLazy from "@/components/species/RangeMapLazy";
 import type { SpeciesData, ContextualArticle } from "@/lib/types";
 
 function Section({
@@ -41,13 +42,8 @@ function Section({
 interface SpeciesDetailPanelProps {
   species: SpeciesData;
   articles: ContextualArticle[];
-  /**
-   * Server-rendered Little's-style range-map SVG as an HTML string.
-   * Injected via dangerouslySetInnerHTML because RangeMap is a server
-   * component that reads GeoJSON from disk — it can't be imported into
-   * this client component directly. See app/api/species/[slug]/route.tsx.
-   */
-  rangeMapHtml?: string | null;
+  /** Whether this species has a range map to show. */
+  hasRange?: boolean;
   onClose: () => void;
   onSelectSpecies: (slug: string) => void;
 }
@@ -55,7 +51,7 @@ interface SpeciesDetailPanelProps {
 export default function SpeciesDetailPanel({
   species,
   articles,
-  rangeMapHtml,
+  hasRange,
   onClose,
   onSelectSpecies,
 }: SpeciesDetailPanelProps) {
@@ -166,10 +162,10 @@ export default function SpeciesDetailPanel({
           </Section>
         )}
 
-        {/* Range — server-rendered Little's-style map, injected as HTML */}
-        {rangeMapHtml && (
+        {/* Range */}
+        {hasRange && (
           <Section title="Range" icon="🧭" accent="text-forest">
-            <div dangerouslySetInnerHTML={{ __html: rangeMapHtml }} />
+            <RangeMapLazy key={species.slug} slug={species.slug} />
           </Section>
         )}
 

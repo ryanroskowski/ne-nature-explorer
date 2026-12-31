@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { getContextualArticles } from "@/lib/data/articles";
 import { getSpecies } from "@/lib/data/species";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
