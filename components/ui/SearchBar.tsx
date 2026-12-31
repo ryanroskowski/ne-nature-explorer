@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Fuse from "fuse.js";
 import GroupIcon from "@/components/ui/GroupIcon";
@@ -67,7 +67,6 @@ const typeIcons: Record<string, string> = {
 const DROPDOWN_LIMIT = 7;
 
 export default function SearchBar() {
-  const searchParams = useSearchParams();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchEntry[]>([]);
   const [totalMatches, setTotalMatches] = useState(0);
@@ -146,7 +145,9 @@ export default function SearchBar() {
       router.push(`/species/${entry.slug}`);
     } else {
       // For explore links, propagate group from current URL
-      const group = searchParams.get("group");
+      // Read on demand: useSearchParams here would stop every static page from
+      // being prerendered with its content, because this sits in the header.
+      const group = new URLSearchParams(window.location.search).get("group");
       const groupSuffix = group && group !== "plants" ? `?group=${group}` : "";
       router.push(`/${entry.slug}${groupSuffix}`);
     }

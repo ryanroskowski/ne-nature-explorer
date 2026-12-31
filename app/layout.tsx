@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Lora } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
@@ -128,13 +127,11 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <Suspense>
-          <Header />
-          <main id="main-content" className="flex-1" role="main">
-            {children}
-          </main>
-          <Footer />
-        </Suspense>
+        <Header />
+        <main id="main-content" className="flex-1" role="main">
+          {children}
+        </main>
+        <Footer />
         <TwemojiParser />
         <Analytics />
       </body>

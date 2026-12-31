@@ -21,11 +21,9 @@ export default function TwemojiParser() {
       }
     }
 
-    // Defer the first parse until after hydration completes. This component
-    // mounts outside the root <Suspense> boundary, so without this delay its
-    // effect can fire and mutate the DOM (swapping emoji text for <img>s)
-    // before React finishes hydrating the Header — which triggers a
-    // "server-rendered text didn't match client" warning.
+    // Defer the first parse until after hydration completes, so swapping emoji
+    // text for <img>s never makes the server HTML differ from what React
+    // expects.
     let observer: MutationObserver | null = null;
     const rafId = requestAnimationFrame(() => {
       parse();
