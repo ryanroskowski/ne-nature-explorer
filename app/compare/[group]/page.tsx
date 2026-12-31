@@ -1,7 +1,7 @@
 import { getAllSpecies } from "@/lib/data/species";
 import CompareGroup from "@/components/compare/CompareGroup";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import type { Metadata } from "next";
 import { SpeciesPanelProvider } from "@/components/species-panel/SpeciesPanelContext";
 import SpeciesPanelShell from "@/components/species-panel/SpeciesPanelShell";

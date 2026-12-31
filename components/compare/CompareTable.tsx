@@ -3,18 +3,18 @@
 import Image from "next/image";
 import SpeciesLink from "@/components/species-panel/SpeciesLink";
 import { blurDataURL } from "@/lib/image-utils";
-import type { SpeciesData } from "@/lib/types";
+import type { CompareSpecies } from "@/lib/compare-data";
 
 const features = [
-  { key: "needles", label: "Key ID Feature", extract: (s: SpeciesData) => {
+  { key: "needles", label: "Key ID Feature", extract: (s: CompareSpecies) => {
     const primary = s.idTips.find(t => t.isPrimary);
     return primary ? primary.description : s.idTips[0]?.description || "—";
   }},
-  { key: "habitat", label: "Habitat", extract: (s: SpeciesData) => {
+  { key: "habitat", label: "Habitat", extract: (s: CompareSpecies) => {
     // First sentence only
     return s.habitat?.split(". ")[0] + "." || "—";
   }},
-  { key: "abundance", label: "How Common", extract: (s: SpeciesData) => {
+  { key: "abundance", label: "How Common", extract: (s: CompareSpecies) => {
     const labels: Record<string, string> = {
       "very-common": "Very Common",
       "common": "Common",
@@ -24,12 +24,12 @@ const features = [
     };
     return `${labels[s.abundanceTier]} (${s.observationCount.toLocaleString()} obs.)`;
   }},
-  { key: "funfact", label: "Fun Fact", extract: (s: SpeciesData) => {
+  { key: "funfact", label: "Fun Fact", extract: (s: CompareSpecies) => {
     return s.funFact || "—";
   }},
 ];
 
-export default function CompareTable({ species }: { species: SpeciesData[] }) {
+export default function CompareTable({ species }: { species: CompareSpecies[] }) {
   if (species.length < 2) return null;
 
   return (

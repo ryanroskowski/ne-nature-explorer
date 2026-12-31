@@ -15,6 +15,7 @@ export interface TaxonomyNode {
   representativePhotoUrl?: string;
   children: TaxonomyNode[];
   slug?: string; // URL-friendly name for routing
+  truncated?: boolean; // children left out; see lib/explore-tree.ts
 }
 
 export type TaxonRank =

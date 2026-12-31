@@ -279,13 +279,13 @@ export default function BirdAudioPlayer({ audio, commonName, xenoCantoUrl }: Bir
         </div>
       </div>
 
-      {/* All audio elements — preloaded in parallel */}
+      {/* All audio elements — fetched only when played; recordings are several MB */}
       {audio.map((track, i) => (
         <audio
           key={track.xenoCantoId}
           ref={(el) => { audioRefs.current[i] = el; }}
           src={`/api/audio-proxy?url=${encodeURIComponent(track.audioUrl)}`}
-          preload="auto"
+          preload="none"
         />
       ))}
     </div>

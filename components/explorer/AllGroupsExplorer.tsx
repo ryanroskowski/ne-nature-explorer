@@ -1,13 +1,16 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import Image from "next/image";
 import { blurDataURL } from "@/lib/image-utils";
 import GroupIcon from "@/components/ui/GroupIcon";
 import SpeciesDetailPanel from "./SpeciesDetailPanel";
 import SpeciesDetailSkeleton from "./SpeciesDetailSkeleton";
+import { hasTruncated } from "@/lib/explore-tree";
+import { loadStaticData } from "@/lib/static-data";
 import type { TaxonomyNode, GroupInfo, SpeciesData, ContextualArticle } from "@/lib/types";
 
 const STORAGE_KEY = "tree-of-life-expanded-ids";
@@ -77,8 +80,36 @@ function collectAllSpecies(node: TaxonomyNode): TaxonomyNode[] {
   return species;
 }
 
+type GroupTree = { group: GroupInfo; tree: TaxonomyNode };
+
+/** Whether showing the current view needs nodes the page didn't ship with. */
+function needsFullTree(
+  node: TaxonomyNode,
+  expandedIds: Set<number>,
+  flattenedIds: Set<number>
+): boolean {
+  if (!expandedIds.has(node.id)) return false; // closed: nothing inside shows
+  if (node.truncated) return true;
+  if (flattenedIds.has(node.id)) return hasTruncated(node);
+  return node.children.some((c) => needsFullTree(c, expandedIds, flattenedIds));
+}
+
+function LoadingRow({ failed }: { failed: boolean }) {
+  return (
+    <p className="py-2.5 px-3 text-sm font-ui text-text-muted">
+      {failed
+        ? "This group couldn't be loaded. Close and reopen it to try again."
+        : "Loading…"}
+    </p>
+  );
+}
+
 interface AllGroupsExplorerProps {
-  allTrees: { group: GroupInfo; tree: TaxonomyNode }[];
+  /**
+   * Every group's tree, cut to the first few levels (see lib/explore-tree.ts).
+   * The rest of a group is fetched when someone opens it.
+   */
+  shellTrees: GroupTree[];
   initialGroup?: string;
   initialSpecies?: string;
   initialPath?: string; // slug path to expand to (e.g. "rosaceae" or "rosales/rosaceae")
@@ -100,6 +131,12 @@ function findNodePath(node: TaxonomyNode, targetSlug: string, path: number[] = [
     if (result) return result;
   }
   return null;
+}
+
+/** The trees a deep link can point into: the named group, or all of them. */
+function deepLinkTrees(trees: GroupTree[], group?: string): GroupTree[] {
+  const named = trees.filter((t) => t.group.key === group);
+  return named.length > 0 ? named : trees;
 }
 
 // ── Species node (leaf) ──────────────────────────────────────
@@ -180,6 +217,7 @@ function SpeciesNode({
 function InnerNode({
   node,
   depth,
+  loadFailed,
   expandedIds,
   onToggle,
   flattenedIds,
@@ -190,6 +228,7 @@ function InnerNode({
 }: {
   node: TaxonomyNode;
   depth: number;
+  loadFailed: boolean;
   expandedIds: Set<number>;
   onToggle: (id: number) => void;
   flattenedIds: Set<number>;
@@ -200,7 +239,7 @@ function InnerNode({
 }) {
   const isExpanded = expandedIds.has(node.id);
   const isFlattened = flattenedIds.has(node.id);
-  const hasChildren = node.children && node.children.length > 0;
+  const hasChildren = node.truncated || (node.children && node.children.length > 0);
   const isSpecies = node.rank === "species";
   const colorClass = rankColors[node.rank] || "text-text-primary";
   // Only show flatten for nodes with grandchildren (not genus which directly holds species)
@@ -323,7 +362,9 @@ function InnerNode({
             <div
               className={`ml-3 pl-3 border-l-2 border-border ${depth > 3 ? "ml-2 pl-2" : ""}`}
             >
-              {isFlattened ? (
+              {node.truncated || (isFlattened && hasTruncated(node)) ? (
+                <LoadingRow failed={loadFailed} />
+              ) : isFlattened ? (
                 // Flat species list
                 <div>
                   {collectAllSpecies(node).map((sp) => (
@@ -337,6 +378,7 @@ function InnerNode({
                     key={child.id}
                     node={child}
                     depth={depth + 1}
+                    loadFailed={loadFailed}
                     expandedIds={expandedIds}
                     onToggle={onToggle}
                     flattenedIds={flattenedIds}
@@ -356,21 +398,48 @@ function InnerNode({
 }
 
 // ── Main component ───────────────────────────────────────────
-export default function AllGroupsExplorer({ allTrees, initialGroup, initialSpecies, initialPath }: AllGroupsExplorerProps) {
+/**
+ * /explore is a static page, so the ?group=, ?species= and ?path= of a deep
+ * link are read here, in the browser. They only set the starting view.
+ */
+export function AllGroupsExplorerForUrl({ shellTrees }: { shellTrees: GroupTree[] }) {
+  const params = useSearchParams();
+  const [initial] = useState(() => ({
+    initialGroup: params.get("group") || undefined,
+    initialSpecies: params.get("species") || undefined,
+    initialPath: params.get("path") || undefined,
+  }));
+  return <AllGroupsExplorer shellTrees={shellTrees} {...initial} />;
+}
+
+export default function AllGroupsExplorer({ shellTrees, initialGroup, initialSpecies, initialPath }: AllGroupsExplorerProps) {
+  const [fullTrees, setFullTrees] = useState<Record<string, TaxonomyNode>>({});
+  const [failedGroups, setFailedGroups] = useState<Set<string>>(new Set());
+  const allTrees = shellTrees.map(({ group, tree }) => ({
+    group,
+    tree: fullTrees[group.key] ?? tree,
+  }));
+
+  const loadGroups = useCallback(async (keys: string[]) => {
+    const trees = await Promise.all(
+      keys.map((key) => loadStaticData<TaxonomyNode>(`explore/${key}.json`))
+    );
+    const loaded = Object.fromEntries(keys.map((key, i) => [key, trees[i]]));
+    setFullTrees((prev) => ({ ...prev, ...loaded }));
+    return trees;
+  }, []);
+
   // A "deep link" is any URL with explicit intent (group, species, or path).
   // These arrive from breadcrumbs, shared URLs, etc. and should reset the tree
   // so stale expanded/flattened state from previous sessions doesn't leak in.
   const isDeepLink = !!(initialPath || initialGroup || initialSpecies);
 
   const [expandedIds, setExpandedIds] = useState<Set<number>>(() => {
-    // Deep link with path: expand only ancestors of the target node
+    // Deep link with path: expand only ancestors of the target node. Deeper
+    // targets aren't in the shell; the effect below finds those.
     if (initialPath) {
       const targetSlug = initialPath.split("/").pop() || initialPath;
-      const group = initialGroup
-        ? allTrees.find((t) => t.group.key === initialGroup)
-        : null;
-      const searchTrees = group ? [group] : allTrees;
-      for (const { tree } of searchTrees) {
+      for (const { tree } of deepLinkTrees(allTrees, initialGroup)) {
         const nodePath = findNodePath(tree, targetSlug);
         if (nodePath) {
           return new Set(nodePath);
@@ -414,6 +483,30 @@ export default function AllGroupsExplorer({ allTrees, initialGroup, initialSpeci
   });
   const groupRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const treePanelRef = useRef<HTMLDivElement>(null);
+
+  // Deep link to a node below the shell: fetch the full tree, then open it.
+  useEffect(() => {
+    if (!initialPath) return;
+    const targetSlug = initialPath.split("/").pop() || initialPath;
+    const candidates = deepLinkTrees(shellTrees, initialGroup);
+    if (candidates.some(({ tree }) => findNodePath(tree, targetSlug))) return;
+    let cancelled = false;
+    loadGroups(candidates.map(({ group }) => group.key))
+      .then((trees) => {
+        if (cancelled) return;
+        for (const tree of trees) {
+          const nodePath = findNodePath(tree, targetSlug);
+          if (nodePath) {
+            setExpandedIds(new Set(nodePath));
+            return;
+          }
+        }
+      })
+      .catch(() => {}); // The group-level view is already showing
+    return () => {
+      cancelled = true;
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Restore scroll position on mount (page scroll or tree panel scroll)
   useEffect(() => {
@@ -492,11 +585,45 @@ export default function AllGroupsExplorer({ allTrees, initialGroup, initialSpeci
     });
   }, []);
 
+  // Fetch a group's full tree once something below the shell is opened
+  useEffect(() => {
+    for (const { group, tree } of shellTrees) {
+      if (fullTrees[group.key]) continue;
+      if (!needsFullTree(tree, expandedIds, flattenedIds)) continue;
+      loadGroups([group.key]).then(
+        () =>
+          setFailedGroups((prev) => {
+            if (!prev.has(group.key)) return prev;
+            const next = new Set(prev);
+            next.delete(group.key);
+            return next;
+          }),
+        () => setFailedGroups((prev) => new Set(prev).add(group.key))
+      );
+    }
+  }, [shellTrees, fullTrees, expandedIds, flattenedIds, loadGroups]);
+
+  const [expandingAll, setExpandingAll] = useState(false);
+  const expandAll = async () => {
+    setExpandingAll(true);
+    try {
+      const trees = await loadGroups(shellTrees.map(({ group }) => group.key));
+      const all = new Set<number>();
+      for (const tree of trees) collectAllIds(tree, all);
+      setExpandedIds(all);
+      persistIds(all);
+    } catch {
+      setFailedGroups(new Set(shellTrees.map(({ group }) => group.key)));
+    } finally {
+      setExpandingAll(false);
+    }
+  };
+
   // ── Split-pane state ──────────────────────────────────────
   const [selectedSlug, setSelectedSlug] = useState<string | null>(initialSpecies || null);
   const [speciesData, setSpeciesData] = useState<SpeciesData | null>(null);
   const [articlesData, setArticlesData] = useState<ContextualArticle[]>([]);
-  const [rangeMapHtml, setRangeMapHtml] = useState<string | null>(null);
+  const [hasRange, setHasRange] = useState(false);
   const [panelLoading, setPanelLoading] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
 
@@ -531,11 +658,11 @@ export default function AllGroupsExplorer({ allTrees, initialGroup, initialSpeci
       const data = await res.json();
       setSpeciesData(data.species);
       setArticlesData(data.articles || []);
-      setRangeMapHtml(data.rangeMapHtml ?? null);
+      setHasRange(!!data.hasRange);
     } catch {
       setSpeciesData(null);
       setArticlesData([]);
-      setRangeMapHtml(null);
+      setHasRange(false);
     } finally {
       setPanelLoading(false);
     }
@@ -545,7 +672,7 @@ export default function AllGroupsExplorer({ allTrees, initialGroup, initialSpeci
     setSelectedSlug(null);
     setSpeciesData(null);
     setArticlesData([]);
-    setRangeMapHtml(null);
+    setHasRange(false);
     try { sessionStorage.removeItem(SPECIES_PANEL_KEY); } catch {}
     const url = new URL(window.location.href);
     url.searchParams.delete("species");
@@ -563,7 +690,7 @@ export default function AllGroupsExplorer({ allTrees, initialGroup, initialSpeci
         setSelectedSlug(null);
         setSpeciesData(null);
         setArticlesData([]);
-        setRangeMapHtml(null);
+        setHasRange(false);
       }
     };
     window.addEventListener("popstate", handlePopState);
@@ -667,15 +794,11 @@ export default function AllGroupsExplorer({ allTrees, initialGroup, initialSpeci
       {!showPanel && (
         <div className="flex items-center gap-2 mb-4">
           <button
-            onClick={() => {
-              const all = new Set<number>();
-              for (const { tree } of allTrees) collectAllIds(tree, all);
-              setExpandedIds(all);
-              persistIds(all);
-            }}
+            onClick={expandAll}
+            disabled={expandingAll}
             className="text-xs font-ui text-forest hover:text-forest-light px-2.5 py-1 rounded-lg border border-forest/20 hover:bg-forest/5 transition-colors"
           >
-            Expand All
+            {expandingAll ? "Loading…" : "Expand All"}
           </button>
           <button
             onClick={() => {
@@ -700,15 +823,11 @@ export default function AllGroupsExplorer({ allTrees, initialGroup, initialSpeci
         {showPanel && (
           <div className="flex items-center gap-2 mb-2 -mt-1">
             <button
-              onClick={() => {
-                const all = new Set<number>();
-                for (const { tree } of allTrees) collectAllIds(tree, all);
-                setExpandedIds(all);
-                persistIds(all);
-              }}
+              onClick={expandAll}
+              disabled={expandingAll}
               className="text-xs font-ui text-forest hover:text-forest-light px-2.5 py-1 rounded-lg border border-forest/20 hover:bg-forest/5 transition-colors"
             >
-              Expand All
+              {expandingAll ? "Loading…" : "Expand All"}
             </button>
             <button
               onClick={() => {
@@ -850,7 +969,9 @@ export default function AllGroupsExplorer({ allTrees, initialGroup, initialSpeci
                       </div>
                     )}
                     <div className="ml-3 pl-3 border-l-2 border-border">
-                      {flattenedIds.has(tree.id) ? (
+                      {flattenedIds.has(tree.id) && hasTruncated(tree) ? (
+                        <LoadingRow failed={failedGroups.has(group.key)} />
+                      ) : flattenedIds.has(tree.id) ? (
                         collectAllSpecies(tree).map((sp) => (
                           <SpeciesNode key={sp.id} node={sp} onSelectSpecies={selectSpecies} isDesktop={isDesktop} selectedSlug={selectedSlug} />
                         ))
@@ -860,6 +981,7 @@ export default function AllGroupsExplorer({ allTrees, initialGroup, initialSpeci
                             key={child.id}
                             node={child}
                             depth={1}
+                            loadFailed={failedGroups.has(group.key)}
                             expandedIds={expandedIds}
                             onToggle={handleToggle}
                             flattenedIds={flattenedIds}
@@ -892,7 +1014,7 @@ export default function AllGroupsExplorer({ allTrees, initialGroup, initialSpeci
               key={speciesData.slug}
               species={speciesData}
               articles={articlesData}
-              rangeMapHtml={rangeMapHtml}
+              hasRange={hasRange}
               onClose={closePanel}
               onSelectSpecies={selectSpecies}
             />

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import Fuse from "fuse.js";
 import SpeciesCard from "@/components/ui/SpeciesCard";
 import GroupIcon from "@/components/ui/GroupIcon";

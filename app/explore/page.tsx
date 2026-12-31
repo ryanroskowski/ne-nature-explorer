@@ -1,5 +1,9 @@
+import { Suspense } from "react";
 import { getAllTaxonomyTrees } from "@/lib/data/taxonomy";
-import AllGroupsExplorer from "@/components/explorer/AllGroupsExplorer";
+import { EXPLORE_SHELL_DEPTH, pruneTree } from "@/lib/explore-tree";
+import AllGroupsExplorer, {
+  AllGroupsExplorerForUrl,
+} from "@/components/explorer/AllGroupsExplorer";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import type { Metadata } from "next";
 
@@ -14,13 +18,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ExplorePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ group?: string; species?: string; path?: string }>;
-}) {
-  const { group, species, path } = await searchParams;
-  const allTrees = getAllTaxonomyTrees();
+export default function ExplorePage() {
+  const shellTrees = getAllTaxonomyTrees().map(({ group, tree }) => ({
+    group,
+    tree: pruneTree(tree, EXPLORE_SHELL_DEPTH),
+  }));
 
   return (
     <div className="mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-6xl lg:max-w-[95vw]">
@@ -42,12 +44,11 @@ export default async function ExplorePage({
         </p>
       </header>
 
-      <AllGroupsExplorer
-        allTrees={allTrees}
-        initialGroup={group}
-        initialSpecies={species}
-        initialPath={path}
-      />
+      {/* The page is static, so deep-link params are read in the browser. The
+          fallback is what search engines and the first paint get. */}
+      <Suspense fallback={<AllGroupsExplorer shellTrees={shellTrees} />}>
+        <AllGroupsExplorerForUrl shellTrees={shellTrees} />
+      </Suspense>
     </div>
   );
 }

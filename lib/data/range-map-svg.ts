@@ -1,22 +1,18 @@
 /**
- * Server-side string builder for the Little's-style range map.
+ * Builders for the Little's-style range maps, used at build time by
+ * scripts/build-static-data.ts.
  *
- * Used from two places:
- *   1. components/species/RangeMap.tsx (server component on the species page)
- *   2. app/api/species/[slug]/route.tsx (species API for the split-pane panel)
- *
- * The panel is a client component and can't render a server component
- * directly, and Next.js rejects importing `react-dom/server` from route
- * handlers. So we render the SVG to a raw string here and inject it via
- * dangerouslySetInnerHTML on the client.
+ * The map is split in two: one shared base map (~95% of the bytes) and a small
+ * per-species overlay. components/species/RangeMapLazy.tsx stacks them.
  */
 
-import { geoAlbers, geoPath, type GeoProjection } from "d3-geo";
-import type { Feature, GeoJsonProperties, Geometry } from "geojson";
+import { geoAlbers, geoPath, type GeoPath, type GeoProjection } from "d3-geo";
+import {
+  RANGE_MAP_HEIGHT as HEIGHT,
+  RANGE_MAP_WIDTH as WIDTH,
+  type RangeOverlay,
+} from "../range-overlay";
 import { getBasemap, getRangeForSpecies, type SpeciesRange } from "./ranges";
-
-const WIDTH = 800;
-const HEIGHT = 500;
 
 // Framing polygon (counter-clockwise) covering mainland North America.
 // Passed to fitExtent so every species map frames the same area — a
@@ -48,6 +44,13 @@ function buildProjection(): GeoProjection {
     );
 }
 
+// One decimal place is about a tenth of a pixel at this size.
+let _path: GeoPath | null = null;
+function getPath(): GeoPath {
+  _path ??= geoPath(buildProjection()).digits(1);
+  return _path;
+}
+
 function sourceLabel(source: SpeciesRange["source"]): string {
   switch (source) {
     case "littles":
@@ -57,74 +60,44 @@ function sourceLabel(source: SpeciesRange["source"]): string {
   }
 }
 
-/** Minimal HTML-entity escape for text that ends up inside an SVG attribute or caption. */
-function escapeText(s: string): string {
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-/**
- * Build the full range-map markup (a <figure> wrapping an <svg> + caption)
- * as a single HTML string. Returns null when no range data exists for the
- * species or when the basemap is unavailable.
- */
-export function renderRangeMapHtml(slug: string): string | null {
-  const range = getRangeForSpecies(slug);
+/** The shared base map as a standalone SVG file, or null if it isn't built. */
+export function renderBasemapSvg(): string | null {
   const basemap = getBasemap();
-  if (!range || !basemap) return null;
+  if (!basemap) return null;
+  const path = getPath();
 
-  const projection = buildProjection();
-  const path = geoPath(projection);
-
-  const pathOf = (f: Feature<Geometry, GeoJsonProperties>): string =>
-    path(f) ?? "";
-
-  const countriesFill = basemap.countries.features
-    .map((f) => `<path d="${pathOf(f)}" fill="#efece3" stroke="none"/>`)
-    .join("");
-
-  const neHighlight = basemap.neStates.features
-    .map((f) => `<path d="${pathOf(f)}" fill="#e3dfd0" stroke="none"/>`)
-    .join("");
-
-  const stateBorders = basemap.states.features
-    .map(
-      (f) =>
-        `<path d="${pathOf(f)}" fill="none" stroke="#9a9382" stroke-width="0.5" stroke-linejoin="round"/>`
-    )
-    .join("");
-
-  const countryOutlines = basemap.countries.features
-    .map(
-      (f) =>
-        `<path d="${pathOf(f)}" fill="none" stroke="#6b6554" stroke-width="0.9" stroke-linejoin="round"/>`
-    )
-    .join("");
-
-  const rangeFill = `<path d="${pathOf(range.polygon)}" fill="var(--color-forest, #2d6a4f)" fill-opacity="0.55" stroke="var(--color-forest, #2d6a4f)" stroke-width="1" stroke-linejoin="round"/>`;
-
-  const ariaLabel = `Range map for ${escapeText(range.scientificName)}`;
-  const label = escapeText(sourceLabel(range.source));
-  const obsSpan =
-    range.observationCount !== undefined
-      ? `<span class="text-text-muted">${range.observationCount.toLocaleString()} observations</span>`
-      : "";
+  const layer = (
+    collection: { features: Parameters<GeoPath>[0][] },
+    attrs: string
+  ) =>
+    `<g ${attrs}>` +
+    collection.features.map((f) => `<path d="${path(f) ?? ""}"/>`).join("") +
+    `</g>`;
 
   return (
-    `<figure class="bg-card border border-border rounded-xl overflow-hidden">` +
-    `<svg viewBox="0 0 ${WIDTH} ${HEIGHT}" class="w-full h-auto block bg-cream" role="img" aria-label="${ariaLabel}">` +
-    `<g>${countriesFill}</g>` +
-    `<g>${neHighlight}</g>` +
-    `<g>${stateBorders}</g>` +
-    `<g>${countryOutlines}</g>` +
-    rangeFill +
-    `</svg>` +
-    `<figcaption class="px-4 py-2 text-xs font-ui text-text-secondary bg-cream-dark/30 border-t border-border flex items-center justify-between gap-3">` +
-    `<span>${label}</span>${obsSpan}` +
-    `</figcaption>` +
-    `</figure>`
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}">` +
+    layer(basemap.countries, `fill="#efece3" stroke="none"`) +
+    layer(basemap.neStates, `fill="#e3dfd0" stroke="none"`) +
+    layer(
+      basemap.states,
+      `fill="none" stroke="#9a9382" stroke-width="0.5" stroke-linejoin="round"`
+    ) +
+    layer(
+      basemap.countries,
+      `fill="none" stroke="#6b6554" stroke-width="0.9" stroke-linejoin="round"`
+    ) +
+    `</svg>`
   );
+}
+
+/** The per-species part of the map, or null when there is no range data. */
+export function buildRangeOverlay(slug: string): RangeOverlay | null {
+  const range = getRangeForSpecies(slug);
+  if (!range) return null;
+  return {
+    scientificName: range.scientificName,
+    label: sourceLabel(range.source),
+    path: getPath()(range.polygon) ?? "",
+    observationCount: range.observationCount,
+  };
 }

@@ -3,29 +3,10 @@
 import { useState } from "react";
 import CompareSpeciesCard from "./CompareSpeciesCard";
 import CompareTable from "./CompareTable";
-import type { SpeciesData, AbundanceTier, SpeciesPhoto } from "@/lib/types";
+import type { GenusGroup } from "@/lib/compare-data";
 
 interface CompareGroupProps {
-  group: {
-    genus: string;
-    genusCommonName: string;
-    family: string;
-    familyCommonName: string;
-    compareHints: string;
-    species: {
-      slug: string;
-      commonName: string;
-      scientificName: string;
-      family: string;
-      familyCommonName: string;
-      abundanceTier: AbundanceTier;
-      observationCount: number;
-      habitat: string;
-      funFact: string;
-      idTips: { label: string; description: string; isPrimary?: boolean }[];
-      photos: SpeciesPhoto[];
-    }[];
-  };
+  group: GenusGroup;
 }
 
 const INITIAL_VISIBLE = 6;
@@ -130,7 +111,7 @@ export default function CompareGroup({ group }: CompareGroupProps) {
         </>
       ) : (
         <div className="bg-card border border-border rounded-2xl p-4 overflow-hidden">
-          <CompareTable species={group.species as unknown as SpeciesData[]} />
+          <CompareTable species={group.species} />
         </div>
       )}
     </section>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import GroupTabs from "@/components/ui/GroupTabs";
 import { getGroupBrowseConfig } from "@/lib/trait-configs";

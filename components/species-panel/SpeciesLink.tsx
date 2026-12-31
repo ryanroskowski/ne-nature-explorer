@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import type { ComponentProps, MouseEvent } from "react";
 import { useSpeciesPanel } from "./SpeciesPanelContext";
 

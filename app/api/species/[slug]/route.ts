@@ -1,17 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSpecies } from "@/lib/data/species";
 import { getArticlesForSpecies } from "@/lib/data/articles";
-import { renderRangeMapHtml } from "@/lib/data/range-map-svg";
+import { hasRange } from "@/lib/data/ranges";
 
 /**
  * GET /api/species/[slug]
  * Returns species data + related articles as JSON for the split-pane explorer.
  *
- * Also builds the Little's-style range-map SVG as an HTML string and
- * includes it in the payload when a range exists for the species. The panel
- * is a client component and can't pull the server-only RangeMap component
- * directly, so we build the SVG markup here and inject via
- * dangerouslySetInnerHTML on the client.
+ * The range map itself is a static file; `hasRange` tells the panel whether to
+ * ask for it.
  */
 export async function GET(
   _request: NextRequest,
@@ -25,13 +22,13 @@ export async function GET(
   }
 
   const articles = getArticlesForSpecies(slug);
-  const rangeMapHtml = renderRangeMapHtml(slug);
 
   return NextResponse.json(
-    { species, articles, rangeMapHtml },
+    { species, articles, hasRange: hasRange(slug) },
     {
       headers: {
-        "Cache-Control": "public, max-age=3600",
+        "Cache-Control":
+          "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
       },
     }
   );

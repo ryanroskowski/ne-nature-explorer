@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "npm run build:data -- --if-missing && next dev",
+    "build": "npm run build:data && next build",
+    "build:data": "tsx scripts/build-static-data.ts",
     "start": "next start",
     "lint": "eslint",
     "pipeline": "tsx scripts/run-pipeline.ts",

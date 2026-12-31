@@ -23,8 +23,8 @@ interface SpeciesPanelState {
   selectedSlug: string | null;
   speciesData: SpeciesData | null;
   articlesData: ContextualArticle[];
-  /** Server-rendered range-map SVG HTML, or null if no range data exists. */
-  rangeMapHtml: string | null;
+  /** Whether this species has a range map to show. */
+  hasRange: boolean;
   loading: boolean;
   isDesktop: boolean;
   showPanel: boolean; // convenience: selectedSlug !== null && isDesktop
@@ -56,7 +56,7 @@ export function SpeciesPanelProvider({
   );
   const [speciesData, setSpeciesData] = useState<SpeciesData | null>(null);
   const [articlesData, setArticlesData] = useState<ContextualArticle[]>([]);
-  const [rangeMapHtml, setRangeMapHtml] = useState<string | null>(null);
+  const [hasRange, setHasRange] = useState(false);
   const [loading, setLoading] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
 
@@ -78,7 +78,7 @@ export function SpeciesPanelProvider({
       setLoading(true);
       setSpeciesData(null);
       setArticlesData([]);
-      setRangeMapHtml(null);
+      setHasRange(false);
 
       // Scroll to top so the split-pane fills the viewport
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -104,12 +104,12 @@ export function SpeciesPanelProvider({
         if (fetchIdRef.current !== fetchId) return;
         setSpeciesData(data.species);
         setArticlesData(data.articles || []);
-        setRangeMapHtml(data.rangeMapHtml ?? null);
+        setHasRange(!!data.hasRange);
       } catch {
         if (fetchIdRef.current === fetchId) {
           setSpeciesData(null);
           setArticlesData([]);
-          setRangeMapHtml(null);
+          setHasRange(false);
         }
       } finally {
         if (fetchIdRef.current === fetchId) {
@@ -124,7 +124,7 @@ export function SpeciesPanelProvider({
     setSelectedSlug(null);
     setSpeciesData(null);
     setArticlesData([]);
-    setRangeMapHtml(null);
+    setHasRange(false);
     try {
       sessionStorage.removeItem(storageKey);
     } catch {}
@@ -149,7 +149,7 @@ export function SpeciesPanelProvider({
         setSelectedSlug(null);
         setSpeciesData(null);
         setArticlesData([]);
-        setRangeMapHtml(null);
+        setHasRange(false);
       }
     };
     window.addEventListener("popstate", handlePopState);
@@ -190,7 +190,7 @@ export function SpeciesPanelProvider({
     selectedSlug,
     speciesData,
     articlesData,
-    rangeMapHtml,
+    hasRange,
     loading,
     isDesktop,
     showPanel,
