@@ -218,17 +218,15 @@
   "funFact": "Despite being called longhorn beetles, these insects are actually important pollinators that rival bees in their effectiveness at transferring pollen between flowers - their long antennae and fuzzy bodies pick up pollen as they crawl deep into blooms searching for nectar!",
   "confusionNotes": "Most commonly confused with other brown longhorn beetles, but the Chestnut Longhorn's rich, uniform chestnut-brown color sets it apart from species with black markings or lighter colors. Remember: 'Chestnut smooth and brown, other longhorns wear a frown' - meaning other species often have more complex color patterns or markings.",
   "contextualKnowledge": "The scientific name 'cordifera' means 'heart-bearing,' likely referring to some heart-shaped marking or structure, though this may not be easily visible to casual observers. This species was first scientifically described way back in 1795, making it one of the earlier beetles to be formally recognized by science.",
-  "compareHints": "Since this is the only Judolia species in our New England dataset, compare it to other brown longhorn beetles in the region. The Chestnut Longhorn's uniform chestnut-brown color and medium size distinguish it from the larger, more variable brown longhorns, and its smooth body texture separates it from the more heavily marked or bumpy species. Its flower-feeding behavior is also more pronounced than many of its wood-boring relatives.",
+  "compareHints": "Compare it to other brown longhorn beetles in the region. The Chestnut Longhorn's uniform chestnut-brown color and medium size distinguish it from the larger, more variable brown longhorns, and its smooth body texture separates it from the more heavily marked or bumpy species. Its flower-feeding behavior is also more pronounced than many of its wood-boring relatives.",
   "relatedSpecies": [],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Judolia_cordifera",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/119015",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "Wood borer — can damage trees"
+    "isPest": false
   }
 }

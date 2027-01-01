@@ -71,17 +71,12 @@
     }
   ],
   "nameStory": "Rubus flavinanus doesn't have a widely recognized common name, which reflects just how rare and recently described this species is. The scientific name 'flavinanus' likely refers to some yellowish characteristic, as 'flavus' means yellow in Latin, though the exact feature it describes remains a botanical mystery. Like many rare brambles, it's often simply called by its scientific name even among botanists.",
-  "description": "Rubus flavinanus is an extremely rare bramble that grows as a thorny shrub, similar to other blackberries and raspberries. It's part of the incredibly diverse and complex Rubus genus, which includes all our familiar berry-producing brambles. This species is so uncommon that it's been spotted only a handful of times in New England, making it one of our rarest native plants. Like its bramble cousins, it likely produces clusters of small white or pinkish flowers followed by aggregate berries.",
+  "description": "Rubus flavinanus is an extremely rare bramble that grows as a thorny shrub, similar to other blackberries and raspberries. It's part of the incredibly diverse and complex Rubus genus, which includes all our familiar berry-producing brambles. Like its bramble cousins, it likely produces clusters of small white or pinkish flowers followed by aggregate berries.",
   "idTips": [
-    {
-      "label": "Rarity",
-      "description": "The most diagnostic feature is simply finding it at all - this is one of New England's rarest plants with only 2 recorded observations in the region",
-      "isPrimary": true
-    },
     {
       "label": "Flowers",
       "description": "Typical bramble flowers with 5 white or pale pink petals arranged in loose clusters, blooming in late spring to early summer",
-      "isPrimary": false
+      "isPrimary": true
     },
     {
       "label": "Stems",
@@ -337,7 +332,6 @@
     }
   ],
   "bloomPeriod": "early-summer",
-  "isNative": false,
   "isInvasive": false,
   "wikipediaUrl": "https://en.wikipedia.org/wiki/Rubus_flavinanus",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/1670272"

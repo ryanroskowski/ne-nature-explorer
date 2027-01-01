@@ -223,15 +223,13 @@
   "contextualKnowledge": "Despite being called a \"longhorn\" beetle, these insects are completely unrelated to longhorn cattle — the name simply refers to their impressively long antennae that can sense chemical signals from potential mates and food sources from remarkable distances.",
   "compareHints": "Since this is the only species in its genus Strangalepta, it's truly one of a kind among longhorn beetles. Compared to other flower-visiting longhorns in the family, it tends to be more persistent on individual flowers and less likely to fly away immediately when approached. Its body proportions and antenna length also tend to be more balanced than some of the more extreme longhorn species.",
   "relatedSpecies": [],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Strangalepta",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/231782",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "Wood borer — can damage trees"
+    "isPest": false
   }
 }

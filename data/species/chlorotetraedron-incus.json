@@ -123,43 +123,21 @@
       "observationUrl": "https://www.inaturalist.org/observations/221934803"
     }
   ],
-  "nameStory": "I need to flag uncertainty here - Chlorotetraedron incus appears to be a microscopic green algae, not a plant that would typically be featured on a nature identification website. The scientific name suggests a four-sided (tetra) green (chloro) organism, but I cannot provide reliable information about common names or etymology for this specific species.",
-  "description": "**UNCERTAINTY FLAG**: This appears to be a single-celled green algae rather than a typical plant. Chlorotetraedron species are microscopic organisms that form small, geometric colonies in freshwater environments. They would not be visible to the naked eye and would require specialized equipment to observe and identify.",
-  "idTips": [
-    {
-      "label": "Microscopic size",
-      "description": "**UNCERTAIN**: Requires magnification to observe - not visible as individual organisms to the naked eye",
-      "isPrimary": true
-    },
-    {
-      "label": "Aquatic habitat",
-      "description": "**UNCERTAIN**: Found in freshwater environments, possibly as part of plankton communities",
-      "isPrimary": false
-    },
-    {
-      "label": "Green coloration",
-      "description": "**UNCERTAIN**: May contribute to green coloration in water bodies when present in large numbers",
-      "isPrimary": false
-    },
-    {
-      "label": "Colonial formation",
-      "description": "**UNCERTAIN**: Likely forms small geometric colonies rather than existing as single cells",
-      "isPrimary": false
-    }
-  ],
-  "habitat": "**UNCERTAINTY FLAG**: Based on the algae classification, this would likely be found in freshwater ponds, lakes, or slow-moving streams in New England. However, with only one observation recorded, its specific habitat preferences in this region are unclear.",
+  "nameStory": "",
+  "description": "",
+  "idTips": [],
+  "habitat": "",
   "seasonality": {
-    "spring": "**UNCERTAIN**: Possibly more active during warming water temperatures, but specific seasonal patterns unknown.",
-    "summer": "**UNCERTAIN**: May be most abundant during warm summer months when algae typically proliferate.",
-    "fall": "**UNCERTAIN**: Activity likely decreases as water temperatures cool in autumn.",
-    "winter": "**UNCERTAIN**: Probably dormant or much reduced during cold winter months."
+    "spring": "",
+    "summer": "",
+    "fall": "",
+    "winter": ""
   },
-  "funFact": "**UNCERTAINTY FLAG**: I cannot provide reliable fun facts about this specific species due to limited information in my training data about Chlorotetraedron incus.",
-  "confusionNotes": "**UNCERTAIN**: As a microscopic organism, it would likely be confused with other single-celled algae and would require expert identification using specialized techniques.",
-  "contextualKnowledge": "**IMPORTANT NOTE**: This species appears to be a microscopic algae rather than a typical plant that nature explorers would encounter and identify in the field. It may not be appropriate content for a general nature identification website, as it requires specialized equipment and expertise to observe and identify.",
-  "compareHints": "**UNCERTAINTY FLAG**: Without other Chlorotetraedron species in the dataset and limited knowledge of this specific organism, I cannot provide reliable comparison information. This species would require comparison with other microscopic freshwater algae, which is beyond typical field identification scope.",
+  "funFact": "",
+  "confusionNotes": "",
+  "contextualKnowledge": "",
+  "compareHints": "",
   "relatedSpecies": [],
-  "isNative": false,
   "isInvasive": false,
   "wikipediaUrl": null,
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/1266173"

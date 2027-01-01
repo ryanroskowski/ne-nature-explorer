@@ -223,15 +223,13 @@
   "contextualKnowledge": "Despite being called 'June beetles,' these insects can be active from late May through July, and the name refers to their peak activity period rather than strict timing. The larvae, known as white grubs, spend 2-3 years underground before emerging as adults, which explains why some years have much larger populations than others.",
   "compareHints": "As the only Polyphylla species regularly found in New England, compare it with other common June beetles like the Ten-lined June Beetle (which has distinct white stripes) or Brown June Beetles (which lack the variegated pattern and sandy habitat preference). The Variegated June Beetle's mottled reddish-brown coloration and strict association with sandy soils near water make it distinctive among regional scarabs.",
   "relatedSpecies": [],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Polyphylla_variolosa",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/228612",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "May damage roots or foliage"
+    "isPest": false
   }
 }

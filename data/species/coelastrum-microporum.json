@@ -92,7 +92,7 @@
     }
   ],
   "nameStory": "Coelastrum microporum doesn't have a widely-used common name, so scientists stick with its scientific name. The genus name 'Coelastrum' comes from Greek words meaning 'hollow star,' perfectly describing how these tiny algae arrange themselves in beautiful, star-like hollow spheres. The species name 'microporum' means 'small pores,' referring to the tiny openings between the cells in their geometric colonies.",
-  "description": "Coelastrum microporum is a microscopic freshwater green algae that you'll never see with the naked eye - it's only about 20-50 micrometers across (smaller than the width of a human hair!). [UNCERTAIN: Specific size range] This tiny organism forms stunning geometric colonies that look like hollow, perforated spheres or stars when viewed under a microscope. Each colony is made up of 8-32 individual cells arranged in a single layer, creating intricate patterns with small gaps between them. While invisible to us, these algae play important roles in freshwater ecosystems as food for tiny water creatures.",
+  "description": "Coelastrum microporum is a microscopic freshwater green algae that you'll never see with the naked eye - it's only about 20-50 micrometers across (smaller than the width of a human hair!).",
   "idTips": [
     {
       "label": "Colony Shape",
@@ -105,27 +105,22 @@
       "isPrimary": false
     },
     {
-      "label": "Size Range",
-      "description": "[UNCERTAIN: Specific measurements] Colonies are microscopic, typically containing 8-32 cells arranged in their characteristic pattern",
-      "isPrimary": false
-    },
-    {
       "label": "Color",
       "description": "Bright green color typical of chlorophyll-rich algae, visible only under microscopic examination of water samples",
       "isPrimary": false
     }
   ],
-  "habitat": "[UNCERTAIN: Specific habitat preferences] Like most freshwater green algae, Coelastrum microporum likely inhabits ponds, lakes, and slow-moving streams throughout New England. It probably prefers nutrient-rich waters and may be more common during warmer months when algae populations typically bloom.",
+  "habitat": "",
   "seasonality": {
-    "spring": "[UNCERTAIN: Seasonal patterns] Populations may begin to increase as water temperatures warm and daylight hours lengthen, providing ideal conditions for photosynthesis.",
-    "summer": "[UNCERTAIN: Seasonal patterns] Likely most abundant during warm summer months when algae typically experience peak growth in New England's freshwater bodies.",
-    "fall": "[UNCERTAIN: Seasonal patterns] Populations probably decline as temperatures cool and daylight decreases, with some colonies possibly forming resting stages.",
-    "winter": "[UNCERTAIN: Seasonal patterns] May persist in low numbers or survive as dormant stages in the sediment until spring conditions return."
+    "spring": "",
+    "summer": "",
+    "fall": "",
+    "winter": ""
   },
   "funFact": "Despite being invisible to the naked eye, a single drop of pond water can contain thousands of these geometric masterpieces - each one a perfectly engineered hollow sphere that would make any architect jealous of nature's mathematical precision!",
-  "confusionNotes": "[UNCERTAIN: Specific distinguishing features] Other Coelastrum species form similar hollow colonies, but C. microporum is distinguished by its smaller pore size between cells and specific colony architecture - identification typically requires expert microscopic examination.",
-  "contextualKnowledge": "This species represents the incredible hidden world of freshwater microorganisms that most people never see but that form the foundation of aquatic food webs. With only one recorded observation in New England, it may be either genuinely rare or simply under-studied due to the specialized equipment needed to find and identify microscopic algae.",
-  "compareHints": "[UNCERTAIN: Specific distinguishing features] Compared to its relatives like Coelastrum pulchrum, C. microporum has smaller pores between the cells in its colonies and may form slightly different geometric patterns. All Coelastrum species share the distinctive hollow, spherical colony structure, but each has subtle differences in cell arrangement and pore size that require microscopic expertise to distinguish reliably.",
+  "confusionNotes": "",
+  "contextualKnowledge": "This species represents the incredible hidden world of freshwater microorganisms that most people never see but that form the foundation of aquatic food webs.",
+  "compareHints": "",
   "relatedSpecies": [
     {
       "slug": "coelastrum-pulchrum",
@@ -153,10 +148,9 @@
       "commonName": "Coelastrum cruciatum",
       "scientificName": "Coelastrum cruciatum",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/221755915/medium.jpg",
-      "distinction": "**[UNCERTAINTY FLAG]** Coelastrum cruciatum differs from its relatives by its distinctive cross-shaped cell arrangements - C."
+      "distinction": ""
     }
   ],
-  "isNative": false,
   "isInvasive": false,
   "wikipediaUrl": null,
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/468185"

@@ -228,15 +228,13 @@
       "distinction": "The golden tortoise beetle is larger and more golden than its close relative, the small orange tortoise beetle, which has a more orange-copper color and rarely exceeds 4mm."
     }
   ],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Charidotella_purpurata",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/216645",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "Leaf beetle — may damage foliage"
+    "isPest": false
   }
 }

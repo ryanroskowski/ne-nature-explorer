@@ -132,7 +132,7 @@
     }
   ],
   "nameStory": "Closterium gets its name from the Greek word 'kloster,' meaning spindle, referring to its distinctive crescent or spindle shape that looks like a tiny curved needle. The species name 'acutum' means 'sharp-pointed' in Latin, describing how this microscopic organism tapers to fine points at both ends like a delicate green boomerang.",
-  "description": "**Note: This requires microscopic observation** Closterium acutum is a single-celled freshwater algae (called a desmid) that you can only see with a microscope. Each cell looks like a tiny green crescent moon or banana, gracefully curved and tapered to sharp points at both ends. Individual cells are incredibly small, typically measuring only about 200-400 micrometers long - that's thinner than a human hair!",
+  "description": "Note: This requires microscopic observation Closterium acutum is a single-celled freshwater algae (called a desmid) that you can only see with a microscope. Each cell looks like a tiny green crescent moon or banana, gracefully curved and tapered to sharp points at both ends. Individual cells are incredibly small, typically measuring only about 200-400 micrometers long - that's thinner than a human hair!",
   "idTips": [
     {
       "label": "Crescent Shape",
@@ -160,7 +160,7 @@
       "isPrimary": false
     }
   ],
-  "habitat": "Found in quiet freshwater environments throughout New England, including ponds, slow-moving streams, marshes, and bog pools with neutral to slightly acidic water. Look for it in clean water with low nutrient levels, often among other microscopic life in shallow areas with some vegetation. **Warning: This identification is uncertain due to limited reference material**",
+  "habitat": "Found in quiet freshwater environments throughout New England, including ponds, slow-moving streams, marshes, and bog pools with neutral to slightly acidic water. Look for it in clean water with low nutrient levels, often among other microscopic life in shallow areas with some vegetation.",
   "seasonality": {
     "spring": "Most active during spring warming when water temperatures rise and daylight increases, making this the best time to find actively growing populations.",
     "summer": "Continues to be present in suitable water bodies, though may be less abundant during very warm periods or when water levels drop significantly.",
@@ -169,8 +169,8 @@
   },
   "funFact": "The tiny crystals dancing around in this algae's end compartments are actually made of barium sulfate - the same mineral used in medical X-rays to make your digestive system visible! Scientists still aren't entirely sure why these microscopic organisms create and store these heavy metal crystals.",
   "confusionNotes": "Most easily confused with other crescent-shaped Closterium species, which can look nearly identical without careful measurement and examination of cell wall features. The key is looking at the exact curvature, size proportions, and whether the cell wall is smooth or decorated with patterns.",
-  "contextualKnowledge": "**Important identification caveat**: This species requires specialized microscopy equipment and expertise to identify with certainty. What you might see with the naked eye in pond water is just a green tinge - the individual organisms are far too small to observe without magnification of at least 400x.",
-  "compareHints": "Compared to other Closterium species in New England waters, C. acutum is distinguished by its moderate size and smooth cell walls. Closterium lunula is much larger and more dramatically curved, while smaller species like C. gracile are more needle-like and less curved. **Note: Species identification within this genus is particularly challenging and these comparisons should be considered preliminary.**",
+  "contextualKnowledge": "Important identification caveat: This species requires specialized microscopy equipment and expertise to identify with certainty. What you might see with the naked eye in pond water is just a green tinge - the individual organisms are far too small to observe without magnification of at least 400x.",
+  "compareHints": "Compared to other Closterium species in New England waters, C. acutum is distinguished by its moderate size and smooth cell walls. Closterium lunula is much larger and more dramatically curved, while smaller species like C. gracile are more needle-like and less curved.",
   "relatedSpecies": [
     {
       "slug": "closterium-navicula",
@@ -240,7 +240,7 @@
       "commonName": "Closterium dianae",
       "scientificName": "Closterium dianae",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/166085517/medium.jpg",
-      "distinction": "**[UNCERTAIN: Specific comparative features]** Closterium dianae differs from its relatives primarily in subtle features like cell dimensions, degree of curvature, and internal structure details that require expert microscopic examination."
+      "distinction": ""
     },
     {
       "slug": "closterium-setaceum",
@@ -313,7 +313,6 @@
       "distinction": "Closterium limneticum differs from its many relatives primarily in its moderate size and smooth cell wall."
     }
   ],
-  "isNative": false,
   "isInvasive": false,
   "wikipediaUrl": null,
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/553332"

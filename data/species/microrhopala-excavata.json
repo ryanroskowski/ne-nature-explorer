@@ -220,15 +220,13 @@
       "distinction": "Microrhopala vittata is distinguished from its close relative Microrhopala excavata primarily by its host plant preference and geographic distribution."
     }
   ],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Microrhopala_excavata",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/225145",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "Leaf beetle — may damage foliage"
+    "isPest": false
   }
 }

@@ -228,15 +228,13 @@
       "distinction": "The Yellow-horned Flower Longhorn differs from its close relative the Slender Flower Longhorn primarily in antenna color - the Slender species typically has darker antennae."
     }
   ],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Strangalia_famelica",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/202855",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "Wood borer — can damage trees"
+    "isPest": false
   }
 }

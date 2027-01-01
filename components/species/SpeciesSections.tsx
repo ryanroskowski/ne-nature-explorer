@@ -64,7 +64,7 @@ export default function SpeciesSections({
         </Section>
       )}
 
-      {species.seasonality && (
+      {species.seasonality && Object.values(species.seasonality).some(Boolean) && (
         <Section title="Through the seasons">
           <SeasonalNotes data={species.seasonality} />
         </Section>

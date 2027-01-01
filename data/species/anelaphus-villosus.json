@@ -200,15 +200,13 @@
   "contextualKnowledge": "Scientists once thought there were two separate species - Anelaphus villosus and Anelaphus parallelus - but modern research has shown they're actually the same beetle, just with some natural variation in appearance.",
   "compareHints": "Since this is the only Anelaphus species in New England, compare it to other longhorn beetles by its signature fuzzy texture and medium size. Most other longhorns in the region are either much larger with smooth, shiny bodies, or smaller and more colorful, lacking the twig pruner's distinctive velvety brown coat.",
   "relatedSpecies": [],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Anelaphus_villosus",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/213608",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "Wood borer — can damage trees"
+    "isPest": false
   }
 }
