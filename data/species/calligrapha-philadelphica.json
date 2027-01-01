@@ -231,15 +231,13 @@
       "distinction": "The Common Willow Calligrapher Beetle differs from its close relative, the Dogwood Leaf Beetle, primarily by its host plant preference and marking patterns."
     }
   ],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Calligrapha_philadelphica",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/84809",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "Leaf beetle — may damage foliage"
+    "isPest": false
   }
 }

@@ -228,15 +228,13 @@
       "distinction": "Compared to its close relative the Northeastern Pine Sawyer, the white-spotted sawyer is distinguished by that prominent white spot at the base of its wing covers - the pine sawyer lacks this obvious marking."
     }
   ],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Monochamus_notatus",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/130358",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "Wood borer — can damage trees"
+    "isPest": false
   }
 }

@@ -9,6 +9,9 @@
  * GRIIS dataset: https://www.gbif.org/dataset/32ad19ed-6b89-447a-9242-795c0897f345
  * CC0 license (public domain).
  *
+ * Stage 15 replaces these labels: being on a US-wide list doesn't make a plant
+ * invasive in New England. Run it afterwards.
+ *
  * Output: data/pipeline/plants/invasive-status.json
  */
 

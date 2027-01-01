@@ -232,15 +232,13 @@
       "distinction": "The hermit flower beetle differs from its close relative, the rough hermit beetle, primarily in surface texture - hermit flower beetles have smooth, glossy bodies while rough hermit beetles have a more textured, less shiny appearance."
     }
   ],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Osmoderma_scabra",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/199455",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "May damage roots or foliage"
+    "isPest": false
   }
 }

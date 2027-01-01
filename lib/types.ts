@@ -253,7 +253,7 @@ export interface SpeciesTraits {
 
   // Shared across all groups
   habitatTypes: string[];
-  isNative: boolean;
+  isNative?: boolean;
   seasonalHighlights: {
     spring: string[];
     summer: string[];

@@ -179,12 +179,12 @@
       "observationUrl": "https://www.inaturalist.org/observations/47142301"
     }
   ],
-  "nameStory": "I need to flag uncertainty here - Xanthidium armatum is actually a microscopic single-celled algae, not a plant that visitors to New England would encounter in nature walks. The name 'Xanthidium' comes from Greek meaning 'yellow' or 'golden,' though these algae aren't necessarily yellow in color.",
-  "description": "**Uncertainty flagged**: This appears to be a microscopic freshwater algae (desmid) rather than a plant that general nature explorers would identify in the field. Xanthidium armatum is a single-celled organism typically measuring only about 50-100 micrometers across - far too small to see without a microscope. It lives in freshwater environments and has an ornate, symmetrical cell wall with distinctive spines or projections.",
+  "nameStory": "",
+  "description": "",
   "idTips": [
     {
       "label": "Microscopic Size",
-      "description": "**Field identification not possible** - this organism is only visible under microscopic magnification, measuring less than 0.1mm across",
+      "description": "Field identification not possible - this organism is only visible under microscopic magnification, measuring less than 0.1mm across",
       "isPrimary": true
     },
     {
@@ -203,17 +203,17 @@
       "isPrimary": false
     }
   ],
-  "habitat": "**Uncertainty flagged**: Lives in clean, freshwater environments including ponds, lakes, and slow-moving streams throughout New England. Typically found in slightly acidic to neutral water conditions. As a microscopic organism, it's part of the plankton community that supports larger aquatic life.",
+  "habitat": "",
   "seasonality": {
-    "spring": "**Microscopic identification only** - populations may begin growing as water temperatures warm, but field observation not possible without laboratory equipment.",
+    "spring": "Microscopic identification only - populations may begin growing as water temperatures warm, but field observation not possible without laboratory equipment.",
     "summer": "Peak growing season in warm water conditions, though again requiring microscopic examination of water samples to observe.",
     "fall": "Populations may persist in suitable water conditions but cellular activity slows with cooling temperatures.",
     "winter": "May form resistant stages to survive freezing conditions, becoming active again when waters warm."
   },
-  "funFact": "**Uncertainty flagged**: Despite being single-celled, Xanthidium can reproduce sexually by a process called conjugation, where two cells literally join together and exchange genetic material - like microscopic mating!",
+  "funFact": "",
   "confusionNotes": "This microscopic algae cannot be confused with field-identifiable plants. Under microscope, it might be confused with other ornate desmids, but its specific spine patterns and symmetrical projections help distinguish it from relatives.",
-  "contextualKnowledge": "**Important note**: This organism requires microscopic examination and is not something nature explorers would encounter or identify during typical field activities. It represents the vast microscopic world that supports New England's aquatic ecosystems but exists below the threshold of casual nature observation.",
-  "compareHints": "**Uncertainty flagged**: Compared to other Xanthidium species, X. armatum has distinctive armed projections (hence 'armatum' meaning 'armed'). It differs from X. cristatum by having more pronounced spines, and from X. antilopaeum in the specific pattern and arrangement of its surface ornamentations.",
+  "contextualKnowledge": "Important note: This organism requires microscopic examination and is not something nature explorers would encounter or identify during typical field activities. It represents the vast microscopic world that supports New England's aquatic ecosystems but exists below the threshold of casual nature observation.",
+  "compareHints": "",
   "relatedSpecies": [
     {
       "slug": "xanthidium-antilopaeum",
@@ -248,10 +248,9 @@
       "commonName": "Xanthidium scrobiculatum",
       "scientificName": "Xanthidium scrobiculatum",
       "thumbnailUrl": "https://static.inaturalist.org/photos/364015153/medium.jpg",
-      "distinction": "**[UNCERTAIN]** Xanthidium scrobiculatum differs from its relatives like X."
+      "distinction": ""
     }
   ],
-  "isNative": false,
   "isInvasive": false,
   "wikipediaUrl": null,
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/471423"

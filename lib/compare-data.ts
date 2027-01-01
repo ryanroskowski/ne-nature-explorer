@@ -1,3 +1,4 @@
+import { getFunFact } from "./species-text";
 import type { AbundanceTier, SpeciesData, SpeciesPhoto } from "./types";
 
 /** Genera per /data/compare/{group}/{n}.json file, and per "Show more" click. */
@@ -75,7 +76,7 @@ export function toGenusGroup(species: SpeciesData[]): GenusGroup {
         abundanceTier: s.abundanceTier,
         observationCount: s.observationCount,
         habitat: s.habitat?.split(". ")[0] ?? "",
-        funFact: s.funFact,
+        funFact: getFunFact(s),
         idTips: keyTip ? [keyTip] : [],
         photos: s.photos.map(({ id, mediumUrl }) => ({ id, mediumUrl })),
       };

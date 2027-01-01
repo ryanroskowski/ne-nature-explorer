@@ -221,7 +221,7 @@
     "winter": "No active fruiting, but old specimens may persist as blackened, decomposing remnants. Winter is perfect for studying identification guides and planning safe spring forays with experts."
   },
   "funFact": "Death caps are suspected of changing the course of history — they may have killed Roman Emperor Claudius in 54 AD and Holy Roman Emperor Charles VI in 1740, potentially altering European politics. Even cooking, freezing, or drying doesn't reduce their toxicity one bit, as their deadly amatoxins are completely heat-stable.",
-  "confusionNotes": "Most dangerously confused with edible puffballs when young, and with various Caesar's mushrooms when mature. The key difference is always checking for that bulbous base with the cup-like volva — if you see this feature, back away immediately. Memory trick: 'Bulb in a cup means give it up!'",
+  "confusionNotes": "Most dangerously confused with puffballs when young and still enclosed, and with edible paddy straw mushrooms from Asia. The key difference is always checking for that bulbous base with the cup-like volva — if you see this feature, back away immediately. Memory trick: 'Bulb in a cup means give it up!'",
   "contextualKnowledge": "Death caps are an invasive species from Europe that arrived in North America through imported oak trees and other nursery stock. Unlike many native mushrooms, they're continuing to expand their range and establish new populations, making them an emerging threat in areas where they were previously unknown.",
   "compareHints": "Unlike the colorful fly agaric with its red cap and white spots, death caps are more subdued in color and lack any surface patches or warts. They differ from destroying angels (which are pure white) by often having greenish caps, and from blusher amanitas by never showing any pink or red bruising when damaged. The bulbous base with volva separates death caps from almost all other white-gilled mushrooms in New England.",
   "relatedSpecies": [
@@ -230,21 +230,21 @@
       "commonName": "Fly Agaric",
       "scientificName": "Amanita muscaria",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/111494893/medium.jpg",
-      "distinction": "Among its Amanita relatives, Fly Agaric is unique in New England for its bright red coloration."
+      "distinction": "Among New England amanitas, Fly Agaric stands out for its large size, pale warts on a yellow to orange (occasionally red) cap, and rings of scaly tissue at the base of the stem."
     },
     {
       "slug": "amanita-flavoconia",
       "commonName": "Yellow Patches",
       "scientificName": "Amanita flavoconia",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/91430720/medium.jpeg",
-      "distinction": "Yellow Patches stands out from other New England amanitas by its vibrant orangish-yellow coloration - most relatives are either white (like Destroying Angels), red (like Fly Agaric), or brown tones."
+      "distinction": "Yellow Patches stands out from other New England amanitas by its vibrant orangish-yellow coloration - most relatives are either white (like Destroying Angels), larger with pale warts (like Fly Agaric), or brown tones."
     },
     {
       "slug": "amanita-jacksonii",
       "commonName": "Jackson's slender Caesar",
       "scientificName": "Amanita jacksonii",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/4714058/medium.jpeg",
-      "distinction": "Unlike most other amanitas in New England, Jackson's slender Caesar has bright yellow gills rather than white ones, making it fairly unique in the genus."
+      "distinction": "Unlike most other amanitas in New England, Jackson's slender Caesar has yellow gills rather than white ones."
     },
     {
       "slug": "amanita-frostiana",
@@ -496,182 +496,182 @@
       "commonName": "American Solitary Lepidella",
       "scientificName": "Amanita subsolitaria",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/4158966/medium.",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-virginiana",
       "commonName": "Virginian Little Caesar",
       "scientificName": "Amanita virginiana",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/4159388/medium.",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-albocreata",
       "commonName": "Ringless Panther",
       "scientificName": "Amanita albocreata",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/19024329/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-peckiana",
       "commonName": "Amanita peckiana",
       "scientificName": "Amanita peckiana",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/48715350/medium.jpg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-variicolor",
       "commonName": "Piebald Ringless Amanita",
       "scientificName": "Amanita variicolor",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/104640436/medium.jpg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-ristichii",
       "commonName": "Ristich's Caesar",
       "scientificName": "Amanita ristichii",
       "thumbnailUrl": "https://static.inaturalist.org/photos/295107821/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-volvata",
       "commonName": "American Amidella",
       "scientificName": "Amanita volvata",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/2340563/medium.jpg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-magnivelaris",
       "commonName": "Great Felt Skirt Destroying Angel",
       "scientificName": "Amanita magnivelaris",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/163679437/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-arkansana",
       "commonName": "Arkansas Slender Caesar",
       "scientificName": "Amanita arkansana",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/83964103/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-cinereoconia",
       "commonName": "American Gray Dust Lepidella",
       "scientificName": "Amanita cinereoconia",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/13088295/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-suballiacea",
       "commonName": "Garlic-odored Death Cap",
       "scientificName": "Amanita suballiacea",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/13075300/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-brunneolocularis",
       "commonName": "Mesoamerican Dark Volva Blusher",
       "scientificName": "Amanita brunneolocularis",
       "thumbnailUrl": "https://static.inaturalist.org/photos/54972541/medium.jpg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-pachysperma",
       "commonName": "Gray-Capped Little Caesar",
       "scientificName": "Amanita pachysperma",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/102808191/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-fuscozonata",
       "commonName": "Amanita fuscozonata",
       "scientificName": "Amanita fuscozonata",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/419336906/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-constricta",
       "commonName": "Constricted Grisette",
       "scientificName": "Amanita constricta",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/4160643/medium.",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-murrilliana",
       "commonName": "Murrill's Slender Caesar",
       "scientificName": "Amanita murrilliana",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/163503694/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-crocea",
       "commonName": "Orange Grisette",
       "scientificName": "Amanita crocea",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/279772244/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-chlorinosma",
       "commonName": "Chlorine Lepidella",
       "scientificName": "Amanita chlorinosma",
       "thumbnailUrl": "https://static.inaturalist.org/photos/2175098/medium.JPG",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-ravenelii",
       "commonName": "Ravenel's Lepidella",
       "scientificName": "Amanita ravenelii",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/9129748/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-lignophila",
       "commonName": "Amanita lignophila",
       "scientificName": "Amanita lignophila",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/253562881/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-parcivolvata",
       "commonName": "False Caesar's Mushroom",
       "scientificName": "Amanita parcivolvata",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/13078818/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-cylindrispora",
       "commonName": "Narrowest-Spored Limbed Lepidella",
       "scientificName": "Amanita cylindrispora",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/31361210/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-violettae",
       "commonName": "White's Great Ringless Amanita",
       "scientificName": "Amanita violettae",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/102807878/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-limbatula",
       "commonName": "Bas' Limbed Lepidella",
       "scientificName": "Amanita limbatula",
       "thumbnailUrl": "https://static.inaturalist.org/photos/49351993/medium.jpg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-hygroscopica",
       "commonName": "Pink-Gilled Destroying Angel",
       "scientificName": "Amanita hygroscopica",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/109238201/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "amanita-deflexa",
       "commonName": "Amanita deflexa",
       "scientificName": "Amanita deflexa",
       "thumbnailUrl": "https://static.inaturalist.org/photos/48704941/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     }
   ],
   "isNative": false,

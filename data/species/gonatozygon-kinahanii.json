@@ -108,7 +108,7 @@
     }
   ],
   "nameStory": "Gonatozygon kinahanii doesn't have a widely-used common name since it's a microscopic algae that most people never see without a magnifier. The scientific name comes from Greek words meaning 'angled yoke,' referring to how these tiny cells connect together like oxen joined by a wooden yoke. Named after Kinahan, likely an early botanist who studied these minute water dwellers.",
-  "description": "This is a microscopic green algae that lives in freshwater ponds, streams, and wet soil throughout New England. **[UNCERTAIN: Specific morphological details]** Each individual cell is so tiny you'd need a hand lens or microscope to see it clearly, but colonies might appear as greenish films or threads in very still water. Unlike the plants most people think of, this algae has no roots, stems, or leaves - just simple cells that can photosynthesize like plants do.",
+  "description": "",
   "idTips": [
     {
       "label": "Microscopic size",
@@ -121,34 +121,29 @@
       "isPrimary": false
     },
     {
-      "label": "Cell connection",
-      "description": "**[UNCERTAIN: Specific connection details]** Cells often form chains or filaments that may break apart easily when water is disturbed",
-      "isPrimary": false
-    },
-    {
       "label": "Green coloration",
       "description": "Bright green color from chlorophyll, similar to other algae but may appear more yellowish-green in certain light",
       "isPrimary": false
     }
   ],
-  "habitat": "**[UNCERTAIN: Specific habitat preferences]** Found in quiet freshwater environments across New England, including pond margins, slow streams, temporary pools, and very wet soil. Prefers areas with little water movement where it can form stable colonies without being washed away.",
+  "habitat": "",
   "seasonality": {
-    "spring": "**[UNCERTAIN: Seasonal patterns]** May become more visible as water temperatures warm and daylight increases, potentially forming more noticeable colonies.",
+    "spring": "",
     "summer": "Peak growing season when colonies are most likely to be visible as greenish films on quiet water surfaces.",
-    "fall": "**[UNCERTAIN: Fall behavior]** Populations may decline as temperatures drop and daylight decreases.",
-    "winter": "**[UNCERTAIN: Winter survival]** Likely survives as dormant cells or resistant stages in sediments under ice."
+    "fall": "",
+    "winter": ""
   },
   "funFact": "Despite being invisible to the naked eye, this tiny algae is actually doing the same job as giant forest trees - capturing sunlight and carbon dioxide to make its own food through photosynthesis, producing oxygen that we breathe!",
-  "confusionNotes": "**[UNCERTAIN: Confusion species]** Could be confused with other microscopic green algae in the same waters, but the specific cell shape and connection pattern require microscopic examination to distinguish reliably.",
+  "confusionNotes": "",
   "contextualKnowledge": "This represents the often-overlooked microscopic world that exists all around us in New England's waters - thousands of species of algae, bacteria, and other microorganisms that form the foundation of aquatic food webs but remain invisible to most nature explorers.",
-  "compareHints": "**[UNCERTAIN: Specific differences from related species]** Gonatozygon kinahanii differs from its relatives G. aculeatum, G. brebissonii, and G. pilosum primarily in cell wall details and connection structures that require microscopic examination to distinguish. All species in this genus share the basic cylindrical cell shape and aquatic lifestyle.",
+  "compareHints": "",
   "relatedSpecies": [
     {
       "slug": "gonatozygon-aculeatum",
       "commonName": "Gonatozygon aculeatum",
       "scientificName": "Gonatozygon aculeatum",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/179660412/medium.jpg",
-      "distinction": "**Comparison information is uncertain."
+      "distinction": ""
     },
     {
       "slug": "gonatozygon-brebissonii",
@@ -165,7 +160,6 @@
       "distinction": "Gonatozygon pilosum differs from its relatives like G."
     }
   ],
-  "isNative": false,
   "isInvasive": false,
   "wikipediaUrl": null,
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/1514296"

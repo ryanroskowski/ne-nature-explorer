@@ -139,51 +139,29 @@
       "observationUrl": "https://www.inaturalist.org/observations/99613901"
     }
   ],
-  "nameStory": "I must flag uncertainty here - Willea rectangularis appears to be a microscopic algae rather than a plant typically visible to nature explorers. The name likely refers to its rectangular cell shape, as 'rectangularis' means rectangular in Latin. However, this species may not be appropriate content for a general audience nature identification guide focused on New England plants.",
-  "description": "**UNCERTAINTY FLAG**: Willea rectangularis is a microscopic freshwater algae, not a visible plant that nature explorers would typically encounter or identify in the field. It consists of single cells that are too small to see without a microscope. This species belongs to the green algae group and lives in freshwater environments. It would not be observable to visitors exploring New England nature without specialized equipment.",
-  "idTips": [
-    {
-      "label": "Microscopic size",
-      "description": "**UNCERTAIN**: Individual cells are microscopic and invisible to the naked eye, requiring laboratory equipment to observe",
-      "isPrimary": true
-    },
-    {
-      "label": "Rectangular cells",
-      "description": "**UNCERTAIN**: Under microscopic examination, cells appear rectangular in shape",
-      "isPrimary": false
-    },
-    {
-      "label": "Freshwater habitat",
-      "description": "**UNCERTAIN**: Found floating in freshwater environments like ponds and lakes",
-      "isPrimary": false
-    },
-    {
-      "label": "Green coloration",
-      "description": "**UNCERTAIN**: Contains chlorophyll giving it a green color when viewed under magnification",
-      "isPrimary": false
-    }
-  ],
-  "habitat": "**UNCERTAINTY FLAG**: This microscopic algae would be found in freshwater bodies throughout New England, likely in ponds, lakes, and slow-moving streams. However, with only 2 recorded observations, its specific habitat preferences in New England are unclear.",
+  "nameStory": "",
+  "description": "",
+  "idTips": [],
+  "habitat": "",
   "seasonality": {
-    "spring": "**UNCERTAIN**: May be present in warming freshwater bodies, but requires microscopic analysis to detect.",
-    "summer": "**UNCERTAIN**: Likely most active during warmer months when freshwater temperatures are optimal for growth.",
-    "fall": "**UNCERTAIN**: May persist in freshwater as temperatures begin to cool.",
-    "winter": "**UNCERTAIN**: Possibly dormant or reduced in numbers during cold winter months."
+    "spring": "",
+    "summer": "",
+    "fall": "",
+    "winter": ""
   },
-  "funFact": "**UNCERTAINTY FLAG**: This species appears to be microscopic algae rather than a plant visible to nature explorers - it would be impossible to spot during a typical nature walk and would require laboratory equipment to observe and identify.",
-  "confusionNotes": "**UNCERTAIN**: Being microscopic, this species would only be distinguishable from other microscopic algae through detailed laboratory analysis of cell shape and structure.",
-  "contextualKnowledge": "**IMPORTANT NOTE**: This appears to be microscopic algae rather than a plant suitable for a general audience nature identification guide. Most visitors to New England nature areas would never encounter or be able to identify this species without specialized scientific equipment.",
-  "compareHints": "**UNCERTAINTY FLAG**: Compared to its relative Willea irregularis, this species would have more regular, rectangular cell shapes rather than irregular forms. However, both would require microscopic examination to distinguish and are not appropriate for general nature identification guides.",
+  "funFact": "",
+  "confusionNotes": "",
+  "contextualKnowledge": "IMPORTANT NOTE: This appears to be microscopic algae rather than a plant suitable for a general audience nature identification guide. Most visitors to New England nature areas would never encounter or be able to identify this species without specialized scientific equipment.",
+  "compareHints": "",
   "relatedSpecies": [
     {
       "slug": "willea-irregularis",
       "commonName": "Willea irregularis",
       "scientificName": "Willea irregularis",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/5054493/medium.jpg",
-      "distinction": "**UNCERTAINTY FLAG**: Willea irregularis differs from its close relative Willea rectangularis primarily in cell shape - irregularis has asymmetrical, irregular cell outlines while rectangularis has more geometric, angular cells."
+      "distinction": ""
     }
   ],
-  "isNative": false,
   "isInvasive": false,
   "wikipediaUrl": null,
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/996139"

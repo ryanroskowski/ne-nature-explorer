@@ -183,7 +183,7 @@
     }
   ],
   "nameStory": "",
-  "description": "The wrinkled bolete is a medium-sized fungus characterized by its distinctive wrinkled or reticulated cap surface and yellow pores that bruise blue-green when touched. It belongs to the bolete family (Boletaceae) and is commonly found throughout New England during summer and fall months.",
+  "description": "The wrinkled bolete is a medium-sized fungus characterized by its distinctive wrinkled or reticulated cap surface and yellow pores. Its flesh slowly turns reddish when cut. It belongs to the bolete family (Boletaceae) and is commonly found throughout New England during summer and fall months.",
   "idTips": [
     {
       "label": "Wrinkled Cap Surface",
@@ -192,12 +192,12 @@
     },
     {
       "label": "Yellow Pores with Blue-Green Bruising",
-      "description": "Yellow pores on the underside of the cap that quickly turn blue-green when pressed or damaged",
+      "description": "Yellow pores on the underside of the cap that don't turn blue when pressed. Cut flesh slowly stains pinkish to reddish",
       "isPrimary": false
     },
     {
       "label": "Red-Tinged Stem Base",
-      "description": "The stem typically has reddish or pinkish coloration, especially toward the base",
+      "description": "Yellowish stem dotted with small brown scales",
       "isPrimary": false
     }
   ],
@@ -208,7 +208,7 @@
     "fall": "",
     "winter": ""
   },
-  "funFact": "The blue-green bruising reaction occurs because the bolete contains compounds that oxidize when cell walls are damaged, creating this distinctive color change that helps distinguish it from similar species.",
+  "funFact": "",
   "confusionNotes": null,
   "contextualKnowledge": null,
   "compareHints": "",
@@ -225,14 +225,14 @@
       "commonName": "Saffron Bolete",
       "scientificName": "Leccinellum crocipodium",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/20014473/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "leccinellum-luteum",
       "commonName": "Leccinellum luteum",
       "scientificName": "Leccinellum luteum",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/11047996/medium.jpg",
-      "distinction": "undefined."
+      "distinction": ""
     }
   ],
   "isNative": true,

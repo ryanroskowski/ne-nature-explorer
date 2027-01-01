@@ -52,6 +52,15 @@ type TaxonType =
   | "fish"
   | "general-plant";
 
+/** What the prompts call each type. Anything unrecognized is an "organism", never a guess. */
+const ORGANISM_WORDS: Record<TaxonType, string> = {
+  conifer: "tree", angiosperm: "plant", fern: "fern", moss: "moss",
+  fungus: "fungus", bird: "bird", insect: "insect", lichen: "lichen",
+  mammal: "mammal", reptile: "reptile", amphibian: "amphibian",
+  arachnid: "arachnid", mollusk: "mollusk", fish: "fish",
+  "general-plant": "organism",
+};
+
 /**
  * Detect the broad taxon type from order/family/class names
  * to customize the content generation prompt.
@@ -272,15 +281,7 @@ export async function generateSpeciesContent(params: {
   const taxonType = detectTaxonType(params);
   const taxonGuidance = getTaxonTypeGuidance(taxonType);
 
-  // Determine the organism word based on type
-  const organismWords: Record<TaxonType, string> = {
-    conifer: "tree", angiosperm: "plant", fern: "fern", moss: "moss",
-    fungus: "fungus", bird: "bird", insect: "insect", lichen: "lichen",
-    mammal: "mammal", reptile: "reptile", amphibian: "amphibian",
-    arachnid: "arachnid", mollusk: "mollusk", fish: "fish",
-    "general-plant": "organism",
-  };
-  const organismWord = organismWords[taxonType] || "organism";
+  const organismWord = ORGANISM_WORDS[taxonType];
 
   const prompt = `You are writing content for the New England Nature Explorer, a friendly educational website teaching people to identify ${organismWord}s in New England. Write for a general audience — adults and kids alike. Use common names primarily. Explain jargon when used. Include sensory details (touch, smell, texture) in ID tips. Be engaging but accurate.
 
@@ -288,7 +289,7 @@ Species: ${params.commonName} (${params.scientificName})
 Family: ${params.familyCommonName} (${params.familyName})
 Genus: ${params.genusCommonName} (${params.genusName})
 Order: ${params.orderName}
-Observation count in New England: ${params.observationCount}
+iNaturalist sightings in New England: ${params.observationCount} (for your background only: this reflects what people photograph, so never call a species rare, common, declining or poorly studied because of it, and never mention it)
 ${params.establishmentMeans ? `Status: ${params.establishmentMeans}` : ""}
 Related species in same genus: ${relatedList || "None in dataset"}
 ${params.referenceText || ""}
@@ -361,14 +362,9 @@ export async function generateShortSpeciesContent(params: {
   const anthropic = getClient();
 
   const taxonType = detectTaxonType(params);
-  const organismWord =
-    taxonType === "fungus" ? "fungus"
-      : taxonType === "bird" ? "bird"
-        : taxonType === "insect" ? "insect"
-          : taxonType === "lichen" ? "lichen"
-            : "plant";
+  const organismWord = ORGANISM_WORDS[taxonType];
 
-  const prompt = `Write brief educational content for ${params.commonName} (${params.scientificName}), a ${organismWord} in the ${params.familyCommonName} family found in New England.
+  const prompt = `Write brief educational content for ${params.commonName} (${params.scientificName}), a ${organismWord} in the ${params.familyCommonName} family found in New England. Its order is ${params.orderName}. If you don't recognize the species, describe only what is true of its family, and never write about your own uncertainty.
 
 Generate a JSON object with:
 1. "description" (string): 2-sentence overview
@@ -419,6 +415,8 @@ export async function generateGroupContent(params: {
   name: string;
   commonName: string;
   rank: string;
+  /** Names of the groups above this one, so the model knows which organisms it is writing about. */
+  lineage: string[];
   childNames: string[];
   speciesCount: number;
 }): Promise<GeneratedGroupContent> {
@@ -428,6 +426,7 @@ export async function generateGroupContent(params: {
 
 Group: ${params.commonName} (${params.name})
 Rank: ${params.rank}
+Belongs to: ${params.lineage.join(" > ")}
 Contains: ${params.childNames.join(", ")}
 Total species in New England: ${params.speciesCount}
 

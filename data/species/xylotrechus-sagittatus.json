@@ -228,15 +228,13 @@
       "distinction": "The rustic borer differs from its close relative the arrowhead borer by having gray bands instead of distinct arrow-shaped white markings."
     }
   ],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Xylotrechus_sagittatus",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/233864",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "Wood borer — can damage trees"
+    "isPest": false
   }
 }

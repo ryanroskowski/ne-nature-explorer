@@ -11,6 +11,7 @@ import SpeciesDetailPanel from "./SpeciesDetailPanel";
 import SpeciesDetailSkeleton from "./SpeciesDetailSkeleton";
 import { compareSlug } from "@/lib/compare-data";
 import { hasTruncated } from "@/lib/explore-tree";
+import { countSpecies } from "@/lib/species-text";
 import { loadStaticData } from "@/lib/static-data";
 import type { TaxonomyNode, GroupInfo, SpeciesData, ContextualArticle } from "@/lib/types";
 
@@ -704,7 +705,9 @@ export default function AllGroupsExplorer({ shellTrees, initialGroup, initialSpe
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const totalSpecies = allTrees.reduce((s, t) => s + t.tree.speciesCount, 0);
+  const totalSpecies = countSpecies(
+    allTrees.map((t) => ({ key: t.group.key, speciesCount: t.tree.speciesCount }))
+  );
   const showPanel = selectedSlug && isDesktop;
 
   // Measure header height to compute split-pane height

@@ -153,7 +153,7 @@
   },
   "funFact": "Despite being incredibly tiny, a single drop of pond water can contain thousands of these algae cells, and they're actually helping to produce much of the oxygen we breathe - freshwater algae like this species contribute significantly to global oxygen production!",
   "confusionNotes": "Under the microscope, it's easily confused with other small green algae in the Scenedesmaceae family. The key is looking for the specific 2-4 cell colonies arranged in a single row - other species might form different patterns or have spines on their cell walls.",
-  "contextualKnowledge": "This is a relatively recently described species with very few recorded observations in New England, so finding it would be quite noteworthy for citizen science projects. Most people associate algae with the slimy green stuff in ponds, but microscopic species like this are actually the foundation of freshwater food webs.",
+  "contextualKnowledge": "Most people associate algae with the slimy green stuff in ponds, but microscopic species like this are actually the foundation of freshwater food webs.",
   "compareHints": "Compared to its relatives like Desmodesmus communis, this species lacks the prominent spines or teeth on the outer cells that characterize many other Desmodesmus species. Desmodesmus denticulatus has obvious tooth-like projections, while D. opoliensis has smooth, clean cell walls. The cell arrangement pattern and smooth margins are the key distinguishing features from other members of this genus.",
   "relatedSpecies": [
     {
@@ -161,14 +161,14 @@
       "commonName": "Desmodesmus brasiliensis",
       "scientificName": "Desmodesmus brasiliensis",
       "thumbnailUrl": "https://static.inaturalist.org/photos/111654280/medium.jpeg",
-      "distinction": "**Identification uncertain** - Distinguishing this species from other Desmodesmus species requires detailed microscopic examination of cell shape, colony arrangement, and reproductive structures."
+      "distinction": ""
     },
     {
       "slug": "desmodesmus-protuberans",
       "commonName": "Desmodesmus protuberans",
       "scientificName": "Desmodesmus protuberans",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/209489632/medium.jpeg",
-      "distinction": "**Comparison details uncertain due to limited reference material."
+      "distinction": ""
     },
     {
       "slug": "desmodesmus-communis",
@@ -185,7 +185,6 @@
       "distinction": "Compared to its relatives like Desmodesmus communis, D."
     }
   ],
-  "isNative": false,
   "isInvasive": false,
   "wikipediaUrl": null,
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/243844"

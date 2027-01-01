@@ -170,7 +170,7 @@
   "funFact": "Despite being arachnids, gall mites like Aceria spicati only have four legs instead of eight - they're so specialized for their plant-dwelling lifestyle that they've actually evolved to lose half their legs over millions of years!",
   "confusionNotes": "Since these mites are microscopic, you're more likely to confuse the plant damage they cause with fungal infections, insect galls, or other plant diseases. The key difference is that eriophyid mite galls tend to be smaller and more numerous than those caused by wasps or flies.",
   "contextualKnowledge": "The scientific name 'Aceria' comes from Latin meaning 'sharp' or 'pointed,' referring to their needle-like mouthparts used for piercing plant cells. Many people don't realize that mites are arachnids at all, often thinking they're insects or even microscopic worms.",
-  "compareHints": "With only one observation in New England, distinguishing Aceria spicati from its many relatives is challenging without examining both the mite and its specific host plant. Most Aceria species are identified by their host plant preferences - for example, Ash Bead Gall Mite only affects ash trees, while Oak Blister Gall Mite specializes in oaks. The specific host plant and type of gall or damage created are usually more reliable identification features than the mites themselves.",
+  "compareHints": "Distinguishing Aceria spicati from its many relatives is challenging without examining both the mite and its specific host plant. Most Aceria species are identified by their host plant preferences - for example, Ash Bead Gall Mite only affects ash trees, while Oak Blister Gall Mite specializes in oaks. The specific host plant and type of gall or damage created are usually more reliable identification features than the mites themselves.",
   "relatedSpecies": [
     {
       "slug": "aceria-cephalanthi",
@@ -219,7 +219,7 @@
       "commonName": "Aceria triplacis",
       "scientificName": "Aceria triplacis",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/111226170/medium.jpg",
-      "distinction": "**Note: Uncertain about specific distinguishing features."
+      "distinction": ""
     },
     {
       "slug": "aceria-elongata",
@@ -306,7 +306,7 @@
       "distinction": "Unlike its relatives that create obvious galls like the Ash Bead Gall Mite or fuzzy growths like the Crimson Erineum Mite, the Goji Mite primarily causes surface feeding damage."
     }
   ],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": null,
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/1044417"

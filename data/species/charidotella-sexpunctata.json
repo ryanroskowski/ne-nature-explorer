@@ -220,15 +220,13 @@
       "distinction": "Compared to its close relative the Golden Tortoise Beetle, the Small Orange Tortoise Beetle is generally smaller and has a warmer, more orange-tinted metallic sheen rather than pure gold coloration."
     }
   ],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Golden_tortoise_beetle",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/133439",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "Leaf beetle — may damage foliage"
+    "isPest": false
   }
 }

@@ -231,15 +231,13 @@
       "distinction": "The Slender Flower Longhorn is distinguished from its close relative, the Yellow-horned Flower Longhorn Beetle, primarily by antenna color - this species has dark antennae while the Yellow-horned has bright yellowish antennae."
     }
   ],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Strangalia_luteicornis",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/129994",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "Wood borer — can damage trees"
+    "isPest": false
   }
 }

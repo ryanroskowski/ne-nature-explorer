@@ -11,7 +11,7 @@ export default function NativeStatusBadge({ isNative, isInvasive }: NativeStatus
     return (
       <Tag
         tone="danger"
-        title="This species is classified as invasive in the United States (source: GRIIS)"
+        title="Listed as invasive by at least one New England state"
       >
         Invasive
       </Tag>

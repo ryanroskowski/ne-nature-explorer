@@ -188,15 +188,13 @@
       "distinction": "The emerald euphoria is smaller and more uniformly metallic green compared to its relative the bumble flower beetle, which is noticeably larger and sports distinctive yellow fuzzy patches that give it a somewhat bumblebee-like appearance."
     }
   ],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Euphoria_inda",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/219776",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "May damage roots or foliage"
+    "isPest": false
   }
 }

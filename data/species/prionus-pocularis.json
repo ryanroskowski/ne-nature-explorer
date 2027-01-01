@@ -231,15 +231,13 @@
       "distinction": "The closely related Tooth-necked Longhorn Beetle has distinctive tooth-like projections along the sides of its thorax, while the Broad-necked Root Borer has smooth, rounded edges on its broad thorax."
     }
   ],
-  "isNative": false,
+  "isNative": true,
   "isInvasive": false,
   "wikipediaUrl": "http://en.wikipedia.org/wiki/Prionus_pocularis",
   "iNaturalistUrl": "https://www.inaturalist.org/taxa/228715",
   "ecologicalRole": {
     "isPollinator": false,
     "isBeneficial": false,
-    "isPest": true,
-    "pestLevel": "minor",
-    "pestNote": "Wood borer — can damage trees"
+    "isPest": false
   }
 }

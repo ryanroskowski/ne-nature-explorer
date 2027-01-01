@@ -63,7 +63,7 @@
       "molly hare"
     ],
     "abundanceTier": "very-common",
-    "isNative": true,
+    "isNative": false,
     "isInvasive": false,
     "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/549496754/medium.jpg"
   },
@@ -1245,7 +1245,7 @@
     "group": "mammals",
     "type": "species",
     "abundanceTier": "rare",
-    "isNative": false,
+    "isNative": true,
     "isInvasive": false,
     "thumbnailUrl": "https://static.inaturalist.org/photos/33872815/medium.jpeg"
   },
@@ -1259,7 +1259,6 @@
     "group": "mammals",
     "type": "species",
     "abundanceTier": "rare",
-    "isNative": false,
     "isInvasive": false,
     "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/23007358/medium.png"
   },
@@ -1273,7 +1272,7 @@
     "group": "mammals",
     "type": "species",
     "abundanceTier": "rare",
-    "isNative": false,
+    "isNative": true,
     "isInvasive": false,
     "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/478518030/medium.jpg"
   },
@@ -1287,7 +1286,6 @@
     "group": "mammals",
     "type": "species",
     "abundanceTier": "rare",
-    "isNative": false,
     "isInvasive": false,
     "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/51450464/medium.jpeg"
   },
@@ -1301,7 +1299,7 @@
     "group": "mammals",
     "type": "species",
     "abundanceTier": "rare",
-    "isNative": false,
+    "isNative": true,
     "isInvasive": false,
     "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/376676925/medium.jpg"
   },
@@ -1333,7 +1331,6 @@
       "North American Manatee"
     ],
     "abundanceTier": "rare",
-    "isNative": false,
     "isInvasive": false,
     "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/9596501/medium.jpg"
   },

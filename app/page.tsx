@@ -7,6 +7,7 @@ import { getArticlePhoto, getContextualArticles } from "@/lib/data/articles";
 import { getAvailableGroups } from "@/lib/data/groups";
 import { getNatureAreas } from "@/lib/data/map";
 import { getMonthPicks } from "@/lib/data/this-month";
+import { countSpecies } from "@/lib/species-text";
 import { MAPLE_PHOTOS } from "@/lib/maple-photos";
 import GroupWall from "@/components/home/GroupWall";
 import ThisMonth from "@/components/home/ThisMonth";
@@ -53,7 +54,7 @@ function HeroLink({
 
 export default function HomePage() {
   const groups = getAvailableGroups();
-  const totalSpecies = groups.reduce((sum, g) => sum + g.speciesCount, 0);
+  const totalSpecies = countSpecies(groups);
   const commonPlants = getCommonality("plants").slice(0, 6);
   const areaCount = getNatureAreas()?.areas.length ?? 0;
   const allArticles = getContextualArticles();
