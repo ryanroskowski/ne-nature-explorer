@@ -29,6 +29,7 @@ import type {
   GroupInfo,
 } from "../lib/types";
 import type { TaxonGroupConfig } from "./lib/groups";
+import { photoLicense, reservedCreditInEnglish } from "./lib/photo-license";
 
 const OUTPUT_DIR = path.join(process.cwd(), "data");
 
@@ -252,8 +253,8 @@ export function assemble(
             id: p.id,
             mediumUrl: p.mediumUrl,
             largeUrl: p.largeUrl,
-            attribution: p.attribution,
-            licenseCode: p.licenseCode,
+            attribution: reservedCreditInEnglish(p.attribution),
+            licenseCode: photoLicense(p.licenseCode, p.attribution),
             observationUrl: `https://www.inaturalist.org/observations/${p.observationId}`,
           }) satisfies SpeciesPhoto
       ),

@@ -37,7 +37,11 @@ export default function CreditsPage() {
       <div className="page-shell py-10">
         <p className="max-w-[65ch]">
           On species pages, open any photo to see who took it, its license and the original
-          sighting. The photos below also appear, cropped, on the home page and beside group names.
+          sighting. Most are shared under Creative Commons licenses. Some are marked &ldquo;all
+          rights reserved&rdquo;, so ask the photographer before reusing them.
+        </p>
+        <p className="mt-4 max-w-[65ch]">
+          The photos below also appear, cropped, on the home page and beside group names.
         </p>
         <ul className="mt-8 grid gap-x-10 gap-y-4 md:grid-cols-2 xl:grid-cols-3">
           {photos.map((photo) => (

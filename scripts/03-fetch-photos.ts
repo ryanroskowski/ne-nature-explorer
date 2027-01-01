@@ -1,5 +1,7 @@
 /**
- * Stage 3: Fetch CC-licensed photos for each species
+ * Stage 3: Fetch photos for each species
+ *
+ * Most are CC-licensed. Curated taxon photos can be all rights reserved, and are marked so.
  *
  * Fetches photos from multiple sources (most-voted, recent, curated taxon photos)
  * and combines them into a diverse pool for AI scoring in Stage 3b.
@@ -8,6 +10,7 @@
 import fs from "fs";
 import path from "path";
 import { fetchSpeciesPhotosWithFallback } from "./lib/inaturalist";
+import { photoLicense, reservedCreditInEnglish } from "./lib/photo-license";
 import type { PipelineSpecies, PipelinePhoto } from "./lib/types";
 
 export async function fetchPhotos(
@@ -52,8 +55,8 @@ export async function fetchPhotos(
           url: baseUrl,
           mediumUrl,
           largeUrl,
-          attribution: photo.attribution || `Photo ${photo.id}`,
-          licenseCode: photo.license_code || "cc-by-nc",
+          attribution: reservedCreditInEnglish(photo.attribution || `Photo ${photo.id}`),
+          licenseCode: photoLicense(photo.license_code, photo.attribution || ""),
           observationId: Math.abs(obs.id), // taxon photos use negative IDs
           observerName: obs.user?.name || obs.user?.login || "Unknown",
         });

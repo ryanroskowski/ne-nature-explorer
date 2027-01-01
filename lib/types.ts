@@ -127,6 +127,7 @@ export interface SpeciesPhoto {
   mediumUrl: string;
   largeUrl: string;
   attribution: string;
+  /** iNaturalist's code, such as "cc-by-nc", or "all-rights-reserved" */
   licenseCode: string;
   observationUrl: string;
 }

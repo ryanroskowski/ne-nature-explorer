@@ -75,16 +75,8 @@ export default function Footer() {
           >
             iNaturalist
           </a>
-          . Photos licensed under{" "}
-          <a
-            href="https://creativecommons.org/licenses/by-nc/4.0/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-white underline underline-offset-4"
-          >
-            CC BY-NC
-          </a>{" "}
-          unless marked otherwise.{" "}
+          . Photos belong to the people who took them. On a species page, open a photo to see its
+          license.{" "}
           <Link href="/credits" className="text-white underline underline-offset-4">
             Photo credits
           </Link>
