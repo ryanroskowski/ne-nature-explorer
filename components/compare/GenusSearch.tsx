@@ -57,7 +57,7 @@ export default function GenusSearch({ groups }: GenusSearchProps) {
     <div ref={containerRef} className="relative max-w-md">
       <div className="relative">
         <svg
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted"
+          className="absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-text-muted"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -78,7 +78,7 @@ export default function GenusSearch({ groups }: GenusSearchProps) {
             setIsOpen(true);
           }}
           onFocus={() => setIsOpen(true)}
-          className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-border bg-card text-sm font-ui text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest"
+          className="h-12 w-full rounded-xl border border-border-dark bg-card pl-11 pr-4 font-ui text-base placeholder:text-text-muted focus:border-forest focus:outline-none"
         />
       </div>
 
@@ -92,13 +92,13 @@ export default function GenusSearch({ groups }: GenusSearchProps) {
                 setIsOpen(false);
                 setQuery("");
               }}
-              className="flex items-center justify-between px-4 py-2.5 hover:bg-cream-dark transition-colors first:rounded-t-xl last:rounded-b-xl"
+              className="flex items-center justify-between px-4 py-2.5 hover:bg-paper-dark transition-colors first:rounded-t-xl last:rounded-b-xl"
             >
               <div>
-                <span className="font-serif font-semibold text-sm text-text-primary capitalize">
+                <span className="font-display font-semibold capitalize">
                   {g.genusCommonName}
                 </span>
-                <span className="text-xs italic text-text-secondary ml-2">
+                <span className="ml-2 text-sm italic text-text-secondary">
                   {g.genus}
                 </span>
               </div>
@@ -116,7 +116,7 @@ export default function GenusSearch({ groups }: GenusSearchProps) {
       )}
 
       {/* Quick stats below search */}
-      <p className="text-xs text-text-muted mt-2">
+      <p className="mt-2 font-ui text-sm text-text-secondary">
         {groups.length} genera with 2+ species available to compare
       </p>
     </div>

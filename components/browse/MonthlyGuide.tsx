@@ -4,23 +4,9 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import SpeciesLink from "@/components/species-panel/SpeciesLink";
 import GroupIcon from "@/components/ui/GroupIcon";
-import MonthSelector, { MONTHS, MONTH_SEASON } from "./MonthSelector";
-import { blurDataURL } from "@/lib/image-utils";
+import Tag from "@/components/ui/Tag";
+import MonthSelector, { MONTHS } from "./MonthSelector";
 import type { MonthlyGuide as MonthlyGuideType, GroupInfo } from "@/lib/types";
-
-const SEASON_LABELS: Record<string, string> = {
-  winter: "Winter",
-  spring: "Spring",
-  summer: "Summer",
-  fall: "Fall",
-};
-
-const SEASON_ICONS: Record<string, string> = {
-  winter: "❄️",
-  spring: "🌱",
-  summer: "☀️",
-  fall: "🍂",
-};
 
 const INITIAL_SPECIES = 6;
 const LOAD_MORE_COUNT = 6;
@@ -35,18 +21,18 @@ const MONTH_KEY_TO_NUM: Record<string, string> = {
 interface Props {
   guide: MonthlyGuideType;
   groups: GroupInfo[];
+  /** A month name from the URL; anything else opens on the current month. */
+  initialMonth?: string;
 }
 
-export default function MonthlyGuide({ guide, groups }: Props) {
-  const currentMonthIndex = new Date().getMonth();
-  const currentMonthKey = MONTHS[currentMonthIndex].key;
-
-  const [selectedMonth, setSelectedMonth] = useState(currentMonthKey);
+export default function MonthlyGuide({ guide, groups, initialMonth }: Props) {
+  const [selectedMonth, setSelectedMonth] = useState(
+    () => (MONTHS.find((m) => m.key === initialMonth) ?? MONTHS[new Date().getMonth()]).key
+  );
   const [expandedGroups, setExpandedGroups] = useState<Record<string, number>>({});
 
   const allMonths = MONTHS.map((m) => m.key);
   const monthNum = MONTH_KEY_TO_NUM[selectedMonth];
-  const season = MONTH_SEASON[selectedMonth];
   const monthLabel = MONTHS.find((m) => m.key === selectedMonth)?.label;
 
   // Build a map of group key → group info for icon/label lookup
@@ -89,26 +75,6 @@ export default function MonthlyGuide({ guide, groups }: Props) {
 
   return (
     <div>
-      {/* Season banner */}
-      <div className="bg-card border border-border rounded-2xl p-5 mb-6">
-        <div className="flex items-center gap-3">
-          <span className="text-3xl">{SEASON_ICONS[season]}</span>
-          <div className="flex-1">
-            <h2 className="font-serif text-xl font-bold text-text-primary">
-              {monthLabel} — {SEASON_LABELS[season]}
-            </h2>
-            <p className="text-sm text-text-secondary mt-0.5">
-              {totalSpecies} species across {sortedGroups.length} groups
-              {" · "}
-              {totalObs.toLocaleString()} observations
-              {newArrivals > 0 && (
-                <span className="text-forest font-medium"> · {newArrivals} new this month</span>
-              )}
-            </p>
-          </div>
-        </div>
-      </div>
-
       {/* Month selector */}
       <MonthSelector
         selectedMonth={selectedMonth}
@@ -119,13 +85,20 @@ export default function MonthlyGuide({ guide, groups }: Props) {
         }}
       />
 
+      <h2 className="text-2xl font-bold sm:text-3xl">{monthLabel}</h2>
+      <p className="mb-8 mt-1 font-ui text-sm text-text-secondary">
+        {totalSpecies} species across {sortedGroups.length} groups, from{" "}
+        {totalObs.toLocaleString()} observations
+        {newArrivals > 0 && `, ${newArrivals} new this month`}
+      </p>
+
       {/* Group sections */}
       {sortedGroups.length === 0 ? (
         <div className="text-center py-12 text-text-muted">
           <p>No observation data for this month yet.</p>
         </div>
       ) : (
-        <div className="space-y-10">
+        <div className="space-y-12">
           {sortedGroups.map(({ key, info, monthData }) => {
             const visibleCount = getVisibleCount(key);
             const visibleSpecies = monthData.species.slice(0, visibleCount);
@@ -135,9 +108,9 @@ export default function MonthlyGuide({ guide, groups }: Props) {
               <section key={key}>
                 {/* Group header */}
                 <div className="flex items-center gap-3 mb-4">
-                  <GroupIcon groupKey={key} emoji={info?.icon} size={26} />
+                  <GroupIcon groupKey={key} size={44} />
                   <div className="flex-1">
-                    <h3 className="font-serif text-lg font-bold text-text-primary">
+                    <h3 className="text-xl font-bold">
                       {info?.label || key}
                     </h3>
                     <p className="text-sm text-text-secondary">
@@ -147,24 +120,22 @@ export default function MonthlyGuide({ guide, groups }: Props) {
                 </div>
 
                 {/* Species grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
                   {visibleSpecies.map((sp) => (
                     <SpeciesLink
                       key={sp.slug}
                       slug={sp.slug}
-                      className="group flex gap-3 bg-card border border-border rounded-xl p-3 hover:border-forest/30 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200"
+                      className="group flex gap-4"
                     >
                       {/* Thumbnail */}
-                      <div className="relative w-16 h-16 shrink-0 rounded-lg overflow-hidden bg-cream-dark">
+                      <div className="relative w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-paper-dark">
                         {sp.thumbnailUrl ? (
                           <Image
                             src={sp.thumbnailUrl}
                             alt={sp.commonName}
                             fill
                             className="object-cover"
-                            sizes="64px"
-                            placeholder="blur"
-                            blurDataURL={blurDataURL}
+                            sizes="96px"
                           />
                         ) : (
                           <div className="flex items-center justify-center h-full text-text-muted text-xs">
@@ -176,28 +147,24 @@ export default function MonthlyGuide({ guide, groups }: Props) {
                       {/* Text */}
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <h4 className="font-serif font-semibold text-sm text-text-primary group-hover:text-forest transition-colors truncate">
+                          <h4 className="link-title font-semibold text-base capitalize">
                             {sp.commonName}
                           </h4>
                           {sp.isNewArrival && (
-                            <span className="shrink-0 text-[10px] font-ui font-semibold px-1.5 py-0.5 rounded-full bg-green-100 text-green-700">
-                              New
-                            </span>
+                            <Tag tone="good">New</Tag>
                           )}
                           {sp.isDepartingSoon && (
-                            <span className="shrink-0 text-[10px] font-ui font-semibold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700">
-                              Last chance
-                            </span>
+                            <Tag tone="caution">Last chance</Tag>
                           )}
                         </div>
-                        <p className="italic text-xs text-text-secondary truncate">
+                        <p className="italic text-sm text-text-secondary truncate">
                           {sp.scientificName}
                         </p>
                         <p className="text-xs text-text-muted mt-0.5">
-                          {sp.observationCount.toLocaleString()} obs
+                          {sp.observationCount.toLocaleString()} observations
                         </p>
                         {sp.note && (
-                          <p className="text-xs text-text-muted mt-1 line-clamp-2">
+                          <p className="text-sm leading-snug text-text-secondary mt-1 line-clamp-3">
                             {sp.note}
                           </p>
                         )}
@@ -207,10 +174,10 @@ export default function MonthlyGuide({ guide, groups }: Props) {
                 </div>
 
                 {hasMore && (
-                  <div className="text-center mt-3">
+                  <div className="mt-3 -ml-3">
                     <button
                       onClick={() => showMore(key)}
-                      className="text-sm font-ui text-forest hover:text-forest-light transition-colors"
+                      className="inline-flex h-11 items-center px-3 font-ui text-sm font-medium text-forest underline-offset-4 hover:underline"
                     >
                       Show more ({monthData.species.length - visibleCount} remaining)
                     </button>

@@ -47,12 +47,12 @@ export default function ComparePageClient({
           <button
             onClick={showMore}
             disabled={status === "loading"}
-            className="px-6 py-3 rounded-xl bg-forest text-white font-ui font-medium text-sm hover:bg-forest-light transition-colors shadow-sm disabled:opacity-60"
+            className="btn"
           >
             {status === "loading"
               ? "Loading…"
               : `Show ${Math.min(COMPARE_BATCH_SIZE, remaining)} more groups`}
-            <span className="text-white/70 ml-2">
+            <span className="font-normal text-white/80">
               ({remaining} remaining)
             </span>
           </button>

@@ -5,22 +5,36 @@ import Link from "@/components/ui/AppLink";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import SearchBar from "../ui/SearchBar";
+import BlazeMark from "../ui/BlazeMark";
+import Icon from "../ui/Icon";
 
 const navItems = [
-  { href: "/identify", label: "Identify", icon: "📷" },
-  { href: "/explore", label: "Explore", icon: "🌳" },
-  { href: "/browse", label: "Browse", icon: "📋" },
-  { href: "/map", label: "Map", icon: "🗺️" },
-  { href: "/compare", label: "Compare", icon: "⚖️" },
-  { href: "/common", label: "Common", icon: "🏆" },
-  { href: "/learn", label: "Learn", icon: "📖" },
+  { href: "/identify", label: "Identify" },
+  { href: "/explore", label: "Explore" },
+  { href: "/browse", label: "Browse" },
+  { href: "/map", label: "Map" },
+  { href: "/compare", label: "Compare" },
+  { href: "/common", label: "Common" },
+  { href: "/learn", label: "Learn" },
 ];
+
+/** The painted blaze that marks the page you are on, as on a trail. */
+function Blaze({ active }: { active: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`h-3.5 w-[7px] rounded-[1px] bg-blaze transition-opacity ${
+        active ? "opacity-100" : "opacity-0"
+      }`}
+    />
+  );
+}
 
 export default function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [menuAnimating, setMenuAnimating] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -35,7 +49,7 @@ export default function Header() {
   useEffect(() => {
     if (!mobileMenuOpen) return;
     function handleClick(e: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setMobileMenuOpen(false);
       }
     }
@@ -44,91 +58,77 @@ export default function Header() {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-cream/95 backdrop-blur-sm border-b border-border" role="banner">
-      <div className="mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
-        <div className="flex items-center justify-between h-14 sm:h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group shrink-0" aria-label="NE Nature Explorer — Home">
-            <span className="text-xl sm:text-2xl" aria-hidden="true">
-              🌲
-            </span>
-            <span className="hidden sm:block font-serif font-bold text-lg text-forest group-hover:text-forest-light transition-colors">
-              NE Nature Explorer
-            </span>
-          </Link>
+    <header
+      ref={headerRef}
+      className="on-spruce sticky top-0 z-50 bg-forest-dark text-white"
+      role="banner"
+    >
+      <div className="page-shell flex h-16 items-center justify-between gap-4">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2.5"
+          aria-label="NE Nature Explorer — Home"
+        >
+          <BlazeMark />
+          <span className="font-display text-lg font-bold leading-none">NE Nature</span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1 lg:gap-2">
-            {navItems.map((item) => {
-              const isActive = pathname?.startsWith(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-ui font-medium transition-colors ${
-                    isActive
-                      ? "bg-forest text-white"
-                      : "text-text-secondary hover:text-text-primary hover:bg-cream-dark"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Desktop search */}
-          <div
-            className="hidden md:flex items-center gap-1.5 w-64"
-            role="search"
-            aria-label="Site search"
-          >
-            <div className="flex-1 min-w-0">
-              <SearchBar />
-            </div>
-            <Link
-              href="/search"
-              aria-label="Open full search page with filters"
-              title="Open search page"
-              className="shrink-0 p-1.5 rounded-lg border border-border bg-card text-text-secondary hover:text-forest hover:border-forest/40 hover:bg-cream-dark transition-colors"
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
+        {/* Desktop navigation */}
+        <nav aria-label="Main navigation" className="hidden lg:flex items-center">
+          {navItems.map((item) => {
+            const isActive = !!pathname?.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex h-11 items-center gap-1.5 pl-1 pr-3 font-ui text-base transition-colors ${
+                  isActive ? "font-semibold text-white" : "font-medium text-white/75 hover:text-white"
+                }`}
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L14 13.414V19a1 1 0 01-.293.707l-2 2A1 1 0 0110 21v-7.586L3.293 6.707A1 1 0 013 6V4z"
-                />
-              </svg>
-            </Link>
-          </div>
+                <Blaze active={isActive} />
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
 
-          {/* Mobile: search + hamburger */}
-          <div className="flex md:hidden items-center gap-1">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-text-secondary hover:text-text-primary transition-colors"
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              )}
-            </button>
+        {/* Desktop search */}
+        <div
+          className="hidden lg:flex w-64 items-center gap-1"
+          role="search"
+          aria-label="Site search"
+        >
+          <div className="min-w-0 flex-1">
+            <SearchBar />
           </div>
+          <Link
+            href="/search"
+            aria-label="Open full search page with filters"
+            title="Search with filters"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <Icon name="filter" />
+          </Link>
+        </div>
+
+        {/* Mobile: search + menu */}
+        <div className="-mr-2 flex items-center lg:hidden">
+          <Link
+            href="/search"
+            aria-label="Search"
+            className="flex h-11 w-11 items-center justify-center text-white/85 hover:text-white"
+          >
+            <Icon name="search" className="h-6 w-6" />
+          </Link>
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="flex h-11 w-11 items-center justify-center text-white/85 hover:text-white"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+          >
+            <Icon name={mobileMenuOpen ? "close" : "menu"} className="h-6 w-6" />
+          </button>
         </div>
       </div>
 
@@ -136,63 +136,35 @@ export default function Header() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            ref={menuRef}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
             onAnimationStart={() => setMenuAnimating(true)}
             onAnimationComplete={handleAnimationComplete}
-            className={`md:hidden border-t border-border bg-cream ${menuAnimating ? "overflow-hidden" : "overflow-visible"}`}
+            className={`absolute inset-x-0 top-full bg-forest-dark shadow-lg lg:hidden ${
+              menuAnimating ? "overflow-hidden" : "overflow-visible"
+            }`}
           >
-            <nav aria-label="Mobile navigation" className="px-4 py-3">
-              <div className="space-y-1">
-                {navItems.map((item) => {
-                  const isActive = pathname?.startsWith(item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      aria-current={isActive ? "page" : undefined}
-                      className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-ui font-medium transition-colors ${
-                        isActive
-                          ? "bg-forest text-white"
-                          : "text-text-secondary hover:text-text-primary hover:bg-cream-dark"
-                      }`}
-                    >
-                      <span aria-hidden="true" className="text-lg">{item.icon}</span>
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </div>
-              <div className="mt-3 pt-3 border-t border-border" role="search" aria-label="Site search">
-                <div className="flex items-center gap-2">
-                  <div className="flex-1 min-w-0">
-                    <SearchBar />
-                  </div>
+            <nav aria-label="Mobile navigation" className="page-shell pb-5 pt-1">
+              {navItems.map((item) => {
+                const isActive = !!pathname?.startsWith(item.href);
+                return (
                   <Link
-                    href="/search"
-                    aria-label="Open full search page with filters"
-                    className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-card text-sm font-ui text-text-secondary hover:text-forest hover:border-forest/40 hover:bg-cream-dark transition-colors"
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex h-12 items-center gap-3 border-b border-white/10 font-ui text-lg ${
+                      isActive ? "font-semibold text-white" : "font-medium text-white/80"
+                    }`}
                   >
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L14 13.414V19a1 1 0 01-.293.707l-2 2A1 1 0 0110 21v-7.586L3.293 6.707A1 1 0 013 6V4z"
-                      />
-                    </svg>
-                    Filters
+                    <Blaze active={isActive} />
+                    {item.label}
                   </Link>
-                </div>
+                );
+              })}
+              <div className="mt-4" role="search" aria-label="Site search">
+                <SearchBar />
               </div>
             </nav>
           </motion.div>

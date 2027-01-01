@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "@/components/ui/AppLink";
 import Image from "next/image";
 import { compareSlug } from "@/lib/compare-data";
-import { blurDataURL } from "@/lib/image-utils";
 import type { TaxonomyNode } from "@/lib/types";
 
 const STORAGE_KEY = "taxonomy-expanded-ids";
@@ -94,7 +93,7 @@ function TaxonomyNodeComponent({
         href={`/species/${slugify(node.name)}`}
         className="group flex items-center gap-3 py-2.5 px-3 rounded-xl hover:bg-forest/5 transition-colors"
       >
-        <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-cream-dark shrink-0">
+        <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-paper-dark shrink-0">
           {node.representativePhotoUrl ? (
             <Image
               src={node.representativePhotoUrl}
@@ -102,8 +101,6 @@ function TaxonomyNodeComponent({
               fill
               className="object-cover"
               sizes="40px"
-              placeholder="blur"
-              blurDataURL={blurDataURL}
             />
           ) : (
             <div className="flex items-center justify-center h-full text-text-muted text-sm">
@@ -112,7 +109,7 @@ function TaxonomyNodeComponent({
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <span className="font-serif font-medium text-text-primary group-hover:text-forest transition-colors capitalize">
+          <span className="font-display font-medium text-text-primary group-hover:text-forest transition-colors capitalize">
             {node.commonName}
           </span>
           <span className="text-xs italic text-text-secondary ml-2 hidden sm:inline">
@@ -131,7 +128,7 @@ function TaxonomyNodeComponent({
       <button
         onClick={() => hasChildren && onToggle(node.id)}
         className={`w-full flex items-center gap-2 py-2.5 px-3 rounded-xl transition-colors ${
-          hasChildren ? "hover:bg-cream-dark cursor-pointer" : "cursor-default"
+          hasChildren ? "hover:bg-paper-dark cursor-pointer" : "cursor-default"
         }`}
       >
         {hasChildren && (
@@ -147,7 +144,7 @@ function TaxonomyNodeComponent({
         )}
         {!hasChildren && <span className="w-4 shrink-0" />}
 
-        <span className={`font-serif font-semibold ${colorClass} capitalize`}>
+        <span className={`font-display font-semibold ${colorClass} capitalize`}>
           {node.commonName}
         </span>
 
@@ -157,7 +154,7 @@ function TaxonomyNodeComponent({
           </span>
         )}
 
-        <span className="text-xs font-ui text-text-muted bg-cream-dark px-1.5 py-0.5 rounded hidden sm:inline">
+        <span className="text-xs font-ui text-text-muted bg-paper-dark px-1.5 py-0.5 rounded hidden sm:inline">
           {rankLabels[node.rank] || node.rank}
         </span>
 
@@ -246,15 +243,15 @@ function TaxonomyNodeComponent({
                     href={`/species/${slugify(sp.name)}`}
                     className="group flex items-center gap-3 py-2.5 px-3 rounded-xl hover:bg-forest/5 transition-colors"
                   >
-                    <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-cream-dark shrink-0">
+                    <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-paper-dark shrink-0">
                       {sp.representativePhotoUrl ? (
-                        <Image src={sp.representativePhotoUrl} alt={sp.commonName} fill className="object-cover" sizes="40px" placeholder="blur" blurDataURL={blurDataURL} />
+                        <Image src={sp.representativePhotoUrl} alt={sp.commonName} fill className="object-cover" sizes="40px" />
                       ) : (
                         <div className="flex items-center justify-center h-full text-text-muted text-sm">🌿</div>
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <span className="font-serif font-medium text-text-primary group-hover:text-forest transition-colors capitalize">{sp.commonName}</span>
+                      <span className="font-display font-medium text-text-primary group-hover:text-forest transition-colors capitalize">{sp.commonName}</span>
                       <span className="text-xs italic text-text-secondary ml-2 hidden sm:inline">{sp.name}</span>
                     </div>
                     <svg className="w-4 h-4 text-text-muted opacity-0 group-hover:opacity-100 transition-opacity shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -439,7 +436,7 @@ export default function TaxonomyExplorer({
         </button>
         <button
           onClick={collapseAll}
-          className="text-xs font-ui text-text-secondary hover:text-text-primary px-2.5 py-1 rounded-lg border border-border hover:bg-cream-dark transition-colors"
+          className="text-xs font-ui text-text-secondary hover:text-text-primary px-2.5 py-1 rounded-lg border border-border hover:bg-paper-dark transition-colors"
         >
           Collapse All
         </button>

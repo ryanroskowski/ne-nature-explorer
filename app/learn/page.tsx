@@ -1,7 +1,8 @@
 import Link from "@/components/ui/AppLink";
-import { getContextualArticles } from "@/lib/data/articles";
+import Image from "next/image";
+import { getArticlePhoto, getContextualArticles } from "@/lib/data/articles";
 import { getSpecies } from "@/lib/data/species";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import PageHeader from "@/components/layout/PageHeader";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -74,112 +75,70 @@ const articleOrder: { category: string; slugs: string[] }[] = [
   },
 ];
 
-const categoryIcons: Record<string, string> = {
-  "Tree & Plant Identification": "🌲",
-  "Field Skills & Observation": "🐾",
-  "Ecology & Natural History": "🌿",
-  "Biology & Relationships": "🔬",
-};
-
 export default function LearnPage() {
   const articles = getContextualArticles();
   const articleMap = new Map(articles.map((a) => [a.slug, a]));
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-      <Breadcrumbs
-        items={[
+    <>
+      <PageHeader
+        crumbs={[
           { label: "Home", rank: "page", slug: "" },
           { label: "Learn", rank: "page", slug: "learn" },
         ]}
-      />
+        title="Good to Know"
+      >
+        Dive deeper into New England&apos;s nature with practical field guides, ecological concepts,
+        and the kind of context that makes everything click.
+      </PageHeader>
+      <div className="page-shell py-8">
+        {articleOrder.map((group) => (
+          <section key={group.category} className="mb-14">
+            <h2 className="text-2xl font-bold sm:text-3xl">{group.category}</h2>
+            <div className="mt-5 grid gap-x-10 gap-y-7 md:grid-cols-2">
+              {group.slugs.map((slug) => {
+                const article = articleMap.get(slug);
+                if (!article) return null;
+                const photo = getArticlePhoto(article);
+                const related = article.relatedSpeciesSlugs
+                  .flatMap((s) => getSpecies(s)?.commonName ?? [])
+                  .slice(0, 3);
 
-      <header className="mb-10">
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-text-primary">
-          Good to Know
-        </h1>
-        <p className="text-text-secondary mt-2 text-lg max-w-2xl">
-          Dive deeper into New England&apos;s nature with practical field
-          guides, ecological concepts, and the kind of context that makes
-          everything click.
-        </p>
-      </header>
-
-      {articleOrder.map((group) => (
-        <section key={group.category} className="mb-10">
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-text-primary mb-4 flex items-center gap-2">
-            <span aria-hidden="true">{categoryIcons[group.category]}</span>
-            {group.category}
-          </h2>
-          <div className="space-y-4">
-            {group.slugs.map((slug) => {
-              const article = articleMap.get(slug);
-              if (!article) return null;
-
-              return (
-                <Link
-                  key={article.slug}
-                  href={`/learn/${article.slug}`}
-                  className="group block bg-card border border-border rounded-2xl p-5 sm:p-6 hover:border-forest/30 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
-                >
-                  <div className="flex items-start gap-4">
-                    <span
-                      className="text-3xl shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    >
-                      {article.icon}
+                return (
+                  <Link
+                    key={article.slug}
+                    href={`/learn/${article.slug}`}
+                    className="group flex gap-4 sm:gap-5"
+                  >
+                    <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-paper-dark sm:h-32 sm:w-40">
+                      {photo && (
+                        <Image src={photo} alt="" fill className="object-cover" sizes="160px" />
+                      )}
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="font-serif text-xl font-bold text-text-primary group-hover:text-forest transition-colors">
+                    <div className="min-w-0">
+                      <h3 className="link-title text-lg font-semibold sm:text-xl">
                         {article.title}
                       </h3>
-                      <p className="text-sm text-text-secondary mt-1">
+                      <p className="mt-1 text-base leading-snug text-text-secondary">
                         {article.subtitle}
                       </p>
-                      <div className="flex flex-wrap items-center gap-2 mt-3">
-                        <span className="text-xs font-ui text-text-muted">
-                          Related:
-                        </span>
-                        {article.relatedSpeciesSlugs.map((s) => {
-                          const sp = getSpecies(s);
-                          return sp ? (
-                            <span
-                              key={s}
-                              className="text-xs font-ui text-forest bg-forest/5 px-2 py-0.5 rounded-full"
-                            >
-                              {sp.commonName}
-                            </span>
-                          ) : null;
-                        })}
-                      </div>
+                      {related.length > 0 && (
+                        <p className="mt-2 hidden font-ui text-sm capitalize text-text-muted sm:block">
+                          {related.join(", ")}
+                        </p>
+                      )}
                     </div>
-                    <svg
-                      className="w-5 h-5 text-text-muted shrink-0 mt-1.5 opacity-0 group-hover:opacity-100 transition-opacity"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 5l7 7-7 7"
-                      />
-                    </svg>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        ))}
 
-      {articles.length === 0 && (
-        <p className="text-text-secondary text-center py-12">
-          No articles yet. Check back soon!
-        </p>
-      )}
-    </div>
+        {articles.length === 0 && (
+          <p className="text-text-secondary text-center py-12">No articles yet. Check back soon!</p>
+        )}
+      </div>
+    </>
   );
 }

@@ -3,23 +3,8 @@
 import { useState, useMemo } from "react";
 import Image from "next/image";
 import SpeciesLink from "@/components/species-panel/SpeciesLink";
-import MonthSelector, { MONTHS, MONTH_SEASON } from "./MonthSelector";
-import { blurDataURL } from "@/lib/image-utils";
+import MonthSelector, { MONTHS } from "./MonthSelector";
 import type { SeasonalGuide as SeasonalGuideType } from "@/lib/types";
-
-const SEASON_LABELS: Record<string, string> = {
-  winter: "Winter",
-  spring: "Spring",
-  summer: "Summer",
-  fall: "Fall",
-};
-
-const SEASON_ICONS: Record<string, string> = {
-  winter: "❄️",
-  spring: "🌱",
-  summer: "☀️",
-  fall: "🍂",
-};
 
 const INITIAL_SPECIES = 6;
 const LOAD_MORE_COUNT = 6;
@@ -38,13 +23,11 @@ export default function SeasonalGuide({ guide }: { guide: SeasonalGuideType | nu
   }, [guide]);
 
   const monthData = guide?.months[selectedMonth];
-  const season = MONTH_SEASON[selectedMonth];
 
   if (!guide || availableMonths.length === 0) {
     return (
       <div className="text-center py-16 text-text-muted">
         <p className="text-lg">Seasonal guide data is not yet available.</p>
-        <p className="text-sm mt-2">Run the trait classification pipeline first.</p>
       </div>
     );
   }
@@ -62,21 +45,6 @@ export default function SeasonalGuide({ guide }: { guide: SeasonalGuideType | nu
 
   return (
     <div>
-      {/* Current season banner */}
-      <div className="bg-card border border-border rounded-2xl p-5 mb-6">
-        <div className="flex items-center gap-3">
-          <span className="text-3xl">{SEASON_ICONS[season]}</span>
-          <div>
-            <h2 className="font-serif text-xl font-bold text-text-primary">
-              {MONTHS.find((m) => m.key === selectedMonth)?.label} — {SEASON_LABELS[season]}
-            </h2>
-            <p className="text-sm text-text-secondary mt-0.5">
-              {monthData?.highlights.length || 0} things to look for this month
-            </p>
-          </div>
-        </div>
-      </div>
-
       {/* Month selector */}
       <MonthSelector
         selectedMonth={selectedMonth}
@@ -86,6 +54,13 @@ export default function SeasonalGuide({ guide }: { guide: SeasonalGuideType | nu
           setExpandedHighlights({});
         }}
       />
+
+      <h2 className="mb-8 text-2xl font-bold sm:text-3xl">
+        {MONTHS.find((m) => m.key === selectedMonth)?.label}
+        <span className="ml-3 font-ui text-base font-normal text-text-secondary">
+          {monthData?.highlights.length || 0} things to look for
+        </span>
+      </h2>
 
       {/* Highlight sections */}
       {!monthData || monthData.highlights.length === 0 ? (
@@ -102,9 +77,8 @@ export default function SeasonalGuide({ guide }: { guide: SeasonalGuideType | nu
             return (
               <section key={highlight.feature}>
                 <div className="flex items-start gap-3 mb-4">
-                  <span className="text-2xl shrink-0">{highlight.icon}</span>
                   <div>
-                    <h3 className="font-serif text-lg font-bold text-text-primary">
+                    <h3 className="text-xl font-bold">
                       {highlight.feature}
                     </h3>
                     <p className="text-sm text-text-secondary mt-0.5">
@@ -116,24 +90,22 @@ export default function SeasonalGuide({ guide }: { guide: SeasonalGuideType | nu
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
                   {visibleSpecies.map((sp) => (
                     <SpeciesLink
                       key={sp.slug}
                       slug={sp.slug}
-                      className="group flex gap-3 bg-card border border-border rounded-xl p-3 hover:border-forest/30 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200"
+                      className="group flex gap-4"
                     >
                       {/* Thumbnail */}
-                      <div className="relative w-16 h-16 shrink-0 rounded-lg overflow-hidden bg-cream-dark">
+                      <div className="relative w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-paper-dark">
                         {sp.thumbnailUrl ? (
                           <Image
                             src={sp.thumbnailUrl}
                             alt={sp.commonName}
                             fill
                             className="object-cover"
-                            sizes="64px"
-                            placeholder="blur"
-                            blurDataURL={blurDataURL}
+                            sizes="96px"
                           />
                         ) : (
                           <div className="flex items-center justify-center h-full text-text-muted text-xs">
@@ -144,14 +116,14 @@ export default function SeasonalGuide({ guide }: { guide: SeasonalGuideType | nu
 
                       {/* Text */}
                       <div className="min-w-0 flex-1">
-                        <h4 className="font-serif font-semibold text-sm text-text-primary group-hover:text-forest transition-colors truncate">
+                        <h4 className="link-title font-semibold text-base capitalize">
                           {sp.commonName}
                         </h4>
-                        <p className="italic text-xs text-text-secondary truncate">
+                        <p className="italic text-sm text-text-secondary truncate">
                           {sp.scientificName}
                         </p>
                         {sp.note && (
-                          <p className="text-xs text-text-muted mt-1 line-clamp-2">
+                          <p className="text-sm leading-snug text-text-secondary mt-1 line-clamp-3">
                             {sp.note}
                           </p>
                         )}
@@ -161,10 +133,10 @@ export default function SeasonalGuide({ guide }: { guide: SeasonalGuideType | nu
                 </div>
 
                 {hasMore && (
-                  <div className="text-center mt-3">
+                  <div className="mt-3 -ml-3">
                     <button
                       onClick={() => showMore(highlight.feature)}
-                      className="text-sm font-ui text-forest hover:text-forest-light transition-colors"
+                      className="inline-flex h-11 items-center px-3 font-ui text-sm font-medium text-forest underline-offset-4 hover:underline"
                     >
                       Show more ({highlight.species.length - visibleCount} remaining)
                     </button>

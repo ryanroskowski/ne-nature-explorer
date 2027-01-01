@@ -60,7 +60,7 @@ export default function FamilyFilter({
 
   const selectedLabel =
     selected === "all"
-      ? `All families (${totalCount})`
+      ? `All families (${totalCount.toLocaleString()})`
       : families.find((f) => f.family === selected)?.commonName || selected;
 
   return (
@@ -70,10 +70,10 @@ export default function FamilyFilter({
           setIsOpen(!isOpen);
           setQuery("");
         }}
-        className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-ui font-medium transition-colors border ${
+        className={`flex h-11 items-center gap-2 rounded-xl px-4 font-ui text-sm font-medium transition-colors ${
           selected !== "all"
-            ? "bg-forest text-white border-forest"
-            : "bg-card border-border text-text-primary hover:bg-cream-dark"
+            ? "bg-forest text-white"
+            : "bg-paper-dark text-text-primary hover:bg-border"
         }`}
       >
         <svg
@@ -115,7 +115,7 @@ export default function FamilyFilter({
               placeholder="Search families..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-border bg-cream text-sm font-ui text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest"
+              className="w-full px-3 py-2 rounded-lg border border-border bg-paper text-sm font-ui text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest"
             />
           </div>
 
@@ -127,14 +127,14 @@ export default function FamilyFilter({
                 onSelect("all");
                 setIsOpen(false);
               }}
-              className={`w-full text-left px-4 py-2.5 text-sm font-ui transition-colors hover:bg-cream-dark ${
+              className={`w-full text-left px-4 py-2.5 text-sm font-ui transition-colors hover:bg-paper-dark ${
                 selected === "all"
                   ? "bg-forest/10 text-forest font-semibold"
                   : "text-text-primary"
               }`}
             >
               All families
-              <span className="text-text-muted ml-1">({totalCount})</span>
+              <span className="text-text-muted ml-1">({totalCount.toLocaleString()})</span>
             </button>
 
             {filtered.map((f) => (
@@ -144,7 +144,7 @@ export default function FamilyFilter({
                   onSelect(f.family);
                   setIsOpen(false);
                 }}
-                className={`w-full text-left px-4 py-2.5 text-sm font-ui transition-colors hover:bg-cream-dark ${
+                className={`w-full text-left px-4 py-2.5 text-sm font-ui transition-colors hover:bg-paper-dark ${
                   selected === f.family
                     ? "bg-forest/10 text-forest font-semibold"
                     : "text-text-primary"

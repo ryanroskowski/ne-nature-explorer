@@ -10,6 +10,7 @@
  */
 import fs from "fs";
 import path from "path";
+import { renderAreasPreviewSvg } from "../lib/data/areas-preview-svg";
 import { buildRangeOverlay, renderBasemapSvg } from "../lib/data/range-map-svg";
 import { getAllSpecies } from "../lib/data/species";
 import { getAllTaxonomyTrees } from "../lib/data/taxonomy";
@@ -60,6 +61,9 @@ const speciesIndex = getSpeciesIndex();
 if (!areas) throw new Error("data/nature-areas.json is missing");
 write("map/areas.json", areas.areas);
 write("map/species-index.json", speciesIndex);
+const areasPreview = renderAreasPreviewSvg(areas.areas);
+if (!areasPreview) throw new Error("data/basemap/na-basemap.json is missing");
+write("map/preview.svg", areasPreview);
 report("map");
 
 const allSpecies = getAllSpecies();

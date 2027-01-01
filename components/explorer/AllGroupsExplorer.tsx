@@ -5,8 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "@/components/ui/AppLink";
 import Image from "next/image";
-import { blurDataURL } from "@/lib/image-utils";
 import GroupIcon from "@/components/ui/GroupIcon";
+import Icon from "@/components/ui/Icon";
 import SpeciesDetailPanel from "./SpeciesDetailPanel";
 import SpeciesDetailSkeleton from "./SpeciesDetailSkeleton";
 import { compareSlug } from "@/lib/compare-data";
@@ -166,50 +166,39 @@ function SpeciesNode({
             }
           : undefined
       }
-      className={`group flex items-center gap-3 py-2.5 px-3 rounded-xl transition-colors ${
+      className={`group flex items-center gap-3 py-2 px-3 rounded-xl transition-colors ${
         isSelected
-          ? "bg-forest/10 border-l-2 border-forest -ml-[2px]"
-          : "hover:bg-forest/5"
+          ? "bg-blaze/25"
+          : "hover:bg-paper-dark"
       }`}
     >
-      <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-cream-dark shrink-0">
+      <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-paper-dark shrink-0">
         {node.representativePhotoUrl ? (
           <Image
             src={node.representativePhotoUrl}
             alt={node.commonName}
             fill
             className="object-cover"
-            sizes="40px"
-            placeholder="blur"
-            blurDataURL={blurDataURL}
+            sizes="48px"
           />
         ) : (
-          <div className="flex items-center justify-center h-full text-text-muted text-sm">
-            🌿
-          </div>
+          <span className="flex h-full items-center justify-center text-text-muted">
+            <Icon name="photo" strokeWidth={1.5} />
+          </span>
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <span className="font-serif font-medium text-text-primary group-hover:text-forest transition-colors capitalize">
+        <span className="font-display font-medium capitalize link-title">
           {node.commonName}
         </span>
-        <span className="text-xs italic text-text-secondary ml-2 hidden sm:inline">
+        <span className="text-sm italic text-text-secondary ml-2 hidden sm:inline">
           {node.name}
         </span>
       </div>
-      <svg
-        className="w-4 h-4 text-text-muted opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M9 5l7 7-7 7"
-        />
-      </svg>
+      <Icon
+        name="right"
+        className="h-4 w-4 text-text-muted opacity-0 transition-opacity group-hover:opacity-100"
+      />
     </Link>
   );
 }
@@ -252,8 +241,8 @@ function InnerNode({
     <div>
       <button
         onClick={() => hasChildren && onToggle(node.id)}
-        className={`w-full flex items-center gap-2 py-2.5 px-3 rounded-xl transition-colors ${
-          hasChildren ? "hover:bg-cream-dark cursor-pointer" : "cursor-default"
+        className={`w-full flex items-center gap-2 py-2.5 px-3 text-left rounded-xl transition-colors ${
+          hasChildren ? "hover:bg-paper-dark cursor-pointer" : "cursor-default"
         }`}
       >
         {hasChildren && (
@@ -262,33 +251,31 @@ function InnerNode({
             transition={{ duration: 0.15 }}
             className="shrink-0 text-text-muted"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
+            <Icon name="right" className="h-4 w-4" />
           </motion.span>
         )}
         {!hasChildren && <span className="w-4 shrink-0" />}
 
-        <span className={`font-serif font-semibold ${colorClass} capitalize`}>
+        <span className={`font-display font-semibold ${colorClass} capitalize`}>
           {node.commonName}
         </span>
 
         {node.commonName.toLowerCase() !== node.name.toLowerCase() && (
-          <span className="text-xs italic text-text-secondary hidden sm:inline">
-            ({node.name})
+          <span className="text-sm italic text-text-secondary hidden sm:inline">
+            {node.name}
           </span>
         )}
 
-        <span className="text-xs font-ui text-text-muted bg-cream-dark px-1.5 py-0.5 rounded hidden sm:inline">
+        <span className="text-xs font-ui text-text-muted hidden sm:inline">
           {rankLabels[node.rank] || node.rank}
         </span>
 
-        <span className="ml-auto text-xs font-ui text-text-muted shrink-0">
-          {node.speciesCount} species
+        <span className="ml-auto text-sm font-ui tabular-nums text-text-muted shrink-0">
+          {node.speciesCount.toLocaleString()} species
         </span>
       </button>
 
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {isExpanded && (node.description || node.funFact) && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
@@ -297,30 +284,31 @@ function InnerNode({
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div className="pl-9 pr-3 pb-2 space-y-1">
+            <div className="max-w-[75ch] pl-9 pr-3 pb-3 space-y-2">
               {node.description && (
-                <p className="text-sm text-text-secondary leading-relaxed">
+                <p className="text-base text-text-secondary">
                   {node.description}
                 </p>
               )}
               {node.distinguishingFeatures && (
-                <p className="text-xs text-teal leading-relaxed">
-                  <span className="font-semibold">Key features:</span>{" "}
+                <p className="text-base text-text-secondary">
+                  <strong className="font-semibold text-text-primary">Key features:</strong>{" "}
                   {node.distinguishingFeatures}
                 </p>
               )}
               {node.funFact && (
-                <p className="text-xs text-gold italic leading-relaxed">
-                  💡 {node.funFact}
+                <p className="text-base italic text-text-secondary">
+                  {node.funFact}
                 </p>
               )}
               {(node.rank === "genus" || node.rank === "family") &&
                 node.speciesCount >= 2 && (
                   <Link
                     href={`/compare/${compareSlug(node.name)}`}
-                    className="inline-flex items-center gap-1 text-xs font-ui text-forest hover:text-forest-light mt-1"
+                    className="inline-flex min-h-10 items-center gap-2 font-ui text-sm font-medium text-forest underline-offset-4 hover:underline"
                   >
-                    Compare {node.speciesCount} species →
+                    Compare {node.speciesCount} species
+                    <Icon name="arrow" className="h-4 w-4" />
                   </Link>
                 )}
             </div>
@@ -328,7 +316,7 @@ function InnerNode({
         )}
       </AnimatePresence>
 
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {isExpanded && hasChildren && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
@@ -342,26 +330,19 @@ function InnerNode({
               <div className="pl-9 pr-3 pb-1">
                 <button
                   onClick={(e) => { e.stopPropagation(); onToggleFlatten(node.id); }}
-                  className={`inline-flex items-center gap-1.5 text-xs font-ui px-2.5 py-1 rounded-lg border transition-colors ${
+                  className={`inline-flex h-9 items-center font-ui text-sm font-medium underline-offset-4 ${
                     isFlattened
-                      ? "bg-forest/10 text-forest border-forest/30 hover:bg-forest/15"
-                      : "text-text-secondary border-border hover:text-forest hover:border-forest/20 hover:bg-forest/5"
+                      ? "text-text-primary underline"
+                      : "text-forest hover:underline"
                   }`}
                 >
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    {isFlattened ? (
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-                    ) : (
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M3 14h18M7 6h14M7 18h14" />
-                    )}
-                  </svg>
-                  {isFlattened ? "Show hierarchy" : `Show all ${node.speciesCount} species`}
+                  {isFlattened ? "Back to the tree" : `List all ${node.speciesCount.toLocaleString()} species`}
                 </button>
               </div>
             )}
 
             <div
-              className={`ml-3 pl-3 border-l-2 border-border ${depth > 3 ? "ml-2 pl-2" : ""}`}
+              className={`ml-3 pl-3 border-l border-border-dark/60 ${depth > 3 ? "ml-2 pl-2" : ""}`}
             >
               {node.truncated || (isFlattened && hasTruncated(node)) ? (
                 <LoadingRow failed={loadFailed} />
@@ -797,9 +778,9 @@ export default function AllGroupsExplorer({ shellTrees, initialGroup, initialSpe
           <button
             onClick={expandAll}
             disabled={expandingAll}
-            className="text-xs font-ui text-forest hover:text-forest-light px-2.5 py-1 rounded-lg border border-forest/20 hover:bg-forest/5 transition-colors"
+            className="btn btn-quiet px-4 text-sm font-medium"
           >
-            {expandingAll ? "Loading…" : "Expand All"}
+            {expandingAll ? "Loading…" : "Expand all"}
           </button>
           <button
             onClick={() => {
@@ -809,26 +790,26 @@ export default function AllGroupsExplorer({ shellTrees, initialGroup, initialSpe
               persistIds(empty);
               try { sessionStorage.setItem(FLATTEN_KEY, "[]"); } catch {}
             }}
-            className="text-xs font-ui text-text-secondary hover:text-text-primary px-2.5 py-1 rounded-lg border border-border hover:bg-cream-dark transition-colors"
+            className="btn btn-quiet px-4 text-sm font-medium"
           >
-            Collapse All
+            Collapse all
           </button>
-          <span className="ml-auto text-xs font-ui text-text-muted">
+          <span className="ml-auto text-right text-sm font-ui text-text-secondary">
             {totalSpecies.toLocaleString()} species across {allTrees.length} groups
           </span>
         </div>
       )}
 
       {/* Unified tree */}
-      <div className={`bg-card border border-border rounded-2xl p-4 sm:p-6 space-y-1 ${showPanel ? "min-h-full" : ""}`}>
+      <div className="divide-y divide-border border-y border-border">
         {showPanel && (
-          <div className="flex items-center gap-2 mb-2 -mt-1">
+          <div className="flex items-center gap-2 pb-3">
             <button
               onClick={expandAll}
               disabled={expandingAll}
-              className="text-xs font-ui text-forest hover:text-forest-light px-2.5 py-1 rounded-lg border border-forest/20 hover:bg-forest/5 transition-colors"
+              className="btn btn-quiet px-4 text-sm font-medium"
             >
-              {expandingAll ? "Loading…" : "Expand All"}
+              {expandingAll ? "Loading…" : "Expand all"}
             </button>
             <button
               onClick={() => {
@@ -838,9 +819,9 @@ export default function AllGroupsExplorer({ shellTrees, initialGroup, initialSpe
                 persistIds(empty);
                 try { sessionStorage.setItem(FLATTEN_KEY, "[]"); } catch {}
               }}
-              className="text-xs font-ui text-text-secondary hover:text-text-primary px-2.5 py-1 rounded-lg border border-border hover:bg-cream-dark transition-colors"
+              className="btn btn-quiet px-4 text-sm font-medium"
             >
-              Collapse All
+              Collapse all
             </button>
             <span className="ml-auto text-xs font-ui text-text-muted">
               {totalSpecies.toLocaleString()} species
@@ -862,7 +843,7 @@ export default function AllGroupsExplorer({ shellTrees, initialGroup, initialSpe
               {/* Root group node */}
               <button
                 onClick={() => handleToggle(tree.id)}
-                className="w-full flex items-center gap-2 py-3 px-3 rounded-xl transition-colors hover:bg-cream-dark cursor-pointer"
+                className="w-full flex items-center gap-3 py-2.5 px-2 text-left rounded-xl transition-colors hover:bg-paper-dark cursor-pointer"
               >
                 {hasChildren && (
                   <motion.span
@@ -870,33 +851,21 @@ export default function AllGroupsExplorer({ shellTrees, initialGroup, initialSpe
                     transition={{ duration: 0.15 }}
                     className="shrink-0 text-text-muted"
                   >
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 5l7 7-7 7"
-                      />
-                    </svg>
+                    <Icon name="right" className="h-4 w-4" />
                   </motion.span>
                 )}
 
-                <GroupIcon groupKey={group.key} emoji={group.icon} size={22} />
+                <GroupIcon groupKey={group.key} size={52} />
 
-                <span className="font-serif font-semibold text-text-primary text-lg">
+                <span className="font-display font-semibold text-xl">
                   {group.label}
                 </span>
 
-                <span className="text-xs italic text-text-secondary hidden sm:inline">
-                  ({tree.name})
+                <span className="text-sm italic text-text-secondary hidden sm:inline">
+                  {tree.name}
                 </span>
 
-                <span className="text-xs font-ui text-text-muted bg-cream-dark px-1.5 py-0.5 rounded hidden sm:inline">
+                <span className="text-xs font-ui text-text-muted hidden sm:inline">
                   {rankLabels[tree.rank] || tree.rank}
                 </span>
 
@@ -906,7 +875,7 @@ export default function AllGroupsExplorer({ shellTrees, initialGroup, initialSpe
               </button>
 
               {/* Description when expanded */}
-              <AnimatePresence>
+              <AnimatePresence initial={false}>
                 {isExpanded && (tree.description || tree.funFact) && (
                   <motion.div
                     initial={{ height: 0, opacity: 0 }}
@@ -915,21 +884,21 @@ export default function AllGroupsExplorer({ shellTrees, initialGroup, initialSpe
                     transition={{ duration: 0.2 }}
                     className="overflow-hidden"
                   >
-                    <div className="pl-9 pr-3 pb-2 space-y-1">
+                    <div className="max-w-[75ch] pl-9 pr-3 pb-3 space-y-2">
                       {tree.description && (
-                        <p className="text-sm text-text-secondary leading-relaxed">
+                        <p className="text-base text-text-secondary">
                           {tree.description}
                         </p>
                       )}
                       {tree.distinguishingFeatures && (
-                        <p className="text-xs text-teal leading-relaxed">
-                          <span className="font-semibold">Key features:</span>{" "}
+                        <p className="text-base text-text-secondary">
+                          <strong className="font-semibold text-text-primary">Key features:</strong>{" "}
                           {tree.distinguishingFeatures}
                         </p>
                       )}
                       {tree.funFact && (
-                        <p className="text-xs text-gold italic leading-relaxed">
-                          💡 {tree.funFact}
+                        <p className="text-base italic text-text-secondary">
+                          {tree.funFact}
                         </p>
                       )}
                     </div>
@@ -938,7 +907,7 @@ export default function AllGroupsExplorer({ shellTrees, initialGroup, initialSpe
               </AnimatePresence>
 
               {/* Children */}
-              <AnimatePresence>
+              <AnimatePresence initial={false}>
                 {isExpanded && hasChildren && (
                   <motion.div
                     initial={{ height: 0, opacity: 0 }}
@@ -952,24 +921,17 @@ export default function AllGroupsExplorer({ shellTrees, initialGroup, initialSpe
                       <div className="pl-9 pr-3 pb-1">
                         <button
                           onClick={(e) => { e.stopPropagation(); handleToggleFlatten(tree.id); }}
-                          className={`inline-flex items-center gap-1.5 text-xs font-ui px-2.5 py-1 rounded-lg border transition-colors ${
+                          className={`inline-flex h-9 items-center font-ui text-sm font-medium underline-offset-4 ${
                             flattenedIds.has(tree.id)
-                              ? "bg-forest/10 text-forest border-forest/30 hover:bg-forest/15"
-                              : "text-text-secondary border-border hover:text-forest hover:border-forest/20 hover:bg-forest/5"
+                              ? "text-text-primary underline"
+                              : "text-forest hover:underline"
                           }`}
                         >
-                          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            {flattenedIds.has(tree.id) ? (
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-                            ) : (
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M3 14h18M7 6h14M7 18h14" />
-                            )}
-                          </svg>
-                          {flattenedIds.has(tree.id) ? "Show hierarchy" : `Show all ${tree.speciesCount.toLocaleString()} species`}
+                          {flattenedIds.has(tree.id) ? "Back to the tree" : `List all ${tree.speciesCount.toLocaleString()} species`}
                         </button>
                       </div>
                     )}
-                    <div className="ml-3 pl-3 border-l-2 border-border">
+                    <div className="ml-3 pl-3 border-l border-border-dark/60">
                       {flattenedIds.has(tree.id) && hasTruncated(tree) ? (
                         <LoadingRow failed={failedGroups.has(group.key)} />
                       ) : flattenedIds.has(tree.id) ? (

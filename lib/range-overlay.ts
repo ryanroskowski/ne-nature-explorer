@@ -7,7 +7,7 @@ export const RANGE_MAP_HEIGHT = 500;
  * download it once. Bump the version if the base map ever changes: the file is
  * cached for a long time.
  */
-export const RANGE_BASEMAP_FILE = "range-basemap.v1.svg";
+export const RANGE_BASEMAP_FILE = "range-basemap.v2.svg";
 
 /** The shape of /data/ranges/{slug}.json: only what differs per species. */
 export interface RangeOverlay {

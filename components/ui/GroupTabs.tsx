@@ -3,6 +3,7 @@
 import { useRouter, usePathname } from "next/navigation";
 import { useRef, useState, useEffect, useCallback } from "react";
 import GroupIcon from "@/components/ui/GroupIcon";
+import Icon from "@/components/ui/Icon";
 import type { GroupInfo } from "@/lib/types";
 
 interface GroupTabsProps {
@@ -74,12 +75,10 @@ export default function GroupTabs({ groups, currentGroup, basePath }: GroupTabsP
       {canScrollLeft && (
         <button
           onClick={() => scroll("left")}
-          className="absolute left-0 top-0 bottom-2 z-10 flex items-center pl-0.5 pr-3 bg-gradient-to-r from-cream via-cream/90 to-transparent"
+          className="absolute left-0 top-0 bottom-2 z-10 flex items-center pl-0.5 pr-8 bg-gradient-to-r from-paper via-paper/90 to-transparent"
           aria-label="Scroll tabs left"
         >
-          <svg className="w-4 h-4 text-text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-          </svg>
+          <Icon name="left" />
         </button>
       )}
 
@@ -98,13 +97,13 @@ export default function GroupTabs({ groups, currentGroup, basePath }: GroupTabsP
               role="tab"
               aria-selected={isActive}
               onClick={() => handleSelect(g.key)}
-              className={`shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-ui font-medium transition-colors cursor-pointer ${
+              className={`shrink-0 flex h-11 items-center gap-2 rounded-lg pl-1.5 pr-3 text-sm font-ui font-medium transition-colors cursor-pointer ${
                 isActive
-                  ? "bg-forest text-white border border-forest"
-                  : "bg-cream-dark text-text-secondary hover:bg-cream-dark/80 border border-transparent"
+                  ? "bg-forest text-white"
+                  : "bg-paper-dark text-text-primary hover:bg-border"
               }`}
             >
-              <GroupIcon groupKey={g.key} emoji={g.icon} size={16} />
+              <GroupIcon groupKey={g.key} size={32} />
               <span>{g.label}</span>
               <span className={`text-xs ${isActive ? "opacity-75" : "text-text-muted"}`}>
                 {g.speciesCount.toLocaleString()}
@@ -118,12 +117,10 @@ export default function GroupTabs({ groups, currentGroup, basePath }: GroupTabsP
       {canScrollRight && (
         <button
           onClick={() => scroll("right")}
-          className="absolute right-0 top-0 bottom-2 z-10 flex items-center pr-0.5 pl-3 bg-gradient-to-l from-cream via-cream/90 to-transparent"
+          className="absolute right-0 top-0 bottom-2 z-10 flex items-center pr-0.5 pl-8 bg-gradient-to-l from-paper via-paper/90 to-transparent"
           aria-label="Scroll tabs right"
         >
-          <svg className="w-4 h-4 text-text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-          </svg>
+          <Icon name="right" />
         </button>
       )}
     </div>

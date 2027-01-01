@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import CompareSpeciesCard from "./CompareSpeciesCard";
 import CompareTable from "./CompareTable";
-import Link from "@/components/ui/AppLink";
+import MoreLink from "@/components/ui/MoreLink";
+import SpeciesCard from "@/components/ui/SpeciesCard";
 import type { GenusGroup } from "@/lib/compare-data";
 
 interface CompareGroupProps {
@@ -16,13 +16,13 @@ interface CompareGroupProps {
   initialVisible?: number;
 }
 
-const LOAD_MORE_COUNT = 6;
+const LOAD_MORE_COUNT = 8;
 
 export default function CompareGroup({
   group,
   total = group.species.length,
   moreHref,
-  initialVisible = 6,
+  initialVisible = 8,
 }: CompareGroupProps) {
   const [view, setView] = useState<"grid" | "table">("grid");
   const [visibleCount, setVisibleCount] = useState(initialVisible);
@@ -31,14 +31,14 @@ export default function CompareGroup({
   const visibleSpecies = group.species.slice(0, visibleCount);
 
   return (
-    <section id={group.genus.toLowerCase() || undefined} className="mb-14 scroll-mt-20">
+    <section id={group.genus.toLowerCase() || undefined} className="mb-16 scroll-mt-20">
       <div className="flex items-start justify-between gap-4 mb-4 flex-wrap">
         <div>
-          <div className="flex items-baseline gap-3">
-            <h2 className="font-serif text-xl font-bold text-text-primary capitalize">
+          <div className="flex flex-wrap items-baseline gap-x-3">
+            <h2 className="text-2xl sm:text-3xl font-bold capitalize">
               {group.genusCommonName}
             </h2>
-            <span className="text-sm italic text-text-secondary">
+            <span className="italic text-text-secondary">
               {group.genus}
             </span>
             <span className="text-sm font-ui text-text-muted">
@@ -48,49 +48,47 @@ export default function CompareGroup({
         </div>
 
         {/* View toggle */}
-        <div className="flex items-center bg-cream-dark rounded-lg p-0.5 shrink-0">
+        <div className="flex items-center bg-paper-dark rounded-lg p-0.5 shrink-0">
           <button
             onClick={() => setView("grid")}
-            className={`px-3 py-1 rounded-md text-xs font-ui font-medium transition-colors ${
+            aria-pressed={view === "grid"}
+            className={`px-4 h-10 rounded-md text-sm font-ui font-medium transition-colors ${
               view === "grid"
                 ? "bg-card text-text-primary shadow-sm"
                 : "text-text-secondary hover:text-text-primary"
             }`}
           >
-            <span className="hidden sm:inline">Cards</span>
-            <span className="sm:hidden">🃏</span>
+            Photos
           </button>
           <button
             onClick={() => setView("table")}
-            className={`px-3 py-1 rounded-md text-xs font-ui font-medium transition-colors ${
+            aria-pressed={view === "table"}
+            className={`px-4 h-10 rounded-md text-sm font-ui font-medium transition-colors ${
               view === "table"
                 ? "bg-card text-text-primary shadow-sm"
                 : "text-text-secondary hover:text-text-primary"
             }`}
           >
-            <span className="hidden sm:inline">Table</span>
-            <span className="sm:hidden">📊</span>
+            Table
           </button>
         </div>
       </div>
 
-      {/* How to Tell Them Apart callout */}
       {group.compareHints && (
-        <div className="bg-forest/5 border border-forest/15 rounded-xl px-4 py-3 mb-5">
-          <h3 className="text-sm font-ui font-semibold text-forest mb-1">
-            How to Tell Them Apart
-          </h3>
-          <p className="text-sm text-text-secondary leading-relaxed">
-            {group.compareHints}
-          </p>
+        <div className="mb-6 flex max-w-[75ch] gap-4">
+          <span className="mt-1 w-3 shrink-0 rounded-[2px] bg-blaze" aria-hidden="true" />
+          <div>
+            <h3 className="font-semibold">How to tell them apart</h3>
+            <p className="mt-0.5 text-text-secondary">{group.compareHints}</p>
+          </div>
         </div>
       )}
 
       {view === "grid" ? (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-5 lg:grid-cols-3 xl:grid-cols-4">
             {visibleSpecies.map((s) => (
-              <CompareSpeciesCard
+              <SpeciesCard
                 key={s.slug}
                 slug={s.slug}
                 commonName={s.commonName}
@@ -103,17 +101,17 @@ export default function CompareGroup({
             ))}
           </div>
           {hasMore && (
-            <div className="flex justify-center mt-4">
+            <div className="mt-6">
               <button
                 onClick={() =>
                   setVisibleCount((c) =>
                     Math.min(c + LOAD_MORE_COUNT, group.species.length)
                   )
                 }
-                className="px-5 py-2 rounded-xl border border-border bg-card text-sm font-ui font-medium text-text-primary hover:bg-cream-dark hover:border-forest/30 transition-colors"
+                className="btn btn-quiet"
               >
                 Show {Math.min(LOAD_MORE_COUNT, remaining)} more
-                <span className="text-text-muted ml-1">
+                <span className="font-normal text-text-secondary">
                   ({remaining} remaining)
                 </span>
               </button>
@@ -121,20 +119,15 @@ export default function CompareGroup({
           )}
         </>
       ) : (
-        <div className="bg-card border border-border rounded-2xl p-4 overflow-hidden">
-          <CompareTable species={group.species} />
-        </div>
+        <CompareTable species={group.species} />
       )}
 
       {moreHref && (
-        <p className="mt-4 text-center">
-          <Link
-            href={moreHref}
-            className="text-sm font-ui text-forest hover:text-forest-light"
-          >
-            Compare all {total} {group.genusCommonName} →
-          </Link>
-        </p>
+        <div className="mt-3">
+          <MoreLink href={moreHref}>
+            Compare all {total} {group.genusCommonName}
+          </MoreLink>
+        </div>
       )}
     </section>
   );

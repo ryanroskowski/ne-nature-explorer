@@ -1,4 +1,4 @@
-"use client";
+import Tag from "@/components/ui/Tag";
 
 interface IdTip {
   label: string;
@@ -6,46 +6,29 @@ interface IdTip {
   isPrimary?: boolean;
 }
 
+/** What to check, in order, with the deciding feature marked by a blaze. */
 export default function IdTips({ tips }: { tips: IdTip[] }) {
   if (!tips || tips.length === 0) return null;
 
   return (
-    <div className="space-y-3">
+    <ul className="space-y-5">
       {tips.map((tip, i) => (
-        <div
-          key={i}
-          className={`flex gap-3 p-3 rounded-xl ${
-            tip.isPrimary
-              ? "bg-forest/5 border border-forest/15"
-              : "bg-card border border-border"
-          }`}
-        >
-          <div className="shrink-0 mt-0.5">
-            {tip.isPrimary ? (
-              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-forest text-white text-xs font-ui font-bold">
-                ★
-              </span>
-            ) : (
-              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-cream-dark text-text-secondary text-xs font-ui font-bold">
-                {i + 1}
-              </span>
-            )}
-          </div>
-          <div>
-            <span className="font-semibold text-text-primary font-serif">
+        <li key={i} className="flex gap-4">
+          <span
+            className={`mt-1 h-6 w-3 shrink-0 rounded-[2px] ${
+              tip.isPrimary ? "bg-blaze" : "bg-border"
+            }`}
+            aria-hidden="true"
+          />
+          <div className="min-w-0">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-lg font-semibold leading-snug">
               {tip.label}
-            </span>
-            {tip.isPrimary && (
-              <span className="ml-2 text-xs font-ui text-forest font-medium bg-forest/10 px-1.5 py-0.5 rounded">
-                Key Feature
-              </span>
-            )}
-            <p className="mt-1 text-text-secondary text-sm leading-relaxed">
-              {tip.description}
+              {tip.isPrimary && <Tag tone="caution">Key feature</Tag>}
             </p>
+            <p className="mt-1 text-text-secondary">{tip.description}</p>
           </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

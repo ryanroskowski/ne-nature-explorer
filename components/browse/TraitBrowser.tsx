@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useCallback } from "react";
 import SpeciesCard from "@/components/ui/SpeciesCard";
+import Icon from "@/components/ui/Icon";
 import type { BrowseEntry } from "@/lib/types";
 import type { GroupBrowseConfig } from "@/lib/trait-configs";
 
@@ -184,10 +185,8 @@ export default function TraitBrowser({ entries, config }: Props) {
       {/* Grid filter (primary or promoted) */}
       {gridFilter && (
         <>
-          <h3 className="text-sm font-ui font-semibold text-text-secondary mb-3 uppercase tracking-wide">
-            {gridFilter.label}
-          </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <h2 className="mb-4 text-2xl font-bold">{gridFilter.label}</h2>
+          <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {gridFilter.options
               .filter((opt) => (filterCounts[gridFilter.key]?.[opt.value] || 0) > 0)
               .map((opt) => {
@@ -197,30 +196,29 @@ export default function TraitBrowser({ entries, config }: Props) {
                   <button
                     key={opt.value}
                     onClick={() => toggleFilter(gridFilter.key, opt.value)}
-                    className={`relative flex flex-col items-center gap-1.5 p-4 rounded-2xl border-2 transition-all duration-200 overflow-hidden ${
-                      isSelected
-                        ? "border-forest bg-forest/10 shadow-sm"
-                        : "border-border bg-card hover:border-forest/30 hover:-translate-y-0.5"
+                    className={`relative aspect-[4/3] overflow-hidden rounded-xl bg-forest text-left sm:aspect-[3/2] ${
+                      isSelected ? "ring-4 ring-blaze" : ""
                     }`}
                     aria-pressed={isSelected}
                   >
                     {gridThumbnails[opt.value] && (
-                      <div className="absolute inset-0 opacity-15">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={gridThumbnails[opt.value]}
-                          alt=""
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={gridThumbnails[opt.value]}
+                        alt=""
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
                     )}
-                    {opt.icon && <span className="relative text-2xl">{opt.icon}</span>}
-                    <span className="relative font-ui font-semibold text-sm text-text-primary">
-                      {opt.label}
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-3 pb-2.5 pt-10 font-ui leading-tight text-white">
+                      <span className="block font-semibold">{opt.label}</span>
+                      <span className="block text-xs text-white/85">{count.toLocaleString()} species</span>
                     </span>
-                    <span className="relative text-xs font-ui text-text-muted">
-                      {count} species
-                    </span>
+                    {isSelected && (
+                      <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-blaze text-forest-dark">
+                        <Icon name="check" className="h-4 w-4" strokeWidth={3} />
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -232,13 +230,11 @@ export default function TraitBrowser({ entries, config }: Props) {
       {pillFilters.length > 0 && (
         <button
           onClick={() => setRefineOpen(!refineOpen)}
-          className="flex items-center gap-2 text-sm font-ui font-medium text-forest hover:text-forest-light transition-colors mb-4"
+          className="btn btn-quiet mb-4"
           aria-expanded={refineOpen}
         >
-          <svg className={`w-4 h-4 transition-transform ${refineOpen ? "rotate-90" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-          Refine filters
+          <Icon name="filter" />
+          {refineOpen ? "Hide filters" : "More filters"}
         </button>
       )}
 
@@ -248,7 +244,7 @@ export default function TraitBrowser({ entries, config }: Props) {
           {/* Dynamic secondary filters */}
           {pillFilters.map((filter) => (
             <div key={filter.key}>
-              <h3 className="text-sm font-ui font-semibold text-text-primary mb-2">{filter.label}</h3>
+              <h3 className="mb-2 font-ui text-base font-semibold">{filter.label}</h3>
               <div className="flex flex-wrap gap-2">
                 {filter.options
                   .filter((opt) => (filterCounts[filter.key]?.[opt.value] || 0) > 0)
@@ -259,14 +255,14 @@ export default function TraitBrowser({ entries, config }: Props) {
                       <button
                         key={opt.value}
                         onClick={() => toggleFilter(filter.key, opt.value)}
-                        className={`px-3 py-1.5 rounded-full text-sm font-ui transition-colors ${
+                        className={`px-3.5 py-2 rounded-lg text-sm font-ui transition-colors ${
                           isActive
                             ? "bg-forest text-white"
-                            : "bg-cream-dark text-text-secondary hover:bg-cream-dark/80"
+                            : "bg-paper-dark text-text-primary hover:bg-border"
                         }`}
                         aria-pressed={isActive}
                       >
-                        {opt.label} ({count})
+                        {opt.label} ({count.toLocaleString()})
                       </button>
                     );
                   })}
@@ -277,7 +273,7 @@ export default function TraitBrowser({ entries, config }: Props) {
           {/* Habitat */}
           {hasHabitatData && (
             <div>
-              <h3 className="text-sm font-ui font-semibold text-text-primary mb-2">Habitat</h3>
+              <h3 className="mb-2 font-ui text-base font-semibold">Habitat</h3>
               <div className="flex flex-wrap gap-2">
                 {HABITATS.filter((h) => habitatCounts[h] > 0).map((h) => {
                   const isActive = selectedHabitats.includes(h);
@@ -285,14 +281,14 @@ export default function TraitBrowser({ entries, config }: Props) {
                     <button
                       key={h}
                       onClick={() => toggleHabitat(h)}
-                      className={`px-3 py-1.5 rounded-full text-sm font-ui capitalize transition-colors ${
+                      className={`px-3.5 py-2 rounded-lg text-sm font-ui capitalize transition-colors ${
                         isActive
                           ? "bg-forest text-white"
-                          : "bg-cream-dark text-text-secondary hover:bg-cream-dark/80"
+                          : "bg-paper-dark text-text-primary hover:bg-border"
                       }`}
                       aria-pressed={isActive}
                     >
-                      {h} ({habitatCounts[h]})
+                      {h} ({habitatCounts[h].toLocaleString()})
                     </button>
                   );
                 })}
@@ -308,7 +304,7 @@ export default function TraitBrowser({ entries, config }: Props) {
                 setNativeOnly((prev) => !prev);
               }}
               className={`relative w-10 h-6 rounded-full transition-colors ${
-                nativeOnly ? "bg-forest" : "bg-cream-dark"
+                nativeOnly ? "bg-forest" : "bg-border-dark"
               }`}
               role="switch"
               aria-checked={nativeOnly}
@@ -330,33 +326,33 @@ export default function TraitBrowser({ entries, config }: Props) {
         <div className="flex flex-wrap items-center gap-2 mb-4">
           {Object.entries(selectedFilters).flatMap(([key, values]) =>
             values.map((val) => (
-              <span key={`${key}-${val}`} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-forest/10 text-forest text-sm font-ui">
+              <span key={`${key}-${val}`} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-forest/12 text-forest text-sm font-ui">
                 {findLabel(key, val)}
-                <button onClick={() => toggleFilter(key, val)} className="hover:text-forest-dark" aria-label={`Remove ${val} filter`}>
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+                <button onClick={() => toggleFilter(key, val)} className="-my-1 -mr-1.5 flex h-8 w-8 items-center justify-center hover:text-forest-dark" aria-label={`Remove ${val} filter`}>
+                  <Icon name="close" className="h-3.5 w-3.5" />
                 </button>
               </span>
             ))
           )}
           {selectedHabitats.map((h) => (
-            <span key={h} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-forest/10 text-forest text-sm font-ui capitalize">
+            <span key={h} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-forest/12 text-forest text-sm font-ui capitalize">
               {h}
-              <button onClick={() => toggleHabitat(h)} className="hover:text-forest-dark" aria-label={`Remove ${h} filter`}>
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+              <button onClick={() => toggleHabitat(h)} className="-my-1 -mr-1.5 flex h-8 w-8 items-center justify-center hover:text-forest-dark" aria-label={`Remove ${h} filter`}>
+                <Icon name="close" className="h-3.5 w-3.5" />
               </button>
             </span>
           ))}
           {nativeOnly && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-forest/10 text-forest text-sm font-ui">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-forest/12 text-forest text-sm font-ui">
               Native only
-              <button onClick={() => setNativeOnly(false)} className="hover:text-forest-dark" aria-label="Remove native filter">
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+              <button onClick={() => setNativeOnly(false)} className="-my-1 -mr-1.5 flex h-8 w-8 items-center justify-center hover:text-forest-dark" aria-label="Remove native filter">
+                <Icon name="close" className="h-3.5 w-3.5" />
               </button>
             </span>
           )}
           <button
             onClick={clearAll}
-            className="text-sm font-ui text-text-muted hover:text-text-secondary transition-colors"
+            className="h-9 px-1 font-ui text-sm font-medium text-forest underline underline-offset-4"
           >
             Clear all
           </button>
@@ -364,26 +360,26 @@ export default function TraitBrowser({ entries, config }: Props) {
       )}
 
       {/* Results count */}
-      <p className="text-sm font-ui text-text-muted mb-4">
+      <p className="mb-4 font-ui text-base text-text-secondary">
         {filtered.length === entries.length
-          ? `${entries.length} species`
-          : `${filtered.length} of ${entries.length} species`}
+          ? `${entries.length.toLocaleString()} species`
+          : `${filtered.length.toLocaleString()} of ${entries.length.toLocaleString()} species`}
       </p>
 
       {/* Results grid */}
       {filtered.length === 0 ? (
-        <div className="text-center py-16 text-text-muted">
+        <div className="py-10">
           <p className="text-lg">No species match these filters.</p>
           <button
             onClick={clearAll}
-            className="mt-3 text-sm font-ui text-forest hover:text-forest-light transition-colors"
+            className="btn btn-quiet mt-4"
           >
             Clear all filters
           </button>
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-8">
             {visibleSpecies.map((e) => (
               <SpeciesCard
                 key={e.slug}
@@ -399,12 +395,12 @@ export default function TraitBrowser({ entries, config }: Props) {
             ))}
           </div>
           {hasMore && (
-            <div className="text-center mt-6">
+            <div className="mt-8">
               <button
                 onClick={() => setVisibleCount((c) => c + LOAD_MORE_COUNT)}
-                className="px-6 py-2.5 bg-card border border-border rounded-xl text-sm font-ui font-medium text-text-primary hover:bg-cream-dark transition-colors"
+                className="btn btn-quiet"
               >
-                Show more ({filtered.length - visibleCount} remaining)
+                Show more ({(filtered.length - visibleCount).toLocaleString()} remaining)
               </button>
             </div>
           )}

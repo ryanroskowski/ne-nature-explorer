@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useMemo } from "react";
+import Icon from "@/components/ui/Icon";
 import type { NatureArea } from "@/lib/types";
 
 interface MapFiltersProps {
@@ -70,6 +71,7 @@ export default function MapFilters({
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const suggestionsRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const pickedName = useRef("");
 
   // Build a quick lookup for suggestions (case-insensitive substring match)
   useEffect(() => {
@@ -100,7 +102,12 @@ export default function MapFilters({
     });
 
     setSuggestions(matches);
-    setShowSuggestions(matches.length > 0);
+    // Only while someone is typing: not after a pick, or for a ?q= in the link
+    setShowSuggestions(
+      matches.length > 0 &&
+        document.activeElement === inputRef.current &&
+        filters.search !== pickedName.current
+    );
     setSelectedIndex(-1);
   }, [filters.search, areas]);
 
@@ -122,6 +129,7 @@ export default function MapFilters({
 
   function handleSelect(area: NatureArea) {
     setShowSuggestions(false);
+    pickedName.current = area.name;
     onFiltersChange({ ...filters, search: area.name });
     onSelectArea(area);
   }
@@ -149,12 +157,12 @@ export default function MapFilters({
   return (
     <div className="absolute top-3 left-3 right-14 z-10">
       {/* Search bar + toggle */}
-      <div className="flex gap-2">
+      <div className="flex max-w-xl gap-2">
         <div className="flex-1 relative">
           <input
             ref={inputRef}
             type="text"
-            placeholder="Search nature areas..."
+            placeholder="Search nature areas"
             value={filters.search}
             onChange={(e) =>
               onFiltersChange({ ...filters, search: e.target.value })
@@ -172,21 +180,12 @@ export default function MapFilters({
             aria-activedescendant={
               selectedIndex >= 0 ? `area-suggestion-${selectedIndex}` : undefined
             }
-            className="w-full bg-white/95 backdrop-blur-sm border border-border rounded-xl px-4 py-2.5 pl-9 text-sm font-ui shadow-md focus:outline-none focus:ring-2 focus:ring-forest/40 text-text-primary placeholder:text-text-muted"
+            className="h-12 w-full rounded-xl bg-card pl-11 pr-4 font-ui text-base text-text-primary shadow-md placeholder:text-text-muted"
           />
-          <svg
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-            />
-          </svg>
+          <Icon
+            name="search"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-text-muted"
+          />
 
           {/* Autocomplete suggestions dropdown */}
           {showSuggestions && suggestions.length > 0 && (
@@ -195,7 +194,7 @@ export default function MapFilters({
               id="area-suggestions"
               role="listbox"
               aria-label="Area suggestions"
-              className="absolute top-full left-0 right-0 mt-1 bg-white border border-border rounded-xl shadow-lg overflow-hidden z-50 max-h-80 overflow-y-auto"
+              className="absolute top-full left-0 right-0 mt-1 bg-card border border-border rounded-xl shadow-lg overflow-hidden z-50 max-h-80 overflow-y-auto"
             >
               {suggestions.map((area, i) => (
                 <button
@@ -204,23 +203,20 @@ export default function MapFilters({
                   role="option"
                   aria-selected={i === selectedIndex}
                   onClick={() => handleSelect(area)}
-                  className={`w-full text-left px-3 py-2.5 flex items-start gap-2.5 text-sm transition-colors ${
+                  className={`w-full text-left px-3 py-2.5 flex items-start gap-2.5 text-base transition-colors ${
                     i === selectedIndex
-                      ? "bg-forest/10"
-                      : "hover:bg-cream-dark"
+                      ? "bg-blaze/25"
+                      : "hover:bg-paper-dark"
                   }`}
                 >
                   <span className="text-forest mt-0.5 shrink-0">
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
+                    <Icon name="pin" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="font-medium text-text-primary truncate">
                       {area.name}
                     </div>
-                    <div className="text-xs text-text-muted truncate">
+                    <div className="text-sm text-text-secondary truncate">
                       {[
                         OWNER_TYPE_LABELS[area.ownerType],
                         area.owner !== "Unknown" ? area.owner : null,
@@ -241,35 +237,24 @@ export default function MapFilters({
 
         <button
           onClick={() => setExpanded(!expanded)}
-          className={`shrink-0 bg-white/95 backdrop-blur-sm border border-border rounded-xl px-3 py-2.5 shadow-md text-sm font-ui transition-colors ${
-            expanded ? "bg-forest text-white border-forest" : "text-text-secondary hover:text-text-primary"
+          className={`flex h-12 shrink-0 items-center gap-2 rounded-xl px-4 font-ui font-medium shadow-md transition-colors ${
+            expanded ? "bg-forest text-white" : "bg-card text-text-primary hover:bg-paper-dark"
           }`}
-          aria-label="Toggle filters"
+          aria-expanded={expanded}
         >
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
-            />
-          </svg>
+          <Icon name="filter" />
+          Filters
         </button>
       </div>
 
       {/* Expanded filters */}
       {expanded && (
-        <div className="mt-2 bg-white/95 backdrop-blur-sm border border-border rounded-xl p-3 shadow-md">
+        <div className="mt-2 max-h-[calc(100vh-12rem)] max-w-xl overflow-y-auto rounded-xl bg-card p-4 shadow-md">
           {/* State */}
           <div className="mb-3">
-            <label className="text-xs font-ui font-medium text-text-secondary mb-1 block">
+            <h3 className="mb-1.5 font-ui text-sm font-semibold">
               State
-            </label>
+            </h3>
             <div className="flex flex-wrap gap-1.5">
               {STATE_OPTIONS.map((opt) => (
                 <button
@@ -277,10 +262,10 @@ export default function MapFilters({
                   onClick={() =>
                     onFiltersChange({ ...filters, state: opt.value })
                   }
-                  className={`px-2.5 py-1 rounded-lg text-xs font-ui transition-colors ${
+                  className={`px-3 py-2 rounded-lg text-sm font-ui transition-colors ${
                     filters.state === opt.value
                       ? "bg-forest text-white"
-                      : "bg-cream-dark text-text-secondary hover:bg-cream-dark/80"
+                      : "bg-paper-dark text-text-primary hover:bg-border"
                   }`}
                 >
                   {opt.label}
@@ -291,9 +276,9 @@ export default function MapFilters({
 
           {/* Owner type */}
           <div className="mb-3">
-            <label className="text-xs font-ui font-medium text-text-secondary mb-1 block">
-              Owner Type
-            </label>
+            <h3 className="mb-1.5 font-ui text-sm font-semibold">
+              Owner
+            </h3>
             <div className="flex flex-wrap gap-1.5">
               {OWNER_OPTIONS.map((opt) => (
                 <button
@@ -301,10 +286,10 @@ export default function MapFilters({
                   onClick={() =>
                     onFiltersChange({ ...filters, ownerType: opt.value })
                   }
-                  className={`px-2.5 py-1 rounded-lg text-xs font-ui transition-colors ${
+                  className={`px-3 py-2 rounded-lg text-sm font-ui transition-colors ${
                     filters.ownerType === opt.value
                       ? "bg-forest text-white"
-                      : "bg-cream-dark text-text-secondary hover:bg-cream-dark/80"
+                      : "bg-paper-dark text-text-primary hover:bg-border"
                   }`}
                 >
                   {opt.label}
@@ -314,10 +299,10 @@ export default function MapFilters({
           </div>
 
           {/* Size filter */}
-          <div className="mb-2">
-            <label className="text-xs font-ui font-medium text-text-secondary mb-1 block">
-              Minimum Size
-            </label>
+          <div className="mb-3">
+            <h3 className="mb-1.5 font-ui text-sm font-semibold">
+              Minimum size
+            </h3>
             <div className="flex flex-wrap gap-1.5">
               {SIZE_OPTIONS.map((opt) => (
                 <button
@@ -325,10 +310,10 @@ export default function MapFilters({
                   onClick={() =>
                     onFiltersChange({ ...filters, minAcres: opt.value })
                   }
-                  className={`px-2.5 py-1 rounded-lg text-xs font-ui transition-colors ${
+                  className={`px-3 py-2 rounded-lg text-sm font-ui transition-colors ${
                     filters.minAcres === opt.value
                       ? "bg-forest text-white"
-                      : "bg-cream-dark text-text-secondary hover:bg-cream-dark/80"
+                      : "bg-paper-dark text-text-primary hover:bg-border"
                   }`}
                 >
                   {opt.label}
@@ -338,10 +323,10 @@ export default function MapFilters({
           </div>
 
           {/* Species filter */}
-          <div className="mb-2">
-            <label className="text-xs font-ui font-medium text-text-secondary mb-1 block">
-              Min. Species Observed
-            </label>
+          <div className="mb-3">
+            <h3 className="mb-1.5 font-ui text-sm font-semibold">
+              Species recorded
+            </h3>
             <div className="flex flex-wrap gap-1.5">
               {SPECIES_OPTIONS.map((opt) => (
                 <button
@@ -349,10 +334,10 @@ export default function MapFilters({
                   onClick={() =>
                     onFiltersChange({ ...filters, minSpecies: opt.value })
                   }
-                  className={`px-2.5 py-1 rounded-lg text-xs font-ui transition-colors ${
+                  className={`px-3 py-2 rounded-lg text-sm font-ui transition-colors ${
                     filters.minSpecies === opt.value
                       ? "bg-forest text-white"
-                      : "bg-cream-dark text-text-secondary hover:bg-cream-dark/80"
+                      : "bg-paper-dark text-text-primary hover:bg-border"
                   }`}
                 >
                   {opt.label}
@@ -362,7 +347,7 @@ export default function MapFilters({
           </div>
 
           {/* Result count */}
-          <div className="text-xs text-text-muted font-ui pt-1 border-t border-border/50">
+          <div className="border-t border-border pt-3 font-ui text-sm text-text-secondary">
             Showing {totalAreas.toLocaleString()} areas
           </div>
         </div>

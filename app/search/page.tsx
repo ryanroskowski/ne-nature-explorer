@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import PageHeader from "@/components/layout/PageHeader";
 import SearchPageClient from "@/components/search/SearchPageClient";
 import { SpeciesPanelProvider } from "@/components/species-panel/SpeciesPanelContext";
 import SpeciesPanelShell from "@/components/species-panel/SpeciesPanelShell";
@@ -30,14 +30,16 @@ export default async function SearchPage({
       storageKey="species-panel-search"
       initialSpecies={species}
     >
-      <div className="mx-auto px-4 sm:px-6 py-8 max-w-7xl lg:max-w-[95vw]">
-        <Breadcrumbs
-          items={[
-            { label: "Home", rank: "page", slug: "" },
-            { label: "Search", rank: "page", slug: "search" },
-          ]}
-        />
-
+      <PageHeader
+        crumbs={[
+          { label: "Home", rank: "page", slug: "" },
+          { label: "Search", rank: "page", slug: "search" },
+        ]}
+        title="Search"
+      >
+        Species, articles and nature areas across New England.
+      </PageHeader>
+      <div className="page-shell py-8">
         <SpeciesPanelShell>
           <Suspense fallback={<div className="text-text-muted">Loading…</div>}>
             <SearchPageClient initialQuery={q} groups={groups} />
