@@ -104,6 +104,8 @@ function main(): void {
   );
 
   for (const group of groups) {
+    // These two hold places and articles, not species.
+    if (group === "areas" || group === "articles") continue;
     rebuildForGroup(group);
   }
 

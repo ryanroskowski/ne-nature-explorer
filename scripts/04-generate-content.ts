@@ -220,7 +220,8 @@ export async function generateContent(
 
 async function generateGroupContentRecursive(
   node: TaxonomyNode,
-  contentMap: Map<number, GeneratedGroupContent>
+  contentMap: Map<number, GeneratedGroupContent>,
+  lineage: string[] = []
 ): Promise<void> {
   // Generate content for family and genus ranks
   if (
@@ -238,6 +239,7 @@ async function generateGroupContentRecursive(
           name: node.name,
           commonName: node.commonName,
           rank: node.rank,
+          lineage,
           childNames: node.children.map(
             (c) => `${c.commonName} (${c.name})`
           ),
@@ -254,7 +256,10 @@ async function generateGroupContentRecursive(
 
   // Recurse into children
   for (const child of node.children) {
-    await generateGroupContentRecursive(child, contentMap);
+    await generateGroupContentRecursive(child, contentMap, [
+      ...lineage,
+      `${node.commonName} (${node.name})`,
+    ]);
   }
 }
 

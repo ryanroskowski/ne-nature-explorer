@@ -225,7 +225,7 @@ export function assemble(
           commonName: s.commonName,
           scientificName: s.scientificName,
           thumbnailUrl: s.defaultPhotoUrl,
-          distinction: sibContent?.compareHints?.split(".")[0] + "." || "",
+          distinction: sibContent?.compareHints ? `${sibContent.compareHints.split(".")[0]}.` : "",
         } satisfies RelatedSpecies;
       });
 

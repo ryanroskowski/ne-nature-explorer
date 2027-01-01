@@ -179,7 +179,7 @@
       "observationUrl": "https://www.inaturalist.org/observations/67474065"
     }
   ],
-  "nameStory": "The honey mushroom gets its sweet name from its golden-brown color that resembles dripping honey, especially when the caps are young and glossy. This appetizing appearance has made it a popular edible species for centuries, though its honey-like hues can be deceiving since it's actually a fierce tree killer.",
+  "nameStory": "The honey mushroom gets its sweet name from its golden-brown color that resembles dripping honey, especially when the caps are young and glossy. The sweet name can be deceiving, since it's actually a fierce tree killer.",
   "description": "Honey mushrooms are medium-sized fungi that grow in dense clusters around the base of trees, both living and dead. They have golden-brown to yellowish caps that can range from 2-6 inches across, with white to cream-colored gills underneath. The stems are typically pale with a distinctive white ring around the upper portion. These mushrooms are actually parasites that attack tree roots, eventually killing their hosts while producing bioluminescent mycelium that can glow faintly in the dark.",
   "idTips": [
     {
@@ -221,9 +221,9 @@
     "winter": "Mushrooms disappear but the mycelium remains active under bark and in root systems. Look for the characteristic black rhizomorphs (root-like fungal strands) under loose bark."
   },
   "funFact": "Honey mushroom mycelium can actually glow in the dark through bioluminescence - if you find infected wood with the fungus's black, shoelace-like strands under the bark, you might see a faint green glow in complete darkness!",
-  "confusionNotes": "Most commonly confused with other clustered mushrooms like sulphur shelf or oyster mushrooms, but honey mushrooms are the only common clustered species with both gills and a stem ring. Remember: 'Honey grows in bunches with a ring around the stem' - no other common clustered mushroom has this combination.",
+  "confusionNotes": "Honey mushrooms have a deadly look-alike: the Funeral Bell (Galerina marginata), which also grows on wood, also has a ring on its stem, and carries the same toxins as the Death Cap. Honey mushrooms drop white spores, while Funeral Bell spores are rusty brown. Jack-o'-lantern mushrooms also cluster at the base of trees, but they are bright orange and have no ring.",
   "contextualKnowledge": "Despite the name 'honey fungus,' there are actually several closely related Armillaria species that look nearly identical and are often lumped together under this common name. What most people call 'honey mushrooms' is actually a complex of several species that can only be distinguished through microscopic or genetic analysis.",
-  "compareHints": "Honey mushroom (Armillaria mellea) is extremely difficult to distinguish from other Armillaria species in the field, as they're part of what scientists call a 'cryptic species complex' - they look virtually identical but are genetically distinct. The key identifying feature that separates all Armillaria species from other mushrooms is their combination of clustered growth, stem rings, and parasitic lifestyle on trees. SAFETY NOTE: Never eat wild mushrooms without expert identification, as some toxic species can grow in clusters.",
+  "compareHints": "Honey mushroom (Armillaria mellea) is extremely difficult to distinguish from other Armillaria species in the field, as they're part of what scientists call a 'cryptic species complex' - they look virtually identical but are genetically distinct. The key identifying feature that separates all Armillaria species from other mushrooms is their combination of clustered growth, stem rings, and parasitic lifestyle on trees. Never eat wild mushrooms without expert identification: the deadly Funeral Bell also grows on wood and has a ring.",
   "relatedSpecies": [
     {
       "slug": "armillaria-gallica",
@@ -251,21 +251,21 @@
       "commonName": "northern honey fungus",
       "scientificName": "Armillaria borealis",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/28528884/medium.jpg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "armillaria-solidipes",
       "commonName": "Armillaria solidipes",
       "scientificName": "Armillaria solidipes",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/24569981/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     },
     {
       "slug": "armillaria-gemina",
       "commonName": "Armillaria gemina",
       "scientificName": "Armillaria gemina",
       "thumbnailUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/24560900/medium.jpeg",
-      "distinction": "undefined."
+      "distinction": ""
     }
   ],
   "isNative": true,

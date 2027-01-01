@@ -4,6 +4,8 @@ import BirdAudioPlayer from "./BirdAudioPlayer";
 import IdTips from "./IdTips";
 import RelatedSpecies from "./RelatedSpecies";
 import SeasonalNotes from "./SeasonalNotes";
+import { getHazard } from "@/lib/hazards";
+import { getFunFact } from "@/lib/species-text";
 import type { ContextualArticle, SpeciesData } from "@/lib/types";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -30,8 +32,21 @@ export default function SpeciesSections({
   /** Set in the side panel, where a related species opens in place. */
   onSelectSpecies?: (slug: string) => void;
 }) {
+  const hazard = getHazard(species);
+  const funFact = getFunFact(species);
+
   return (
     <div className="@container">
+      {hazard && (
+        <section role="note" className="mb-10 rounded-2xl bg-rose p-5 text-white sm:p-6">
+          <h2 className="flex items-center gap-2.5 text-xl font-bold">
+            <Icon name="alert" />
+            {hazard.title}
+          </h2>
+          <p className="mt-2">{hazard.text}</p>
+        </section>
+      )}
+
       {species.audio && species.audio.length > 0 && (
         <Section title="Listen">
           <BirdAudioPlayer
@@ -45,6 +60,11 @@ export default function SpeciesSections({
       {species.idTips && species.idTips.length > 0 && (
         <Section title="How to identify it">
           <IdTips tips={species.idTips} />
+          {species.group === "fungi" && !hazard && (
+            <p className="mt-4 text-base text-text-secondary">
+              These tips help you put a name to a mushroom. They can&rsquo;t tell you it&rsquo;s safe to eat.
+            </p>
+          )}
         </Section>
       )}
 
@@ -70,9 +90,9 @@ export default function SpeciesSections({
         </Section>
       )}
 
-      {species.funFact && (
+      {funFact && (
         <Section title="Did you know?">
-          <p className="text-xl leading-relaxed">{species.funFact}</p>
+          <p className="text-xl leading-relaxed">{funFact}</p>
         </Section>
       )}
 

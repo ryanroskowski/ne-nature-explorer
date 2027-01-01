@@ -8,6 +8,8 @@
  * observations/species_counts endpoint for all 6 NE states, then cross-references
  * against our species list to set isNative accurately.
  *
+ * Stage 15 replaces these labels with state-by-state ones. Run it afterwards.
+ *
  * Usage: npx tsx scripts/07-fix-native-status.ts
  */
 
